@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="uk" translate="no" class="notranslate" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Польська на практиці</title>
+<meta name="description" content="Безкоштовний курс польської для українців: наголос, вимова, фальшиві друзі, фрази для роботи, установ, лікаря та школи.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Польська">
+<meta name="theme-color" content="#0b4fb3">
+<style>
+:root { --bg:#eef3fb; --card:#fff; --soft:#f3f6fc; --text:#111c33; --muted:#48546b; --line:#b9c5da; --btn:#6b7a99; --mark:#b26b00; --acc:#0b4fb3; --acc2:#083c8a; --accsoft:#dfeafc; --onacc:#fff; --yel:#f5b800; --good:#0f6b32; --goodbg:#dcf5e4; --bad:#b01818; --badbg:#fde4e4; --warn:#7a4b00; --warnbg:#fff1cc; }
+:root[data-theme="dark"] { --bg:#0e1524; --card:#18223a; --soft:#202c48; --text:#f0f4fc; --muted:#b9c5da; --line:#4a5a7c; --btn:#7588b0; --mark:#ffd24a; --acc:#8fbcff; --acc2:#b4d2ff; --accsoft:#22355c; --onacc:#0b1530; --yel:#ffd24a; --good:#7fe3a1; --goodbg:#133a24; --bad:#ffa3a3; --badbg:#4a1c1c; --warn:#ffd98a; --warnbg:#43340f; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { font-size:18px; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.42; }
+#app { max-width:1080px; margin:0 auto; padding:8px 14px 24px; }
+header { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+header h1 { font-size:1.35rem; margin:0; flex:1; line-height:1.2; }
+h2 { font-size:1.35rem; margin:0 0 8px; line-height:1.25; } h3 { font-size:1.2rem; margin:12px 0 6px; }
+p { margin:4px 0 8px; }
+button, input, select { font:inherit; color:inherit; }
+button { border:2px solid var(--btn); background:var(--card); border-radius:14px; padding:6px 14px; min-height:44px; font-weight:650; cursor:pointer; }
+button:hover { border-color:var(--acc); }
+button:disabled { color:var(--muted); border-color:var(--line); background:var(--soft); cursor:default; }
+:focus-visible { outline:4px solid var(--yel); outline-offset:2px; }
+.pri { background:var(--acc); color:var(--onacc); border-color:var(--acc); } .pri:not(:disabled):hover { background:var(--acc2); } .pri:disabled { background:var(--soft); color:var(--muted); border-color:var(--line); }
+.wide { width:100%; } .big { font-size:1.15rem; padding:9px 20px; }
+nav { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:10px; }
+nav button { padding:6px 2px; font-size:1rem; line-height:1.25; } nav button span { margin-right:5px; }
+nav button.on { background:var(--acc); color:var(--onacc); border-color:var(--acc); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:10px; }
+.muted { color:var(--muted); font-size:1rem; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .mid { justify-content:center; }
+.row button.on { background:var(--accsoft); border-color:var(--acc); color:var(--acc2); box-shadow:inset 0 0 0 1px var(--acc); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:8px; }
+.tile { text-align:left; padding:9px 12px; border-radius:16px; } .tile > b { display:block; font-size:1.05rem; line-height:1.3; }
+.tile .pat { color:var(--acc2); font-weight:600; font-size:1rem; margin:2px 0; } .tile small { color:var(--muted); font-size:1rem; font-weight:500; }
+.bar { height:8px; border-radius:9px; background:var(--accsoft); overflow:hidden; margin:5px 0; } .bar i { display:block; height:100%; background:var(--good); }
+.note { background:var(--warnbg); border-left:6px solid var(--yel); border-radius:12px; padding:10px 14px; margin:10px 0; }
+.err { background:var(--badbg); border-left:6px solid var(--bad); border-radius:12px; padding:10px 14px; margin:10px 0; }
+.lab { text-align:center; color:var(--muted); font-weight:650; margin-bottom:4px; }
+.pl { font-size:1.65rem; font-weight:650; text-align:center; line-height:1.4; }
+.uk { font-size:1.35rem; font-weight:600; text-align:center; line-height:1.35; }
+.uk.sm { font-size:1.05rem; color:var(--muted); font-weight:500; margin-top:6px; }
+.st { font-weight:850; color:var(--acc2); border-bottom:5px solid var(--mark); }
+.phon { text-align:center; color:var(--muted); font-size:1.15rem; margin-top:4px; letter-spacing:.02em; }
+.w { cursor:pointer; border-radius:7px; padding:0 3px; } .w:hover, .w.rd { background:var(--accsoft); }
+.w-ok { color:var(--good); } .w-close { background:var(--warnbg); color:var(--warn); } .w-miss { background:var(--badbg); color:var(--bad); text-decoration:underline wavy; text-underline-offset:6px; }
+.mic { width:76px; height:76px; border-radius:50%; font-size:2.2rem; padding:0; } .mic.on { animation:pu 1.1s infinite; background:var(--bad); border-color:var(--bad); }
+@keyframes pu { 50% { box-shadow:0 0 0 16px var(--badbg); } } @media (prefers-reduced-motion:reduce) { .mic.on { animation:none; } }
+.speak { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; margin-top:10px; text-align:center; } .speak #micSt, .speak #cmpOut, .speak > p { flex:1 0 100%; margin:0; } .speak .mic { order:-2; } .speak #micSt { order:-1; } .speak #cmpOut { order:9; } .speak #cmpOut:empty, .speak #micSt:empty { display:none; }
+.play { width:92px; height:92px; border-radius:50%; font-size:2.2rem; padding:0; }
+.opts { display:grid; gap:8px; margin-top:10px; } .opts button { text-align:left; font-size:1.1rem; padding:8px 14px; } .opts.two { grid-template-columns:repeat(2,minmax(0,1fr)); } .opts.two button { text-align:center; overflow-wrap:anywhere; font-size:1.3rem; }
+.opts small { display:block; font-weight:500; color:var(--muted); font-size:1rem; }
+button.right, button.right:disabled { background:var(--goodbg); border-color:var(--good); color:var(--good); opacity:1; } button.wrong, button.wrong:disabled { background:var(--badbg); border-color:var(--bad); color:var(--bad); opacity:1; }
+.syl { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0; } .syl button { font-size:1.6rem; padding:10px 18px; }
+.tiles { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0; } .tiles button { font-size:1.15rem; padding:8px 14px; }
+.slot { min-height:70px; border:3px dashed var(--btn); border-radius:14px; padding:8px; }
+.fld { display:block; font-weight:650; margin-top:10px; }
+input[type=text] { width:100%; border:2px solid var(--btn); background:var(--soft); border-radius:12px; padding:12px; font-size:1.25rem; }
+.keys { justify-content:center; margin:8px 0; gap:5px; } .keys button { min-width:46px; padding:4px; font-size:1.25rem; }
+.fb { border-radius:16px; padding:10px 14px; margin-top:10px; border:2px solid var(--line); background:var(--soft); } .fb.g { background:var(--goodbg); border-color:var(--good); } .fb.b { background:var(--badbg); border-color:var(--bad); } .fb.n { background:var(--warnbg); border-color:var(--yel); }
+.fb > b:first-child { font-size:1.2rem; } .fb .pl { background:var(--card); border-radius:12px; padding:4px 10px; margin:5px 0; font-size:1.35rem; }
+.tip { background:var(--card); border-radius:10px; padding:6px 12px; margin-top:6px; border-left:5px solid var(--yel); }
+.next { margin-top:8px; } .insess header, .insess nav { display:none; } .insess #app { max-width:860px; } .prog { height:10px; background:var(--card); border:1px solid var(--line); border-radius:9px; overflow:hidden; margin:6px 0 4px; } .prog i { display:block; height:100%; background:var(--acc); transition:width .3s; }
+table { width:100%; border-collapse:collapse; } td { padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; } .stats div { background:var(--soft); border-radius:14px; padding:7px; text-align:center; } .stats b { display:block; font-size:1.6rem; }
+summary { cursor:pointer; font-weight:650; padding:8px 0; min-height:44px; }
+.toast { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:var(--text); color:var(--bg); padding:12px 18px; border-radius:14px; width:max-content; max-width:92vw; z-index:9; }
+.sep { border:0; border-top:2px dashed var(--line); margin:16px 0; }
+[hidden] { display:none !important; }
+@media (max-width:600px) { #app { padding:8px 10px 24px; } header h1 { font-size:1.35rem; } .sesh b { order:3; flex:1 0 100% !important; } .sesh span { margin-left:auto; } nav { grid-template-columns:repeat(auto-fit,minmax(5.2rem,1fr)); } nav button { min-height:44px; padding:4px 2px; } nav button span { margin-right:3px; } .card { padding:10px 12px; } .pl { font-size:1.4rem; } .uk { font-size:1.2rem; } .mic { width:72px; height:72px; } .syl button { font-size:1.35rem; padding:8px 14px; } }
+@media (min-width:760px) { .insess .opts:not(.two) { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); } .sets { columns:2; column-gap:28px; } .sets > div { break-inside:avoid; } }
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>Польська на практиці 🇵🇱</h1><button type="button" id="theme" aria-label="Світлий або темний вигляд">🌙</button></header>
+  <div id="warn" class="err" hidden>⚠️ Браузер перекладає цю сторінку, тому польські слова зникають. Вимкни переклад сторінки в браузері.</div>
+  <div id="fileNote" class="note" hidden>🎤 Курс відкрито як файл, тому Chrome щоразу питає про мікрофон.<br><span lang="pl"><b>Kurs otwarty z pliku:</b> Chrome pyta o mikrofon za każdym razem. Zamknij tę kartę i otwórz kurs ikonką „Kurs polskiego dla Ukraińców” na Biurku.</span></div>
+  <nav id="nav" aria-label="Меню"></nav>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+/* ===== ВИМОВА: звуки, пари, наголос, скоромовки ===== */
+const SOUNDS = [
+  { id: "stress", letters: "НАГОЛОС", title: "Передостанній склад", info: true,
+    tip: "Наголос майже завжди на передостанньому складі: wo̱da, a не «вода́».",
+    err: "Ти кажеш «woda̱», «ręka̱», «telefo̱n», бо в українській наголос рухомий. Це одна з найпомітніших рис акценту.",
+    desc: "В українській наголос може бути будь-де: вода́, лі́кар, телефо́н. У польській він майже завжди на передостанньому складі. Коли слово стає довшим, наголос пересувається: tele̱fon → telefo̱nu → telefona̱mi. І ще одне: українці розтягують наголошений голосний. У польській склади майже однаково довгі, ритм рівний.",
+    ex: [["вода́", "woda"], ["рука́", "ręka"], ["телефо́н", "telefon"], ["телефо́ну", "telefonu"], ["телефо́нами", "telefonami"], ["докуме́нт", "dokument"]], pairs: [] },
+  { id: "l", letters: "Ł · L", title: "Ł — це не «л»",
+    tip: "ł = «в» у слові «був» або «вовк». l = м’яке «ль».",
+    err: "Ти кажеш «лампа» з твердим українським «л», а «ł» читаєш як «л».",
+    desc: "Ł звучить точно як «в» в українських словах «був», «вовк», «довго». Цей звук ти вже маєш! А L завжди м’якше за українське «л» — майже «ль». Твердого «л», як у слові «лампа», в польській немає взагалі.",
+    ex: [["ложка", "łyżka"], ["голова", "głowa"], ["був", "był"], ["лампа", "lampa"], ["літо", "lato"], ["школа", "szkoła"]],
+    pairs: [["łata", "lata", "латка", "роки"], ["płotka", "plotka", "плітка (риба)", "плітка (чутка)"], ["miła", "mila", "мила, приємна", "миля"], ["stał", "stal", "стояв", "сталь"], ["łaska", "laska", "ласка (милість)", "палиця"]] },
+  { id: "w", letters: "W", title: "Справжнє «в» — зуби на губі",
+    tip: "w: верхні зуби торкаються нижньої губи. Не «ў» і не «у».",
+    err: "Ти кажеш «праўда», «каўа», бо українське «в» вимовляють двома губами. Поляк тоді чує ł.",
+    desc: "Українське «в» часто звучить як коротке «у»: правда = «праўда». У польській так звучить ł, а не w! Для w поклади верхні зуби на нижню губу: prawda, kawa, wtorek. Перед глухим звуком і в кінці слова w стає «ф»: wtorek = «фторек», krew = «креф».",
+    ex: [["правда", "prawda"], ["кава", "kawa"], ["вівторок", "wtorek"], ["кров", "krew"], ["новий", "nowy"], ["знову", "znowu"]],
+    pairs: [["wata", "łata", "вата", "латка"], ["wódka", "łódka", "горілка", "човен"]] },
+  { id: "g", letters: "G · H · CH", title: "G — це «ґ», H — це «х»",
+    tip: "g = «ґ» (ґанок). h і ch = «х». Українського «г» у польській немає.",
+    err: "Ти кажеш «гура» замість «ґура» (góra) і «герба̱та» замість «херба̱та» (herbata).",
+    desc: "Українського дзвінкого «г» (гора, голова) в польській немає. Літера g — це завжди «ґ», як у слові «ґанок»: góra, głowa, godzina. А h і ch звучать однаково — як «х»: herbata, hotel, chleb.",
+    ex: [["гора", "góra"], ["година", "godzina"], ["гарячий", "gorący"], ["чай", "herbata"], ["готель", "hotel"], ["хліб", "chleb"]],
+    pairs: [["gala", "hala", "гала-вечір", "зал, цех"], ["gol", "hol", "гол", "хол"], ["góry", "chóry", "гори", "хори"], ["godzi", "chodzi", "мирить, годить", "ходить"]] },
+  { id: "soft", letters: "SZ CZ Ż · Ś Ć Ź", title: "Два ряди: тверді й м’які",
+    tip: "sz, cz, ż — тверді «ш, ч, ж». ś, ć, ź — дуже м’які: усміхнись і притисни середину язика до піднебіння.",
+    err: "Ти кажеш «сь», «ць», «зь» (як «сьогодні», «мить») або просто «ш», «ч». Польські ś, ć, ź — ні те, ні інше.",
+    desc: "SZ, CZ, Ż, DŻ — тверді «ш, ч, ж, дж»; cz твердіше за українське «ч». А ś, ć, ź, dź — окремі звуки, яких в українській немає: вони посередині між «сь» і «шь». Кінчик язика внизу, за зубами, а середина притиснута до піднебіння, губи всміхаються. Перед голосним пишемо si, ci, zi, dzi: Kasia, ciocia, dzień. У нашій вимові кирилицею це «шь, чь, жь, джь».",
+    ex: [["привіт", "cześć"], ["щось", "coś"], ["день", "dzień"], ["дякую", "dziękuję"], ["школа", "szkoła"], ["час", "czas"]],
+    pairs: [["kasza", "Kasia", "каша, крупа", "Кася (ім’я)"], ["proszę", "prosię", "прошу", "порося"], ["wiesz", "wieś", "знаєш", "село"], ["płacz", "płać", "плач", "плати"], ["leczy", "leci", "лікує", "летить"], ["nosze", "nosie", "ноші", "(у) носі"], ["szał", "siał", "шал", "сіяв"], ["czy", "ci", "чи", "тобі"]] },
+  { id: "rz", letters: "RZ", title: "RZ = Ж, а після глухих — Ш",
+    tip: "rz — один звук «ж», не «рз». Після p, t, k, ch — «ш»: przy = «пши».",
+    err: "Ти кажеш «пжепрашам» або навіть «прзепрашам». Правильно «пшепра̱шам».",
+    desc: "RZ — це один звук, такий самий як ż: rzeka = «жека», morze = «може». Після глухих p, t, k, ch він оглушується до «ш»: przepraszam = «пшепрашам», trzy = «тши», krzesło = «кшесло». Підказка: де в українській «р», у польській часто «rz»: море — morze, ріка — rzeka, три — trzy.",
+    ex: [["море", "morze"], ["річка", "rzeka"], ["три", "trzy"], ["вибачте", "przepraszam"], ["стілець", "krzesło"], ["перед", "przed"]], pairs: [] },
+  { id: "nasal", letters: "Ą · Ę", title: "Носові голосні",
+    tip: "Наприкінці: ę = просто «е» (proszę = «проше»), ą = «оⁿ» у ніс, не «ом».",
+    err: "Ти кажеш «ідом» замість idą, «просьом» замість proszą, або «дєнькуйом».",
+    desc: "Читання залежить від наступного звука. Перед p, b: «ом/ем» (ząb = «зомп»). Перед t, d, k, g, c, cz: «он/ен» (ręka = «ренка»). Перед s, z, sz, ż, w, f: справжній носовий звук (mąż). Наприкінці слова ę звучить як звичайне «е»: idę = «іде». А ą наприкінці треба чітко пустити в ніс: idą = «ідоⁿ». Різниця важлива: idę — я йду, idą — вони йдуть.",
+    ex: [["рука", "ręka"], ["зуб", "ząb"], ["п’ять", "pięć"], ["чоловік (муж)", "mąż"], ["прошу", "proszę"], ["вони є", "są"]],
+    pairs: [["idę", "idą", "я йду", "вони йдуть"], ["robię", "robią", "я роблю", "вони роблять"], ["mogę", "mogą", "я можу", "вони можуть"], ["kąt", "kot", "кут", "кіт"], ["sąd", "sad", "суд", "сад"], ["piec", "pięć", "піч", "п’ять"], ["mąka", "męka", "борошно", "мука (страждання)"]] },
+  { id: "y", letters: "Y · E · I", title: "Чіткі голосні без наголосу",
+    tip: "y = українське «и». Не змішуй ненаголошені y та e: dobry ≠ dobre.",
+    err: "В українській ненаголошені «е» та «и» зливаються (зима = «зеима»). У польській так змінюється рід: dobry (він) — dobre (воно).",
+    desc: "Польське y майже дорівнює українському «и», тут тобі легко. Небезпека в іншому: українці без наголосу змішують «е» та «и». У польській це різні закінчення: nowy (новий) — nowe (нове, нові). Кожен голосний звучить чітко й повністю, навіть без наголосу.",
+    ex: [["ми", "my"], ["син", "syn"], ["добрий", "dobry"], ["добре (дитя)", "dobre"], ["новий", "nowy"], ["бути", "być"]],
+    pairs: [["dobry", "dobre", "добрий", "добре, добрі"], ["nowy", "nowe", "новий", "нове, нові"], ["syn", "sen", "син", "сон"], ["wydać", "widać", "видати", "видно"], ["myły", "miły", "вони мили", "милий"], ["być", "bić", "бути", "бити"]] },
+  { id: "o", letters: "O · A", title: "О завжди «о»", info: true,
+    tip: "Ненаголошене o лишається «о»: pogoda = «поґо̱да», не «паґода».",
+    err: "Якщо ти часто говориш російською, без наголосу може з’являтися «а»: «паґода» замість «поґода».",
+    desc: "Українська має чітке «о» — тримайся його! Якщо вдома ти говориш російською, стеж за ненаголошеними складами: okno, pogoda, ogórek, kolega, dobrze. Кожне o кругле й чітке. Так само e: telefon, не «тіліфон».",
+    ex: [["вікно", "okno"], ["погода", "pogoda"], ["огірок", "ogórek"], ["телефон", "telefon"], ["помідор", "pomidor"], ["молоко", "mleko"]], pairs: [] },
+  { id: "dev", letters: "-b -d -g -z -w", title: "Кінець слова оглушується", info: true,
+    tip: "Останній дзвінкий стає глухим: chleb = «хлеп», raz = «рас», samochód = «само̱хут».",
+    err: "В українській «дуб», «раз», «сад» закінчуються дзвінко. У польській так не можна: чути акцент.",
+    desc: "Українською ти чітко кажеш «дуб», «раз», «ніж». Польською останній приголосний оглушується: chleb = «хлеп», raz = «рас», nóż = «нуш», krew = «креф», Bóg = «бук». Тому деякі слова звучать однаково: kod = kot, Bóg = buk, lód = lud.",
+    ex: [["хліб", "chleb"], ["раз", "raz"], ["ніж", "nóż"], ["авто", "samochód"], ["зараз", "zaraz"], ["кров", "krew"]], pairs: [] },
+  { id: "clust", letters: "SZCZ · WSZ · CHRZ", title: "Скупчення приголосних",
+    tip: "Не вставляй голосних. Спочатку 🐢 повільно, потім швидше.",
+    err: "Ти вставляєш короткий голосний: «в(и)шистко» замість «фши̱стко».",
+    desc: "Польські скупчення страшні на вигляд, але на слух простіші: szcz = «шч» (як «щ» в українській, тільки твердіше), wsz = «фш», chrz = «хш», prz = «пш». Читай буквосполучення як один звук: w-sz-y-s-t-k-o.",
+    ex: [["усе", "wszystko"], ["щастя", "szczęście"], ["дощ", "deszcz"], ["ще", "jeszcze"], ["завжди", "zawsze"], ["дерево", "drzewo"]], pairs: [] }
+];
+const SOUND_BY_ID = {}; SOUNDS.forEach((s) => { SOUND_BY_ID[s.id] = s; });
+
+/* Абетка: як читати польські літери. [літера, як звучить, приклад] */
+const ABC = [["c", "ц", "co"], ["w", "в (зуби на губі)", "woda"], ["y", "и", "syn"], ["i", "і", "imię"], ["h, ch", "х", "chleb"], ["g", "ґ", "góra"], ["j", "й", "ja"], ["ł", "«в» як у «був»", "mały"], ["l", "ль", "lampa"],
+  ["ó = u", "у", "córka"], ["sz", "ш", "szkoła"], ["cz", "тверде ч", "czas"], ["ż = rz", "ж", "żona"], ["ś, si", "між «сь» і «шь»", "środa"], ["ć, ci", "між «ць» і «чь»", "ciocia"], ["ź, zi", "між «зь» і «жь»", "zima"],
+  ["dź, dzi", "м’яке «джь»", "dzień"], ["dz", "дз", "bardzo"], ["dż", "дж", "dżem"], ["ń, ni", "нь", "koń"], ["ą", "он / ом / оⁿ", "mąż"], ["ę", "ен / ем; у кінці «е»", "ręka"]];
+
+const TWISTERS = [
+  ["Король Кароль купив королеві Кароліні коралі коралового кольору.", "Król Karol kupił królowej Karolinie korale koloru koralowego."],
+  ["Йшов Саша сухим шосе.", "Szedł Sasza suchą szosą."],
+  ["Чи тато читає цитати Тацита?", "Czy tata czyta cytaty Tacyta?"],
+  ["Стіл із виламаними ніжками.", "Stół z powyłamywanymi nogami."],
+  ["У Щебрешині жук дзижчить в очереті.", "W Szczebrzeszynie chrząszcz brzmi w trzcinie."],
+  ["Лялька Олі лежить на лавці, а Лола лакує лампу.", "Lalka Oli leży na ławce, a Lola lakieruje lampę."],
+  ["Тітка Зося сушить сіно, а Кася просить шинку.", "Ciocia Zosia suszy siano, a Kasia prosi o szynkę."]
+];
+
+/* Наголос: українське слово з наголосом | польське. Лише слова, де наголос відрізняється або рухається */
+const STRESS = `
+вода́|woda
+рука́|ręka
+нога́|noga
+голова́|głowa
+сестра́|siostra
+молоко́|mleko
+вікно́|okno
+зима́|zima
+весна́|wiosna
+гора́|góra
+земля́|ziemia
+трава́|trawa
+телефо́н|telefon
+докуме́нт|dokument
+інжене́р|inżynier
+студе́нт|student
+комп’ю́тер|komputer
+помідо́р|pomidor
+адвока́т|adwokat
+дире́ктор|dyrektor
+інтерне́т|internet
+па́спорт|paszport
+кварти́ра|mieszkanie
+говори́ти|mówić
+роби́ти|robić
+писа́ти|pisać
+пита́ти|pytać
+чита́ти|czytać
+купува́ти|kupować
+працюва́ти|pracować
+розмовля́ти|rozmawiać
+зрозумі́ти|zrozumieć
+украї́нець|Ukrainiec
+украї́нка|Ukrainka
+Украї́на|Ukraina
+Варша́ва|Warszawa
+полі́ція|policja
+ліка́рня|szpital
+учи́тель|nauczyciel
+учи́телька|nauczycielka
+рестора́н|restauracja
+університе́т|uniwersytet
+матема́тика|matematyka
+му́зика|muzyka
+фі́зика|fizyka
+полі́тика|polityka
+клі́ніка|klinika
+чоти́риста|czterysta
+сімсо́т|siedemset
+ми були́|byliśmy
+ми зроби́ли|zrobiliśmy
+ви прийшли́|przyszliście
+я зроби́в би|zrobiłbym
+я хоті́ла б|chciałabym
+зарпла́та|wypłata
+робітни́к|robotnik
+телефо́ну (кому? чому?)|telefonowi
+телефо́нами|telefonami
+докуме́нти|dokumenty
+докуме́нтами|dokumentami
+громадя́нство|obywatelstwo
+зая́ва|podanie
+до́відка|zaświadczenie
+переклада́ч|tłumacz
+ро́зклад|rozkład
+неді́ля|niedziela
+понеді́лок|poniedziałek
+субо́та|sobota
+вівто́рок|wtorek
+`.trim().split("\n").map((l) => l.split("|"));
+
+/* ===== ПАСТКИ: фальшиві друзі, граматика «українською по-польськи», місток ===== */
+/* польське | що означає | схоже українське | як «це» польською | приклад PL | приклад UK */
+const FRIENDS = `
+dywan | килим | диван | kanapa, sofa | Dywan leży na podłodze. | Килим лежить на підлозі.
+magazyn | склад | магазин | sklep | Pracuję w magazynie. | Я працюю на складі.
+sklep | магазин | склеп | grobowiec | Idę do sklepu. | Іду до магазину.
+owoce | фрукти | овочі | warzywa | Lubię świeże owoce. | Люблю свіжі фрукти.
+uroda | врода, краса | урод (рос.) | brzydal | Ona dba o urodę. | Вона дбає про вроду.
+czaszka | череп | чашка | filiżanka | Kask chroni czaszkę. | Каска захищає череп.
+pensja | зарплата | пенсія | emerytura | Moja pensja jest niska. | Моя зарплата низька.
+zapomnieć | забути | запам’ятати | zapamiętać | Nie zapomnij kluczy! | Не забудь ключі!
+rok | рік | рок (доля) | los | Ten rok był dobry. | Цей рік був добрий.
+lustro | дзеркало | люстра | żyrandol | Patrzę w lustro. | Дивлюся в дзеркало.
+bilet | квиток | білет (екзаменаційний) | zestaw pytań | Kup bilet przed jazdą. | Купи квиток перед поїздкою.
+zakaz | заборона | заказ (рос. замовлення) | zamówienie | Tu jest zakaz parkowania. | Тут заборонено паркуватися.
+sprawa | справа (питання) | справа (праворуч) | po prawej | Mam do pana sprawę. | Маю до вас справу.
+prawo | право, закон | вправо | w prawo | Mam prawo jazdy. | Я маю водійські права.
+jutro | завтра | утро (рос. ранок) | rano, poranek | Do jutra! | До завтра!
+zawód | професія | завод (підприємство) | fabryka, zakład | Jaki jest twój zawód? | Яка в тебе професія?
+ubrać się | одягнутися | убраться (рос. прибрати) | posprzątać | Muszę się ciepło ubrać. | Мушу тепло одягнутися.
+sprzątać | прибирати | спрятать (рос. сховати) | schować | Dzisiaj sprzątam mieszkanie. | Сьогодні прибираю квартиру.
+obraz | картина | образа | obraza, uraza | Na ścianie wisi obraz. | На стіні висить картина.
+pokój | кімната; мир | покій (спокій) | spokój | Wynajmuję pokój. | Я винаймаю кімнату.
+gruby | товстий | грубий (неввічливий) | niegrzeczny | To jest gruba książka. | Це товста книжка.
+krzesło | стілець | крісло | fotel | Proszę usiąść na krześle. | Сядьте, будь ласка, на стілець.
+róża | троянда | рожа (мальва) | malwa | Dostałam czerwone róże. | Я отримала червоні троянди.
+puszka | бляшанка | пушка (рос. гармата) | armata | Otwórz puszkę. | Відкрий бляшанку.
+smutny | сумний | смутний (невиразний) | niewyraźny | Dlaczego jesteś smutny? | Чому ти сумний?
+dworzec | вокзал | дворец (рос. палац) | pałac | Autobus jedzie na dworzec. | Автобус їде на вокзал.
+list | лист (поштовий) | лист (на дереві) | liść | Dostałem list z urzędu. | Я отримав лист з установи.
+kartka | листок паперу, листівка | картка (банківська) | karta | Napisz to na kartce. | Напиши це на листку.
+wesele | весілля | веселощі | zabawa | Idziemy na wesele. | Ідемо на весілля.
+miesiąc | місяць (січень…) | місяць (на небі) | księżyc | Umowa jest na miesiąc. | Угода на місяць.
+nagły | раптовий, терміновий | наглий (нахабний) | bezczelny | To nagły przypadek. | Це невідкладний випадок.
+uważać | бути обережним; вважати | уважать (рос. поважати) | szanować | Uważaj, jest ślisko! | Обережно, слизько!
+zdanie | речення; думка | здание (рос. будівля) | budynek | Moim zdaniem to dobry pomysł. | На мою думку, це добра ідея.
+rozkład | розклад (руху) | розклад (уроків) | plan lekcji | Sprawdź rozkład jazdy. | Перевір розклад руху.
+dzielny | хоробрий, молодець | дільний (рос. діловий) | rzeczowy | Byłeś bardzo dzielny. | Ти був дуже хоробрий.
+żałować | шкодувати | жалітися (скаржитися) | skarżyć się | Nie żałuję tej decyzji. | Я не шкодую про це рішення.
+pytanie | запитання | питання (проблема) | kwestia, problem | Mam jedno pytanie. | Маю одне запитання.
+arbuz | кавун | гарбуз | dynia | Latem jemy arbuzy. | Влітку ми їмо кавуни.
+dynia | гарбуз | диня | melon | Zupa z dyni jest pyszna. | Суп із гарбуза смачний.
+człowiek | людина | чоловік | mężczyzna, mąż | To dobry człowiek. | Це добра людина.
+drużyna | команда | дружина | żona | Nasza drużyna wygrała. | Наша команда виграла.
+przystojny | вродливий (про чоловіка) | пристойний | przyzwoity, porządny | Twój brat jest przystojny. | Твій брат вродливий.
+wystawa | виставка | вистава | przedstawienie, spektakl | Byliśmy na wystawie zdjęć. | Ми були на виставці фотографій.
+żyletka | лезо для гоління | жилетка | kamizelka | Uważaj, żyletka jest ostra. | Обережно, лезо гостре.
+dziadek | дідусь | дядько | wujek | Dziadek ma osiemdziesiąt lat. | Дідусеві вісімдесят років.
+czuć | відчувати | чути | słyszeć | Czuję ból w plecach. | Відчуваю біль у спині.
+ważny | важливий; чинний | важкий | ciężki, trudny | To jest ważny dokument. | Це важливий документ.
+pilny | терміновий; старанний | пильний (уважний) | czujny | Mam pilną sprawę. | У мене термінова справа.
+miejsce | місце | місто | miasto | Czy to miejsce jest wolne? | Це місце вільне?
+kubek | чашка, кухоль | кубок (спортивний) | puchar | Kubek z herbatą stoi na stole. | Чашка з чаєм стоїть на столі.
+ładny | гарний | ладний (готовий) | gotowy | Masz ładne mieszkanie. | У тебе гарна квартира.
+krawat | краватка | кровать (рос. ліжко) | łóżko | Na rozmowę włożę krawat. | На співбесіду вдягну краватку.
+dźwigać | носити важке | двигати (рос. рухати) | przesuwać | Nie mogę dźwigać. | Мені не можна носити важке.
+ogród | сад, садок | город (рос. місто) | miasto | Dzieci bawią się w ogrodzie. | Діти граються в саду.
+`.trim().split("\n").map((l) => l.split("|").map((x) => x.trim()));
+
+/* Граматичні пастки. ? питання | правильно | неправильно (калька) | неправильно 2 (або порожньо) | пояснення */
+const RULES = [
+  { id: "g_pan", title: "«Ви» → pan, pani, państwo", rule: "До незнайомих поляки не кажуть «ви» (wy). Кажуть pan / pani / państwo і дієслово як для «він / вона / вони». «Czy wy macie…» до однієї людини звучить дивно або грубо.", items: `
+Ви маєте час? (до чоловіка) | Czy pan ma czas? | Czy wy macie czas? | Czy pan macie czas? | pan + дієслово в 3-й особі: ma.
+Де ви живете? (до жінки) | Gdzie pani mieszka? | Gdzie wy mieszkacie? | Gdzie pani mieszkasz? | pani + mieszka (3-тя особа).
+Чи можете мені допомогти? (до жінки) | Czy może mi pani pomóc? | Czy możecie mi pomóc? | Czy możesz mi pani pomóc? | можете → może (pani), а не możecie.
+Ви (подружжя) вже замовили? | Czy państwo już zamówili? | Czy wy już zamówili? | Czy państwo już zamówił? | państwo = пан і пані разом, дієслово у множині.
+Як вас звати? (до чоловіка) | Jak się pan nazywa? | Jak was zwać? | Jak się wy nazywacie? | nazywać się + pan → pan się nazywa.` },
+  { id: "g_past", title: "Я робив → robiłem", rule: "В українській минулий час не має особи: я / ти / він робив. У польській є закінчення: robiłem, robiłeś, robił, robiliśmy, robiliście, robili. «Ja robił» — найпомітніша помилка українців.", items: `
+Я робив це вчора. (чоловік) | Robiłem to wczoraj. | Ja robił to wczoraj. | Ja zrobiłeś to wczoraj. | я → -łem (чоловік), -łam (жінка).
+Я була вдома. (жінка) | Byłam w domu. | Ja była w domu. | Ja był w domu. | жінка: byłam.
+Ти бачила цей фільм? (до жінки) | Widziałaś ten film? | Ty widziała ten film? | Ty widział ten film? | ти → -łeś / -łaś.
+Ми були в Кракові. | Byliśmy w Krakowie. | My byli w Krakowie. | My był w Krakowie. | ми → -liśmy. Наголос: by̱liśmy.
+Ви (друзі) вже їли? | Czy już jedliście? | Czy wy już jedli? | Czy wy już jadł? | ви → -liście.
+Я не знав. (чоловік) | Nie wiedziałem. | Ja nie wiedział. | Nie wiedział ja. | Особу показує закінчення, «ja» не потрібне.` },
+  { id: "g_cond", title: "Я хотів би → chciałbym", rule: "«Би» приклеюється до дієслова разом з особою: chciałbym, chciałabyś, moglibyśmy. Не «ja chciał by».", items: `
+Я хотів би каву. (чоловік) | Chciałbym kawę. | Ja chciał by kawę. | Chciałem by kawę. | -bym = би + я.
+Я хотіла б запитати. (жінка) | Chciałabym zapytać. | Ja chciała by zapytać. | Chciałam by zapytać. | жінка: chciałabym.
+Ти міг би допомогти? (до чоловіка) | Mógłbyś pomóc? | Ty mógł by pomóc? | Mogłeś by pomóc? | -byś = би + ти.
+Ми могли б прийти завтра. | Moglibyśmy przyjść jutro. | My mogli by przyjść jutro. | Mogliśmy by przyjść jutro. | -byśmy = би + ми.
+Якби я мав час, я прийшов би. (чоловік) | Gdybym miał czas, przyszedłbym. | Gdyby ja miał czas, ja by przyszedł. | Jeśli miałem by czas, przyszedłem by. | gdyby теж бере закінчення: gdybym.` },
+  { id: "g_byc", title: "Я студент → jestem studentem", rule: "«Є» не можна пропустити: jestem, jesteś, jest. Після być професія та національність стоять в орудному відмінку: jestem kierowcą. Після «to» — у називному: To jest mój brat.", items: `
+Я водій. | Jestem kierowcą. | Ja kierowca. | Jestem kierowca. | jestem + орудний: kierowcą.
+Я українець. | Jestem Ukraińcem. | Ja Ukrainiec. | Jestem Ukrainiec. | jestem + орудний: Ukraińcem.
+Моя сестра лікарка. | Moja siostra jest lekarką. | Moja siostra lekarka. | Moja siostra jest lekarka. | jest + lekarką.
+Вона втомлена. | Ona jest zmęczona. | Ona zmęczona. | Ona jest zmęczoną. | Прикметник лишається в називному: zmęczona.
+Це мій брат. | To jest mój brat. | To jest moim bratem. | To mojego brata. | Після to jest — називний відмінок.` },
+  { id: "g_mam", title: "У мене є → mam", rule: "Володіння, вік, ім’я — через mieć: mam brata, mam 30 lat, mam na imię Oksana. Не «u mnie jest».", items: `
+У мене є двоє дітей. | Mam dwoje dzieci. | U mnie jest dwoje dzieci. | U mnie są dwa dzieci. | У мене є → mam.
+Мені тридцять років. | Mam trzydzieści lat. | Mnie trzydzieści lat. | Mi jest trzydzieści lat. | Вік: mieć + lat.
+Мене звати Оксана. | Mam na imię Oksana. | Mnie zwać Oksana. | Mnie nazywają Oksana. | Ім’я: mam na imię… Прізвище: nazywam się…
+У неї немає часу. | Ona nie ma czasu. | U niej nie ma czasu. | U niej nie jest czasu. | немає → nie ma + родовий.
+У мене болить голова. | Boli mnie głowa. | U mnie boli głowa. | Mi boli głowa. | boli + mnie (кого?).` },
+  { id: "g_prep", title: "Прийменники: na, do, w, o", rule: "Багато прийменників не збігається: на роботу → do pracy, на роботі → w pracy, про тебе → o tobie, через годину → za godzinę, дзвонити мамі → dzwonić do mamy.", items: `
+Я йду на роботу. | Idę do pracy. | Idę na pracę. | Idę ku pracy. | йти на роботу → do pracy.
+Я на роботі. | Jestem w pracy. | Jestem na pracy. | Jestem u pracy. | на роботі → w pracy.
+Подзвони мамі. | Zadzwoń do mamy. | Zadzwoń mamie. | Zadzwoń na mamę. | dzwonić do + родовий.
+Повернуся через годину. | Wrócę za godzinę. | Wrócę przez godzinę. | Wrócę czerez godzinę. | через (час) → za. Przez godzinę = протягом години.
+Говоримо про роботу. | Rozmawiamy o pracy. | Rozmawiamy pro pracę. | Rozmawiamy za pracę. | про → o + місцевий.
+Я чекаю на автобус. | Czekam na autobus. | Czekam autobus. | Czekam autobusa. | Тут як в українській: czekać na.
+Поїхали до лікаря! | Jedźmy do lekarza! | Jedźmy k lekarzowi! | Jedźmy na lekarza! | до людини → do + родовий.
+Він старший за мене. | On jest starszy ode mnie. | On jest starszy za mnie. | On jest starszy mnie. | за / від → od або niż: starszy niż ja.
+Я в Польщі два роки. | Jestem w Polsce od dwóch lat. | Jestem w Polsce dwa lata temu. | Jestem na Polsce dwa lata. | Триває досі → od + родовий.
+Це сталося рік тому. | To się stało rok temu. | To się stało rok tomu nazad. | To się stało od roku. | тому → temu.` },
+  { id: "g_sie", title: "Się живе окремо", rule: "Українське -ся приклеєне, польське się — окреме слово. Воно любить друге місце в реченні й не любить стояти першим: Jak się masz? Bardzo się cieszę.", items: `
+Як справи? | Jak się masz? | Jak masz się? | Się jak masz? | się — на другому місці.
+Я дуже тішуся. | Bardzo się cieszę. | Bardzo cieszęsię. | Się bardzo cieszę. | się окремо й не на початку.
+Я вчуся польської. | Uczę się polskiego. | Uczę polską. | Uczęsię polska. | uczyć się + родовий: polskiego.
+Де ми зустрінемося? | Gdzie się spotkamy? | Gdzie spotkamysię? | Się gdzie spotkamy? | Після питального слова одразу się.
+Я запізнився. (чоловік) | Spóźniłem się. | Ja spóźnił się. | Się spóźniłem. | Першим się не стоїть.` },
+  { id: "g_plural", title: "Oni були → byli чи były?", rule: "У множині польська розрізняє «чоловічо-особову» форму: якщо в групі є хоч один чоловік — oni byli, dobrzy, dwaj / dwóch. Жінки, діти, речі, тварини — one były, dobre, dwie / dwa.", items: `
+Мої брати були вдома. | Moi bracia byli w domu. | Moje bracia były w domu. | Moje braty byli w domu. | Чоловіки: moi, byli.
+Мої сестри були вдома. | Moje siostry były w domu. | Moi siostry byli w domu. | Moje siostry byli w domu. | Жінки: moje, były.
+Документи були на столі. | Dokumenty były na stole. | Dokumenty byli na stole. | Dokumenty był na stole. | Речі: były.
+Нові працівники | nowi pracownicy | nowe pracowniki | nowe pracownicy | Чоловіки: nowi pracownicy.
+П’ять чоловіків чекало. | Pięciu mężczyzn czekało. | Pięć mężczyzn czekali. | Pięć mężczyźni czekało. | Чоловіки: pięciu + родовий, дієслово в однині.
+Дві жінки | dwie kobiety | dwa kobiety | dwoje kobiety | жіночий рід: dwie.
+Троє дітей | troje dzieci | trzy dzieci | trzej dzieci | діти: dwoje, troje, czworo.` },
+  { id: "g_case", title: "Відмінки: де не так, як у нас", rule: "Відмінки схожі, але закінчення інші. Знахідний жіночого роду — ę: kawę, wodę. Після заперечення — родовий: nie mam kawy.", items: `
+Я п’ю каву. | Piję kawę. | Piję kawu. | Piję kawa. | Знахідний: -a → -ę.
+Я не п’ю каву. | Nie piję kawy. | Nie piję kawę. | Nie piję kawu. | Після nie — родовий: kawy.
+Я бачу свою подругу. | Widzę swoją koleżankę. | Widzę swoju koleżanku. | Widzę swoja koleżanka. | swoją koleżankę: ą + ę.
+Я живу у Варшаві. | Mieszkam w Warszawie. | Mieszkam w Warszawi. | Żyję w Warszawa. | Місцевий: Warszawie. І mieszkać, а не żyć.
+Я цікавлюся музикою. | Interesuję się muzyką. | Interesuję się muzykoju. | Interesuję się muzykę. | Орудний: -ą.
+Дякую за допомогу. | Dziękuję za pomoc. | Dziękuję za pomocy. | Dziękuję za pomogę. | za + знахідний: pomoc.
+Допоможи братові. | Pomóż bratu. | Pomóż bratowi. | Pomóż brata. | Давальний: bratu (виняток, як ojcu, chłopcu).` },
+  { id: "g_szyk", title: "Порядок слів", rule: "Прикметник, що називає вид, у польській стоїть після іменника: język polski, sala gimnastyczna. Спочатку ім’я, потім прізвище.", items: `
+спортивна зала | sala gimnastyczna | gimnastyczna sala | gimnastyka sala | Вид, тип → прикметник після іменника.
+польська мова | język polski | polski język | polska mowa | Назва мови: język polski, język ukraiński.
+Я Анастасія Коваленко. | Jestem Anastazja Kowalenko. | Jestem Kowalenko Anastazja. | Ja Kowalenko Anastazja. | Спочатку ім’я, потім прізвище.
+Мені це більше подобається. | Bardziej mi się to podoba. | Mi podoba się to więcej. | Mnie więcej to podobasię. | більше подобається → bardziej się podoba.` },
+  { id: "g_word", title: "Слова-кальки", rule: "Слова, які українці найчастіше переносять у польську напряму. Поляк зрозуміє, але почує чуже.", items: `
+Я живу в Польщі. | Mieszkam w Polsce. | Żywu w Polsce. | Żyję na Polszy. | жити (де?) → mieszkać.
+Скільки це коштує? | Ile to kosztuje? | Skolko to kosztuje? | Skilko to stoi? | скільки → ile.
+О котрій годині? | O której godzinie? | W ile godzin? | O kotrej godzinie? | котра → która.
+Мені подобається це місто. | Podoba mi się to miasto. | Ja lubię się to miasto. | Mi nrawi się to miasto. | podoba mi się.
+Я згоден. (чоловік) | Zgadzam się. | Ja zgodny. | Ja soglasny. | погоджуюся → zgadzam się.
+Немає за що. | Nie ma za co. | Niema za szczo. | Nie jest za co. | що → co.
+Гаразд, домовились. | Dobrze, umowa stoi. | Harazd, domówiliśmy. | Dobre, dogoworyliś. | гаразд → dobrze, w porządku.
+Треба зачекати. | Trzeba poczekać. | Treba zaczekać. | Nada poczekać. | треба → trzeba.
+Мабуть, буде дощ. | Chyba będzie padać. | Mabuć będzie deszcz. | Nawierno będzie deszcz. | мабуть → chyba, pewnie.
+На жаль, не можу. | Niestety nie mogę. | Na żal nie mogę. | Do żalu nie mogę. | на жаль → niestety.` }
+];
+
+/* Місток: закономірності між мовами. Українське | польське | ложний варіант */
+const BRIDGE = [
+  { id: "b_oro", title: "оро, оло, ере → ro, ło, rze", rule: "Українське «-оро-» стає -ro- (-ró-), «-оло-» → -ło-, -łó-, «-ере-» → -rze-. Виняток: молоко — mleko.", items: `
+ворона | wrona | worona
+голова | głowa | holowa
+молоко | mleko | moloko
+болото | błoto | boloto
+берег | brzeg | bereg
+дерево | drzewo | derewo
+перед | przed | pered
+короткий | krótki | korotki
+здоровий | zdrowy | zdorowy
+солодкий | słodki | solodki
+мороз | mróz | moroz` },
+  { id: "b_rz", title: "м’яке р → rz", rule: "Де в українській було м’яке «р» (море, ріка, три), польська має rz.", items: `
+море | morze | more
+три | trzy | try
+річка | rzeka | reczka
+порядок | porządek | poriadok
+лікар | lekarz | likar
+кухар | kucharz | kuchar
+календар | kalendarz | kalendar` },
+  { id: "b_nos", title: "у, я → ą, ę", rule: "Де в українській «у» або «я», у польській часто сидить давній носовий звук ą / ę.", items: `
+зуб | ząb | zub
+дуб | dąb | dub
+рука | ręka | ruka
+мука (борошно) | mąka | muka
+п’ять | pięć | piać
+м’ясо | mięso | miaso
+язик | język | jazyk
+святий | święty | światy
+пам’ять | pamięć | pamiać
+дев’ять | dziewięć | dziewiać` },
+  { id: "b_i", title: "і → o, ó, e", rule: "Українське «і» в закритому складі — це давнє «о» або «е»: ніч — noc, ніс — nos. Винятки: ліс — las, сніг — śnieg.", items: `
+ніч | noc | nić
+ніс | nos | nis
+кінь | koń | kiń
+кіт | kot | kit
+сіль | sól | sil
+стіл | stół | stil
+сік | sok | sik
+піч | piec | picz
+кість | kość | kiść
+радість | radość | radiść
+ліс | las | lis
+сніг | śnieg | śnig` },
+  { id: "b_soft", title: "ть, дь, д(і) → ć, dź, dzi", rule: "М’які «ть», «дь» стали ć, dź: день — dzień, мати — mieć, -ти → -ć.", items: `
+день | dzień | deń
+тінь | cień | tiń
+тихо | cicho | ticho
+десять | dziesięć | desiat
+неділя | niedziela | nedila
+робити | robić | robiti
+любити | lubić | lubiti
+сидіти | siedzieć | sidieć
+тіло | ciało | tiło` },
+  { id: "b_g", title: "г → g, рідше h", rule: "Українське «г» у питомих словах — це польське g. А h буває переважно в запозичених: herbata, hotel, historia.", items: `
+гора | góra | hora
+гриб | grzyb | hryb
+година | godzina | hodzina
+гість | gość | hość
+голос | głos | hołos
+гарячий | gorący | horący
+нога | noga | noha
+дорога | droga | doroha
+історія | historia | gistoria` }
+];
+
+/* ===== ФРАЗИ. Рядок: українською | польською | інший правильний варіант …
+   {чоловік/жінка} – обидва варіанти зараховуються. Рядок з @ – зразок, рядок з > – підстановки ===== */
+const TOPICS = [
+{ id: "a1_hej", lv: "A1", g: "🌱 Перші кроки", t: "Привітання і ввічливість", p: "Dzień dobry · Dziękuję · Przepraszam",
+  n: "Dzień dobry кажуть зранку й удень, dobry wieczór — увечері. Cześć — тільки «на ти». Do widzenia — ввічливе прощання.", d: `
+Добрий день. | Dzień dobry.
+Добрий вечір. | Dobry wieczór.
+Привіт! (на «ти») | Cześć! | Hej!
+До побачення. | Do widzenia.
+Бувай! | Na razie! | Pa!
+Дуже дякую. | Dziękuję bardzo. | Bardzo dziękuję.
+Будь ласка, немає за що. | Nie ma za co. | Proszę bardzo.
+Вибачте, я вас не помітив. (до пані) | Przepraszam, nie zauważył{em/am} pani.
+Дуже приємно. | Bardzo mi miło. | Miło mi.
+Як справи? (на «ти») | Co słychać? | Jak się masz?
+Дякую, усе добре. | Dziękuję, wszystko dobrze. | Dziękuję, wszystko w porządku.
+Гарного дня! | Miłego dnia!
+Смачного! | Smacznego!
+На добраніч. | Dobranoc.` },
+{ id: "a1_niero", lv: "A1", g: "🌱 Перші кроки", t: "Коли не розумієш", p: "Nie rozumiem · Proszę mówić wolniej",
+  n: "До незнайомої людини — pan (чоловік) або pani (жінка), а не «wy». Програма приймає обидва варіанти.", d: `
+Я не розумію. | Nie rozumiem.
+Я трохи розмовляю польською. | Mówię trochę po polsku. | Trochę mówię po polsku.
+Прошу говорити повільніше. | Proszę mówić wolniej.
+Чи можете повторити? (до пана / пані) | Czy może {pan/pani} powtórzyć? | Może {pan/pani} powtórzyć?
+Чи можете це написати? (до пана / пані) | Czy może {pan/pani} to napisać? | Może {pan/pani} to napisać?
+Що це означає? | Co to znaczy? | Co to oznacza?
+Як це буде польською? | Jak to jest po polsku? | Jak to będzie po polsku?
+Як це вимовляється? | Jak to się wymawia?
+Ще раз, будь ласка. | Jeszcze raz, proszę. | Proszę jeszcze raz.
+Я тільки вчуся польської. | Dopiero uczę się polskiego.
+Не знаю. | Nie wiem.
+Тепер розумію. | Teraz rozumiem. | Już rozumiem.` },
+{ id: "a1_ja", lv: "A1", g: "🌱 Перші кроки", t: "Хто я і звідки", p: "Jestem z… · Mam na imię…",
+  n: "Не пропускай jestem! «Я з України» = Jestem z Ukrainy. Після jestem професія в орудному: jestem kierowcą.", d: `
+@ Я з {a}. | Jestem z {b}.
+> України=Ukrainy; Києва=Kijowa; Чернігова=Czernihowa; Харкова=Charkowa; Одеси=Odessy
+@ Я {a}. | Jestem {b}.
+> українець=Ukraińcem; українка=Ukrainką; водій=kierowcą; медсестра=pielęgniarką; програміст=programistą; студент=studentem
+Мене звати Оксана. | Mam na imię Oksana.
+Моє прізвище Коваленко. | Nazywam się Kowalenko. | Moje nazwisko to Kowalenko.
+Як тебе звати? | Jak masz na imię?
+Як вас звати? (до пана / пані) | Jak się {pan/pani} nazywa? | Jak ma {pan/pani} na imię?
+Мені тридцять п’ять років. | Mam trzydzieści pięć lat.
+Я живу в Польщі два роки. | Mieszkam w Polsce od dwóch lat. | Mieszkam w Polsce dwa lata.` },
+{ id: "a1_prosze", lv: "A1", g: "🌱 Перші кроки", t: "Прошу щось: Poproszę…", p: "Poproszę + кого? що? (-ę)",
+  n: "Жіночий рід у знахідному має -ę: kawa → kawę, woda → wodę. Наприкінці ę звучить як просте «е»: «по-про̱-ше ка̱-ве».", d: `
+@ {a}, будь ласка. | Poproszę {b}. | Proszę {b}. | {b}, proszę. | {b} poproszę.
+> Каву=kawę; Чай=herbatę; Воду=wodę; Хліб=chleb; Рахунок=rachunek; Квиток=bilet; Чек=paragon; Меню=menu
+@ Я хотів би {a}. (чоловік) / Я хотіла б (жінка) | Chciał{bym/abym} {b}.
+> заплатити=zapłacić; запитати=zapytać; замовити=zamówić; зареєструватися=się zarejestrować
+Каву з молоком без цукру, будь ласка. | Poproszę kawę z mlekiem, bez cukru. | Proszę kawę z mlekiem, bez cukru. | Kawę z mlekiem, bez cukru, proszę.
+Це все, дякую. | To wszystko, dziękuję.` },
+{ id: "a1_gdzie", lv: "A1", g: "🏙️ Місто і покупки", t: "Де це? Як пройти?", p: "Gdzie jest…? · Jak dojść do…?",
+  n: "Gdzie починається з «ґджь» — скажи одним звуком, без «и». Dworzec — вокзал, а не палац!", d: `
+@ Де {a}? | Gdzie jest {b}?
+> туалет=toaleta; вокзал=dworzec; аптека=apteka; зупинка=przystanek; магазин=sklep; лікарня=szpital; пошта=poczta; вхід=wejście
+Як дійти до вокзалу? | Jak dojść do dworca?
+Прошу йти прямо. | Proszę iść prosto.
+Потім ліворуч. | Potem w lewo.
+Праворуч за рогом. | Za rogiem w prawo. | W prawo za rogiem.
+Чи це далеко звідси? | Czy to daleko stąd? | Czy to jest daleko stąd?
+Я заблукав. | Zgubił{em/am} się. | Zabłądził{em/am}.` },
+{ id: "a1_sklep", lv: "A1", g: "🏙️ Місто і покупки", t: "У магазині", p: "Ile kosztuje…? · Szukam…",
+  n: "Скільки = ile. Sklep — магазин, а magazyn — склад. Reklamówka або siatka — пакет.", d: `
+@ Скільки коштує {a}? | Ile kosztuje {b}?
+> ця куртка=ta kurtka; цей хліб=ten chleb; кілограм яблук=kilogram jabłek; ця сукня=ta sukienka
+@ Я шукаю {a}. | Szukam {b}.
+> масло=masła; молоко=mleka; зимове взуття=zimowych butów; розмір М=rozmiaru M
+Де я можу це приміряти? | Gdzie mogę to przymierzyć?
+Чи є більший розмір? | Czy jest większy rozmiar? | Jest większy rozmiar?
+Заплачу карткою. | Zapłacę kartą. | Płacę kartą.
+Чи можна заплатити готівкою? | Czy można zapłacić gotówką? | Czy mogę zapłacić gotówką?
+Пакет не потрібен. | Nie potrzebuję reklamówki. | Nie potrzebuję torby. | Nie potrzebuję siatki.
+Я хотів би це повернути. (чоловік / жінка) | Chciał{bym/abym} to zwrócić. | Chciał{bym/abym} to oddać.` },
+{ id: "a1_mam", lv: "A1", g: "🧱 Основа мови", t: "У мене є → mam", p: "mam, masz, ma, mamy, macie, mają",
+  n: "Не «u mnie jest»! Після nie mam — родовий: mam czas → nie mam czasu.", d: `
+@ У мене є {a}. | Mam {b}.
+> час=czas; брат=brata; сестра=siostrę; двоє дітей=dwoje dzieci; питання=pytanie; паспорт=paszport
+@ У мене немає {a}. | Nie mam {b}.
+> часу=czasu; машини=samochodu; грошей=pieniędzy; польського номера=polskiego numeru
+У тебе є ручка? | Masz długopis? | Czy masz długopis?
+У неї є собака. | Ona ma psa. | Ma psa.
+У нас велика квартира. | Mamy duże mieszkanie.
+Чи маєте вільний столик? (до персоналу) | Czy mają państwo wolny stolik? | Czy jest wolny stolik? | Czy państwo mają wolny stolik?` },
+{ id: "a1_teraz", lv: "A1", g: "🧱 Основа мови", t: "Що я роблю щодня", p: "robię · mówię · pracuję · czytam",
+  n: "Я: -ę або -am (robię, czytam). Вони: -ą або -ają (robią, czytają). «Ja» зазвичай не потрібне.", d: `
+Я працюю на складі. | Pracuję w magazynie.
+Я встаю о шостій. | Wstaję o szóstej.
+Я п’ю каву вранці. | Piję kawę rano. | Rano piję kawę.
+Я не їм м’яса. | Nie jem mięsa.
+Що ти робиш? | Co robisz?
+Мій чоловік працює на будівництві. | Mój mąż pracuje na budowie.
+Діти ходять до школи. | Dzieci chodzą do szkoły.
+Вони розмовляють українською. | Mówią po ukraińsku. | Rozmawiają po ukraińsku. | Oni mówią po ukraińsku.
+Ми живемо у Вроцлаві. | Mieszkamy we Wrocławiu.
+Увечері я дивлюся фільми. | Wieczorem oglądam filmy.
+Я дзвоню мамі щодня. | Codziennie dzwonię do mamy. | Dzwonię do mamy codziennie.
+Вона вчиться польської. | Ona uczy się polskiego. | Uczy się polskiego.` },
+{ id: "a1_chce", lv: "A1", g: "🧱 Основа мови", t: "Хочу, можу, мушу", p: "chcę / mogę / muszę + -ć",
+  n: "Muszę — мушу, powinienem — мав би. Можна = można, треба = trzeba.", d: `
+@ Я хочу {a}. | Chcę {b}.
+> їсти=jeść; пити=pić; спати=spać; відпочити=odpocząć; навчитися польської=nauczyć się polskiego
+@ Мені треба {a}. / Я мушу {a}. | Muszę {b}.
+> іти=iść; працювати=pracować; подзвонити=zadzwonić; купити квиток=kupić bilet
+Чи можу я сісти? | Czy mogę usiąść? | Mogę usiąść?
+Тут не можна курити. | Tu nie wolno palić. | Tutaj nie wolno palić. | Tu nie można palić. | Nie wolno tu palić.
+Треба заповнити бланк. | Trzeba wypełnić formularz.
+Я не можу сьогодні прийти. | Nie mogę dzisiaj przyjść. | Nie mogę dziś przyjść. | Dzisiaj nie mogę przyjść.
+Ти можеш мені допомогти? | Możesz mi pomóc? | Czy możesz mi pomóc?` },
+{ id: "a1_czas", lv: "A1", g: "🧱 Основа мови", t: "Година, день, дата", p: "o ósmej · w poniedziałek · za godzinę",
+  n: "О котрій? — O której? Через годину = za godzinę. Дні тижня: poniedziałek, wtorek, środa, czwartek, piątek, sobota, niedziela.", d: `
+Котра година? | Która jest godzina? | Która godzina?
+Зараз п’ята година. | Jest piąta. | Jest godzina piąta. | Teraz jest piąta.
+О котрій ти закінчуєш? | O której kończysz?
+@ Зустрінемося {a}. | Spotkamy się {b}.
+> о восьмій=o ósmej; о пів на сьому=o wpół do siódmej; у понеділок=w poniedziałek; у середу=w środę; через годину=za godzinę; завтра вранці=jutro rano
+Яке сьогодні число? | Którego dzisiaj mamy? | Którego dziś mamy? | Który dzisiaj jest? | Jaka jest dzisiaj data?
+Я народився в травні. | Urodził{em/am} się w maju.
+Автобус відходить за десять хвилин. | Autobus odjeżdża za dziesięć minut.
+Крамниця зачинена в неділю. | Sklep jest zamknięty w niedzielę. | W niedzielę sklep jest zamknięty.` },
+{ id: "a1_rodz", lv: "A1", g: "👪 Люди і дім", t: "Моя родина", p: "To jest mój… / moja… / moje…",
+  n: "Після «to jest» — називний: To jest mój brat. Mąż — чоловік (муж), mężczyzna — чоловік узагалі.", d: `
+@ Це {a}. | To jest {b}.
+> мій чоловік=mój mąż; моя дружина=moja żona; моя донька=moja córka; мій син=mój syn; моя бабуся=moja babcia
+Мої батьки живуть в Україні. | Moi rodzice mieszkają w Ukrainie. | Moi rodzice mieszkają na Ukrainie.
+Я одружений. (чоловік) | Jestem żonaty.
+Я заміжня. (жінка) | Jestem mężatką. | Jestem zamężna.
+Мій син ходить у садочок. | Mój syn chodzi do przedszkola.
+Скільки років твоїй доньці? | Ile lat ma twoja córka?
+Мій брат старший за мене. | Mój brat jest starszy ode mnie. | Mój brat jest starszy niż ja.
+Я сумую за родиною. | Tęsknię za rodziną.` },
+{ id: "a1_dom", lv: "A1", g: "👪 Люди і дім", t: "Квартира: що не працює", p: "Nie działa… · Zepsuł się…",
+  n: "Не працює (прилад) = nie działa. Nie pracuje — тільки про людину!", d: `
+@ Не працює {a}. | Nie działa {b}.
+> опалення=ogrzewanie; світло=światło; інтернет=internet; ліфт=winda; пральна машина=pralka
+Немає гарячої води. | Nie ma ciepłej wody. | Nie ma gorącej wody.
+Зламався замок. | Zepsuł się zamek. | Zamek się zepsuł.
+Я загубив ключі. | Zgubił{em/am} klucze.
+У ванній протікає кран. | W łazience cieknie kran. | Kran cieknie w łazience.
+Кухня маленька, але зручна. | Kuchnia jest mała, ale wygodna.
+Коли прийде майстер? | Kiedy przyjdzie fachowiec? | Kiedy przyjdzie majster?` },
+{ id: "a1_lek", lv: "A1", g: "🏥 Здоров’я", t: "У лікаря й в аптеці", p: "Boli mnie… · Mam gorączkę",
+  n: "Болить + mnie (не «u mnie»): Boli mnie głowa. Про кілька речей — bolą: Bolą mnie plecy, bolą mnie zęby.", d: `
+@ У мене болить {a}. | Boli mnie {b}.
+> голова=głowa; живіт=brzuch; горло=gardło; рука=ręka; зуб=ząb
+У мене болить спина. | Bolą mnie plecy.
+У мене температура. | Mam gorączkę. | Mam temperaturę.
+У мене алергія на пеніцилін. | Mam alergię na penicylinę. | Jestem uczulony na penicylinę. | Jestem uczulona na penicylinę.
+Я приймаю ці ліки. | Biorę te leki. | Przyjmuję te leki.
+Я хочу записатися до лікаря. | Chcę się zapisać do lekarza. | Chcę zapisać się do lekarza. | Chcę umówić się do lekarza.
+Чи потрібен рецепт? | Czy potrzebna jest recepta? | Czy potrzebuję recepty? | Czy jest potrzebna recepta?
+Прошу щось від кашлю. | Poproszę coś na kaszel. | Proszę coś na kaszel.
+Викличте швидку! | Proszę wezwać karetkę! | Proszę wezwać pogotowie! | Proszę zadzwonić po karetkę!` },
+{ id: "a1_praca", lv: "A1", g: "👷 Робота", t: "Перший день на роботі", p: "Jestem w pracy · Zaczynam o…",
+  n: "На роботі = w pracy, на роботу = do pracy. Szef, kierownik — керівник. Zmiana — зміна.", d: `
+Сьогодні мій перший день. | Dzisiaj jest mój pierwszy dzień. | Dziś jest mój pierwszy dzień. | To mój pierwszy dzień.
+О котрій починається зміна? | O której zaczyna się zmiana?
+Де роздягальня? | Gdzie jest szatnia?
+Що мені робити? | Co mam robić?
+Я вже закінчив. | Już skończył{em/am}.
+Покажіть мені, будь ласка, як це робити. (до пана / пані) | Czy może mi {pan/pani} pokazać, jak to zrobić? | Proszę mi pokazać, jak to zrobić. | Proszę mi pokazać, jak to robić. | Czy może mi {pan/pani} pokazać, jak to robić?
+Коли перерва? | Kiedy jest przerwa? | Kiedy przerwa?
+Обережно, гаряче! | Uwaga, gorące! | Ostrożnie, gorące!
+Я працюю на нічній зміні. | Pracuję na nocnej zmianie. | Pracuję na nocną zmianę.
+Я йду на роботу. | Idę do pracy.
+Мені потрібні рукавиці. | Potrzebuję rękawic. | Potrzebuję rękawiczek.
+Дякую за допомогу. | Dziękuję za pomoc.` },
+/* ---------- A2 ---------- */
+{ id: "a2_past", lv: "A2", g: "⏪ Минуле і майбутнє", t: "Минулий час: robiłem, robiłam", p: "-łem / -łam · -łeś / -łaś · -ł / -ła / -ło",
+  n: "Не «ja robił»! Закінчення показує особу. Чоловік: byłem, жінка: byłam. Програма приймає обидва.", d: `
+Я вчора працював. | Wczoraj pracował{em/am}. | Pracował{em/am} wczoraj.
+Я забув про зустріч. | Zapomniał{em/am} o spotkaniu.
+Я не знав про це. | Nie wiedział{em/am} o tym.
+Де ти був учора? (до чоловіка) | Gdzie byłeś wczoraj? | Gdzie wczoraj byłeś?
+Що ти купила? (до жінки) | Co kupiłaś?
+Він не прийшов. | Nie przyszedł. | On nie przyszedł.
+Вона вийшла годину тому. | Wyszła godzinę temu. | Ona wyszła godzinę temu.
+Я приїхав до Польщі навесні. | Przyjechał{em/am} do Polski wiosną. | Przyjechał{em/am} do Polski na wiosnę.
+Я вже їв. | Już jadł{em/am}.
+Я хотів подзвонити, але не мав часу. | Chciał{em/am} zadzwonić, ale nie miał{em/am} czasu.
+Дощ падав цілий день. | Deszcz padał cały dzień. | Cały dzień padał deszcz.
+Я прочитав твоє повідомлення. | Przeczytał{em/am} twoją wiadomość.` },
+{ id: "a2_byli", lv: "A2", g: "⏪ Минуле і майбутнє", t: "Ми були, вони були: byli чи były", p: "byliśmy / byłyśmy · oni byli / one były",
+  n: "Є хоч один чоловік — byli, robili. Лише жінки, діти чи речі — były, robiły. Наголос: by̱liśmy, zrobi̱liśmy.", d: `
+Ми були на морі. | Byliśmy nad morzem. | Byłyśmy nad morzem.
+Ми вже закінчили. | Już skończyliśmy. | Już skończyłyśmy.
+Мої друзі приїхали з Києва. | Moi przyjaciele przyjechali z Kijowa. | Moi znajomi przyjechali z Kijowa.
+Мої сестри залишилися вдома. | Moje siostry zostały w domu.
+Діти гралися на вулиці. | Dzieci bawiły się na dworze. | Dzieci bawiły się na podwórku.
+Документи були готові вчора. | Dokumenty były gotowe wczoraj. | Wczoraj dokumenty były gotowe.
+Ви вже замовили? (друзі) | Już zamówiliście? | Czy już zamówiliście?
+Ми довго чекали на автобус. | Długo czekaliśmy na autobus. | Długo czekałyśmy na autobus.
+Вони не прийшли на зустріч. (чоловіки) | Nie przyszli na spotkanie. | Oni nie przyszli na spotkanie.
+Магазини були зачинені. | Sklepy były zamknięte.` },
+{ id: "a2_fut", lv: "A2", g: "⏪ Минуле і майбутнє", t: "Майбутній час і плани", p: "będę robić / będę robił · zrobię",
+  n: "Два правильні варіанти: będę pracować і będę pracował(a). Форми «робитиму» у польській немає.", d: `
+Завтра я працюватиму до пізна. | Jutro będę pracować do późna. | Jutro będę pracował do późna. | Jutro będę pracowała do późna.
+Я зателефоную тобі ввечері. | Zadzwonię do ciebie wieczorem. | Wieczorem do ciebie zadzwonię.
+Наступного тижня в мене відпустка. | W przyszłym tygodniu mam urlop. | W następnym tygodniu mam urlop.
+Ми поїдемо в гори. | Pojedziemy w góry.
+Коли ти повернешся? | Kiedy wrócisz?
+Я повернуся через годину. | Wrócę za godzinę. | Będę za godzinę.
+Завтра буде тепло. | Jutro będzie ciepło.
+Я скоро складатиму іспит. | Wkrótce będę zdawać egzamin. | Niedługo będę zdawać egzamin. | Wkrótce będę zdawał egzamin. | Wkrótce będę zdawała egzamin. | Niedługo będę zdawał egzamin. | Niedługo będę zdawała egzamin.
+Що ти робитимеш у вихідні? | Co będziesz robić w weekend? | Co będziesz robił w weekend? | Co będziesz robiła w weekend? | Co robisz w weekend?
+Я подумаю про це. | Zastanowię się nad tym. | Pomyślę o tym.
+Ми плануємо залишитися в Польщі. | Planujemy zostać w Polsce.` },
+{ id: "a2_wizyta", lv: "A2", g: "🏥 Здоров’я і безпека", t: "Реєстратура і прийом", p: "Chciałbym umówić wizytę…",
+  n: "NFZ — безкоштовно за страховкою, prywatnie — платно. Skierowanie — направлення, zwolnienie (L4) — лікарняний.", d: `
+Я хотів би записатися на прийом. (чоловік / жінка) | Chciał{bym/abym} umówić wizytę. | Chciał{bym/abym} umówić się na wizytę. | Chciał{bym/abym} zapisać się na wizytę.
+Який найближчий вільний час для запису? | Jaki jest najbliższy wolny termin?
+Чи це прийом за NFZ? | Czy to wizyta na NFZ?
+Мені потрібне направлення до спеціаліста. | Potrzebuję skierowania do specjalisty.
+Від учора в мене болить живіт. | Od wczoraj boli mnie brzuch. | Boli mnie brzuch od wczoraj.
+У мене паморочиться в голові. | Kręci mi się w głowie. | Mam zawroty głowy.
+Чи можу я отримати лікарняний? | Czy mogę dostać zwolnienie? | Czy mogę dostać zwolnienie lekarskie?
+Я на третьому місяці вагітності. | Jestem w trzecim miesiącu ciąży.
+Скільки разів на день приймати ці ліки? | Ile razy dziennie brać te leki? | Ile razy dziennie mam brać te leki? | Ile razy dziennie przyjmować te leki?
+Моя дитина має високу температуру. | Moje dziecko ma wysoką gorączkę. | Moje dziecko ma gorączkę. | Moje dziecko ma wysoką temperaturę.
+Чи тут є лікар, який розмовляє українською? | Czy jest tu lekarz, który mówi po ukraińsku?` },
+{ id: "a2_urzad", lv: "A2", g: "🏛️ Установи", t: "В установі: PESEL і документи", p: "Chciałbym złożyć wniosek o…",
+  n: "Wniosek o + знахідний: wniosek o kartę pobytu. Urząd — установа, okienko — віконце, podpis — підпис.", d: `
+@ Я хочу подати заяву на {a}. | Chcę złożyć wniosek o {b}.
+> номер PESEL=numer PESEL; карту побиту (посвідку на проживання)=kartę pobytu; допомогу на дитину=świadczenie na dziecko; громадянство=obywatelstwo
+Які документи потрібні? | Jakie dokumenty są potrzebne?
+Де я маю підписати? | Gdzie mam podpisać? | Gdzie mam się podpisać?
+Чи можна записатися на прийом через інтернет? | Czy można umówić wizytę przez internet?
+Мій паспорт уже нечинний. | Mój paszport jest już nieważny. | Mój paszport stracił ważność.
+Я хочу змінити адресу. | Chcę zmienić adres.
+Скільки треба чекати на рішення? | Ile trzeba czekać na decyzję? | Jak długo trzeba czekać na decyzję?
+Чи потрібен присяжний переклад? | Czy potrzebne jest tłumaczenie przysięgłe?
+Хто останній у черзі? | Kto jest ostatni w kolejce? | Kto ostatni?
+Я не маю цього документа із собою. | Nie mam tego dokumentu przy sobie. | Nie mam przy sobie tego dokumentu. | Nie mam tego dokumentu ze sobą. | Nie mam ze sobą tego dokumentu.` },
+{ id: "a2_mieszk", lv: "A2", g: "🏠 Житло", t: "Оренда квартири", p: "Szukam mieszkania do wynajęcia",
+  n: "Kaucja — застава, czynsz — плата за утримання / оренду, media — комунальні послуги, umowa najmu — договір оренди.", d: `
+Я шукаю квартиру в оренду. | Szukam mieszkania do wynajęcia. | Szukam mieszkania na wynajem.
+Чи оголошення ще актуальне? | Czy ogłoszenie jest nadal aktualne? | Czy ogłoszenie jest jeszcze aktualne?
+Скільки коштує оренда на місяць? | Ile kosztuje wynajem miesięcznie? | Ile kosztuje wynajem na miesiąc?
+Чи комунальні входять у ціну? | Czy media są wliczone w cenę? | Czy media są w cenie?
+Яка застава? | Ile wynosi kaucja? | Jaka jest kaucja?
+Чи можна з дітьми? | Czy można z dziećmi?
+Чи можна з твариною? | Czy można ze zwierzęciem? | Czy można ze zwierzakiem?
+Коли я можу подивитися квартиру? | Kiedy mogę obejrzeć mieszkanie?
+Я хочу підписати договір на рік. | Chcę podpisać umowę na rok.
+Чи можна тут зареєструвати місце проживання? | Czy można się tu zameldować? | Czy mogę się tu zameldować?
+Сусіди зверху дуже шумлять. | Sąsiedzi z góry bardzo hałasują.` },
+{ id: "a2_szkola", lv: "A2", g: "👪 Діти і школа", t: "Дитина в школі", p: "Chcę zapisać dziecko do…",
+  n: "Wychowawczyni — класна керівниця, zebranie — батьківські збори, świetlica — група продовженого дня.", d: `
+Я хочу записати дитину до школи. | Chcę zapisać dziecko do szkoły.
+Моя донька у третьому класі. | Moja córka jest w trzeciej klasie. | Moja córka chodzi do trzeciej klasy.
+Мій син сьогодні не прийде, він хворий. | Mój syn dzisiaj nie przyjdzie, jest chory. | Mój syn dziś nie przyjdzie, jest chory.
+Коли батьківські збори? | Kiedy jest zebranie rodziców? | Kiedy jest zebranie?
+Чи школа пропонує додаткові уроки польської? | Czy szkoła oferuje dodatkowe lekcje polskiego?
+О котрій я маю забрати дитину? | O której mam odebrać dziecko?
+Він добре розуміє, але боїться говорити. | Dobrze rozumie, ale boi się mówić. | On dobrze rozumie, ale boi się mówić.
+У неї немає друзів у класі. | Ona nie ma przyjaciół w klasie. | Nie ma przyjaciół w klasie.
+Прошу пояснити мені це завдання. | Proszę mi wyjaśnić to zadanie. | Proszę wyjaśnić mi to zadanie.
+Чи обіди в школі платні? | Czy obiady w szkole są płatne?` },
+{ id: "a2_grzecz", lv: "A2", g: "🧱 Основа мови", t: "Ввічливі прохання: czy mógłby pan…", p: "Czy mógłby pan / mogłaby pani + -ć",
+  n: "Mógłby pan (до чоловіка), mogłaby pani (до жінки). Це найввічливіша форма — українці часто звучать надто різко без неї.", d: `
+@ Чи не могли б ви {a}? (до пана / пані) | Czy {mógłby pan/mogłaby pani} {b}?
+> мені допомогти=mi pomóc; зачекати хвилинку=chwilę poczekać; відчинити вікно=otworzyć okno; говорити голосніше=mówić głośniej; пояснити це ще раз=wyjaśnić to jeszcze raz
+Чи не заважаю? | Czy nie przeszkadzam? | Nie przeszkadzam?
+Чи можу щось запитати? | Czy mogę o coś zapytać? | Mogę o coś zapytać?
+Чи ви не проти, якщо я відчиню вікно? (до пана / пані) | Czy nie będzie {panu/pani} przeszkadzać, jeśli otworzę okno? | Czy nie ma {pan/pani} nic przeciwko, jeśli otworzę okno?
+Вибачте за запізнення. | Przepraszam za spóźnienie.
+Нічого страшного. | Nic nie szkodzi. | Nic się nie stało.
+Дуже дякую за допомогу. | Bardzo dziękuję za pomoc. | Dziękuję bardzo za pomoc.
+Прошу передзвонити пізніше. | Proszę zadzwonić później. | Proszę oddzwonić później.` },
+{ id: "a2_sie", lv: "A2", g: "🧱 Основа мови", t: "Дієслова з się", p: "Bardzo się cieszę · Uczę się…",
+  n: "Się — окреме слово, найчастіше друге в реченні. Uczyć się + родовий: uczę się polskiego.", d: `
+Я дуже радію. | Bardzo się cieszę.
+Я завжди вчуся ввечері. | Zawsze uczę się wieczorem. | Zawsze się uczę wieczorem.
+Мені подобається це місто. | Podoba mi się to miasto. | To miasto mi się podoba.
+Я погано почуваюся. | Źle się czuję. | Czuję się źle.
+Де ми зустрінемося? | Gdzie się spotkamy?
+Не хвилюйся! | Nie martw się! | Nie przejmuj się!
+Я цікавлюся історією. | Interesuję się historią.
+Я запізнився на автобус. | Spóźnił{em/am} się na autobus.
+Я боюся говорити телефоном. | Boję się rozmawiać przez telefon. | Boję się mówić przez telefon.
+Ми познайомилися на роботі. | Poznaliśmy się w pracy. | Poznałyśmy się w pracy.
+Поспішай! | Pospiesz się! | Pośpiesz się!` },
+{ id: "a2_ruch", lv: "A2", g: "🚆 Дорога", t: "Транспорт: iść, jechać, chodzić", p: "idę / jadę (зараз) · chodzę / jeżdżę (зазвичай)",
+  n: "На автобусі — autobusem (орудний, без прийменника). Пересадка — przesiadka, запізнення — opóźnienie.", d: `
+Я їду на роботу автобусом. | Jadę do pracy autobusem. | Jadę autobusem do pracy.
+Зазвичай я їжджу велосипедом. | Zwykle jeżdżę rowerem. | Zazwyczaj jeżdżę rowerem.
+З якої платформи відходить потяг? | Z którego peronu odjeżdża pociąg?
+Чи цей автобус їде до центру? | Czy ten autobus jedzie do centrum?
+Де я маю пересісти? | Gdzie mam się przesiąść? | Gdzie muszę się przesiąść?
+Потяг запізнюється на двадцять хвилин. | Pociąg jest opóźniony o dwadzieścia minut. | Pociąg ma dwadzieścia minut opóźnienia. | Pociąg spóźnia się dwadzieścia minut.
+Прошу квиток до Кракова на завтра. | Poproszę bilet do Krakowa na jutro. | Proszę bilet do Krakowa na jutro.
+На наступній зупинці я виходжу. | Wysiadam na następnym przystanku. | Na następnym przystanku wysiadam.
+Це місце вільне? | Czy to miejsce jest wolne? | To miejsce jest wolne?
+Я загубив квиток. | Zgubił{em/am} bilet.
+Ходімо пішки! | Chodźmy pieszo! | Chodźmy na piechotę!` },
+{ id: "a2_pracaz", lv: "A2", g: "👷 Робота", t: "На зміні: завдання і проблеми", p: "Brakuje… · Skończyły się…",
+  n: "Szkolenie BHP — інструктаж з безпеки. Awaria — поломка. Zgłosić — повідомити.", d: `
+Машина не працює. | Maszyna nie działa. | Ta maszyna nie działa.
+Закінчилися коробки. | Skończyły się kartony. | Skończyły się pudełka.
+Чи я роблю це правильно? | Czy robię to dobrze? | Czy dobrze to robię?
+Мені треба вийти на п’ять хвилин. | Muszę wyjść na pięć minut.
+Кому я маю про це повідомити? | Komu mam to zgłosić?
+Я поранив руку. | Skaleczył{em/am} się w rękę. | Zranił{em/am} się w rękę. | Skaleczył{em/am} rękę. | Zranił{em/am} rękę.
+Чи можу я помінятися зміною? | Czy mogę zamienić się zmianą? | Czy mogę się zamienić zmianą?
+У суботу я не можу працювати. | W sobotę nie mogę pracować. | Nie mogę pracować w sobotę.
+Це занадто важке, мені потрібна допомога. | To jest za ciężkie, potrzebuję pomocy. | To jest zbyt ciężkie, potrzebuję pomocy.
+Я маю інструктаж з безпеки. | Mam szkolenie BHP.
+Скільки ще залишилося? | Ile jeszcze zostało?
+Завтра я прийду на годину пізніше. | Jutro przyjdę godzinę później. | Jutro przyjdę o godzinę później.` },
+{ id: "a2_tel", lv: "A2", g: "📞 Телефон", t: "Розмова телефоном", p: "Dzień dobry, dzwonię w sprawie…",
+  n: "Телефоном не бачимо губ, тому говори повільно й чітко. W sprawie + родовий: w sprawie pracy.", d: `
+@ Добрий день, я дзвоню щодо {a}. | Dzień dobry, dzwonię w sprawie {b}.
+> роботи=pracy; оголошення=ogłoszenia; квартири=mieszkania; рахунку=rachunku
+Чи можу я розмовляти з паном Ковальським? | Czy mogę rozmawiać z panem Kowalskim? | Czy mogę mówić z panem Kowalskim?
+Хто дзвонить? | Kto dzwoni? | Kto mówi?
+Погано вас чую. (до пана / пані) | Słabo {pana/panią} słyszę. | Źle {pana/panią} słyszę.
+Прошу залишити повідомлення. | Proszę zostawić wiadomość.
+Я передзвоню за п’ять хвилин. | Oddzwonię za pięć minut. | Zadzwonię za pięć minut.
+Ви помилилися номером. | To pomyłka. | Pomyłka.
+Чи можете надіслати це електронною поштою? (до пана / пані) | Czy może {pan/pani} wysłać to mailem? | Czy może {pan/pani} to wysłać mailem?
+Прошу продиктувати номер. | Proszę podyktować numer.` },
+{ id: "a2_kawiarnia", lv: "A2", g: "☕ Дозвілля", t: "Друзі, кафе, вихідні", p: "Masz ochotę na…?",
+  n: "Mieć ochotę na + знахідний — хотіти, мати бажання. Spotkać się — зустрітися.", d: `
+@ Хочеш {a}? | Masz ochotę na {b}? | Chcesz {b}?
+> каву=kawę; піцу=pizzę; морозиво=lody
+Хочеш прогулятися? | Masz ochotę na spacer? | Chcesz się przejść? | Chcesz iść na spacer?
+Що ти робиш у суботу? | Co robisz w sobotę?
+Ходімо в кіно! | Chodźmy do kina!
+Я пригощаю! | Ja stawiam! | Ja płacę!
+Це був чудовий вечір. | To był wspaniały wieczór. | To był świetny wieczór.
+Я люблю готувати борщ. | Lubię gotować barszcz.
+Ми святкуємо день народження. | Świętujemy urodziny. | Obchodzimy urodziny.
+Усього найкращого! | Wszystkiego najlepszego!
+Може, наступного разу. | Może następnym razem.
+На здоров’я! (тост) | Na zdrowie!` },
+/* ---------- B1 ---------- */
+{ id: "b1_cond", lv: "B1", g: "🧠 Складніша граматика", t: "Якби: gdybym, zrobiłbym", p: "Gdybym miał…, to bym…",
+  n: "Gdybym, gdybyś, gdyby, gdybyśmy: «би» разом з особою. Наголос не рухається: zro̱biłbym, po̱szedłbym.", d: `
+Якби я мав час, я вчився б щодня. | Gdybym miał{/a} czas, uczył{bym/abym} się codziennie.
+На твоєму місці я поговорив би з керівником. | Na twoim miejscu porozmawiał{bym/abym} z kierownikiem.
+Якби я знав раніше, я прийшов би. (чоловік) | Gdybym wiedział wcześniej, przyszedłbym.
+Якби я знала раніше, я прийшла б. (жінка) | Gdybym wiedziała wcześniej, przyszłabym.
+Чи міг би ти мені позичити сто злотих? (до чоловіка) | Czy mógłbyś mi pożyczyć sto złotych? | Mógłbyś mi pożyczyć sto złotych?
+Ми поїхали б додому, якби було безпечно. | Pojechalibyśmy do domu, gdyby było bezpiecznie. | Wrócilibyśmy do domu, gdyby było bezpiecznie.
+Що б ти зробив? (до чоловіка) | Co byś zrobił? | Co zrobiłbyś?
+Якщо буде дощ, ми залишимося вдома. | Jeśli będzie padać, zostaniemy w domu. | Jeżeli będzie padać, zostaniemy w domu. | Jeśli będzie padał deszcz, zostaniemy w domu.
+Я волів би працювати вдень. (чоловік / жінка) | Wolał{bym/abym} pracować w dzień.
+Було б добре, якби всі прийшли. | Byłoby dobrze, gdyby wszyscy przyszli. | Byłoby miło, gdyby wszyscy przyszli.` },
+{ id: "b1_zeby", lv: "B1", g: "🧠 Складніша граматика", t: "Щоб: żeby, żebym, żebyś", p: "Chcę, żebyś… · Uczę się, żeby…",
+  n: "Żeby теж бере особу: żebym zrobił, żebyś zrobił, żebyśmy zrobili. Перед żeby, że, który завжди кома.", d: `
+Я хочу, щоб ти мені допоміг. (до чоловіка) | Chcę, żebyś mi pomógł.
+Я вчуся польської, щоб знайти кращу роботу. | Uczę się polskiego, żeby znaleźć lepszą pracę. | Uczę się polskiego, aby znaleźć lepszą pracę.
+Керівник просив, щоб ми залишилися довше. | Kierownik prosił, żebyśmy zostali dłużej. | Kierownik prosił, żebyśmy zostały dłużej.
+Важливо, щоб усі були вчасно. | Ważne, żeby wszyscy byli na czas. | Ważne, żeby wszyscy byli punktualnie. | Ważne jest, żeby wszyscy byli na czas.
+Скажи йому, щоб він подзвонив. | Powiedz mu, żeby zadzwonił.
+Я приїхав, щоб працювати. | Przyjechał{em/am}, żeby pracować.
+Я записав, щоб не забути. | Zapisał{em/am}, żeby nie zapomnieć.
+Лікарка порадила, щоб я більше відпочивав. | Lekarka poradziła, żebym więcej odpoczywał{/a}.
+Немає сенсу, щоб ти чекала. (до жінки) | Nie ma sensu, żebyś czekała.` },
+{ id: "b1_ktory", lv: "B1", g: "🧠 Складніша граматика", t: "Який: który, która, które", p: "…, który / która / o którym…",
+  n: "Który завжди після коми й у потрібному відмінку: człowiek, z którym pracuję; sprawa, o której mówiłem.", d: `
+Це людина, яка мені допомогла. | To jest człowiek, który mi pomógł. | To jest osoba, która mi pomogła. | To człowiek, który mi pomógł. | To osoba, która mi pomogła.
+Квартира, яку ми винаймаємо, дуже мала. | Mieszkanie, które wynajmujemy, jest bardzo małe.
+Колега, з яким я працюю, з Харкова. | Kolega, z którym pracuję, jest z Charkowa.
+Це справа, про яку я говорив. | To jest sprawa, o której mówił{em/am}. | To sprawa, o której mówił{em/am}.
+Я шукаю курс, який починається у вересні. | Szukam kursu, który zaczyna się we wrześniu.
+Документи, які ви надіслали, неповні. (до пана / пані) | Dokumenty, które {pan wysłał/pani wysłała}, są niekompletne. | Dokumenty, które {pan przysłał/pani przysłała}, są niekompletne.
+Жінка, якій я допомагаю, хвора. | Kobieta, której pomagam, jest chora.
+Місто, у якому я народився, гарне. | Miasto, w którym się urodził{em/am}, jest piękne.
+Не всі, хто подав заяву, отримали відповідь. | Nie wszyscy, którzy złożyli wniosek, dostali odpowiedź. | Nie wszyscy, którzy złożyli wniosek, otrzymali odpowiedź.` },
+{ id: "b1_opinia", lv: "B1", g: "💬 Розмова", t: "Моя думка", p: "Moim zdaniem… · Zgadzam się…",
+  n: "На мою думку = moim zdaniem. З одного боку… з іншого = z jednej strony… z drugiej strony.", d: `
+На мою думку, це добра ідея. | Moim zdaniem to dobry pomysł. | Według mnie to dobry pomysł. | Moim zdaniem to jest dobry pomysł.
+Я з вами погоджуюся. (до пана / пані) | Zgadzam się z {panem/panią}.
+Я не зовсім згоден. | Nie do końca się zgadzam. | Nie całkiem się zgadzam.
+З одного боку, це дешево, а з іншого — далеко. | Z jednej strony to jest tanie, a z drugiej daleko. | Z jednej strony jest tanio, a z drugiej daleko.
+Мені здається, що ти маєш рацію. | Wydaje mi się, że masz rację.
+Це залежить від ситуації. | To zależy od sytuacji.
+Я в цьому не впевнений. | Nie jestem tego pewny. | Nie jestem tego pewna. | Nie jestem tego pewien.
+Правду кажучи, я не знаю. | Szczerze mówiąc, nie wiem. | Prawdę mówiąc, nie wiem.
+Я мав на увазі щось інше. | Miał{em/am} na myśli coś innego. | Chodziło mi o coś innego.
+Найважливіше, щоб діти були в безпеці. | Najważniejsze, żeby dzieci były bezpieczne.
+Я розумію твою точку зору. | Rozumiem twój punkt widzenia.` },
+{ id: "b1_rozmowa", lv: "B1", g: "💼 Кар’єра", t: "Співбесіда", p: "Mam doświadczenie w… · Zależy mi na…",
+  n: "Doświadczenie w + місцевий: w sprzedaży, w gastronomii. Zależy mi na — для мене важливо.", d: `
+@ Я маю досвід {a}. | Mam doświadczenie w {b}.
+> у продажах=sprzedaży; у гастрономії=gastronomii; у бухгалтерії=księgowości; на будівництві=budownictwie
+За фахом я вчитель. (чоловік / жінка) | Z zawodu jestem {nauczycielem/nauczycielką}. | Jestem z zawodu {nauczycielem/nauczycielką}.
+Я працював у цій фірмі п’ять років. | Pracował{em/am} w tej firmie przez pięć lat. | Pracował{em/am} w tej firmie pięć lat.
+Я швидко вчуся. | Szybko się uczę. | Uczę się szybko.
+Моя сильна риса — терпіння. | Moją mocną stroną jest cierpliwość. | Moja mocna strona to cierpliwość.
+Для мене важлива стабільна робота. | Zależy mi na stabilnej pracy. | Ważna jest dla mnie stabilna praca.
+Я можу почати відразу. | Mogę zacząć od razu. | Mogę zacząć od zaraz.
+Які мої обов’язки? | Jakie będą moje obowiązki? | Jakie są moje obowiązki?
+Чи є можливість підвищення на посаді? | Czy jest możliwość awansu?
+Я хотів би заробляти щонайменше шість тисяч брутто. (чоловік / жінка) | Chciał{bym/abym} zarabiać co najmniej sześć tysięcy brutto.
+Моя польська ще не ідеальна, але я щодня вчуся. | Mój polski nie jest jeszcze idealny, ale uczę się codziennie.
+Коли я можу чекати на відповідь? | Kiedy mogę spodziewać się odpowiedzi? | Kiedy mogę się spodziewać odpowiedzi?` },
+{ id: "b1_umowa", lv: "B1", g: "💼 Кар’єра", t: "Договір, зарплата, права", p: "umowa o pracę · umowa zlecenie",
+  n: "Umowa o pracę — трудовий договір (відпустка, лікарняні), umowa zlecenie — цивільна угода. Pensja / wypłata — зарплата.", d: `
+Я хотів би поговорити про підвищення зарплати. (чоловік / жінка) | Chciał{bym/abym} porozmawiać o podwyżce.
+Я ще не отримав зарплати за минулий місяць. | Nie dostał{em/am} jeszcze wypłaty za zeszły miesiąc. | Jeszcze nie dostał{em/am} wypłaty za zeszły miesiąc.
+Чи понаднормові оплачуються? | Czy nadgodziny są płatne? | Czy nadgodziny są płacone?
+Мені належить двадцять днів відпустки. | Przysługuje mi dwadzieścia dni urlopu.
+Перш ніж підписати, я хочу прочитати договір. | Zanim podpiszę, chcę przeczytać umowę. | Zanim podpiszę umowę, chcę ją przeczytać.
+Який строк попередження про звільнення? | Jaki jest okres wypowiedzenia?
+Я хочу подати заяву на відпустку. | Chcę złożyć wniosek o urlop.
+Прошу видати мені довідку про працевлаштування. | Proszę o zaświadczenie o zatrudnieniu. | Proszę o wydanie zaświadczenia o zatrudnieniu.
+Чи роботодавець сплачує внески до ZUS? | Czy pracodawca opłaca składki ZUS? | Czy pracodawca płaci składki ZUS?
+Це не відповідає договору. | To jest niezgodne z umową. | To jest niezgodne z umową o pracę. | To nie jest zgodne z umową.` },
+{ id: "b1_pobyt", lv: "B1", g: "🏛️ Установи", t: "Легалізація і складні справи", p: "Moja sprawa jest w toku",
+  n: "Wezwanie — виклик / вимога, odwołanie — оскарження, decyzja — рішення, w toku — у процесі розгляду.", d: `
+Моя справа ще розглядається. | Moja sprawa jest w toku. | Moja sprawa jest jeszcze w toku. | Moja sprawa jest jeszcze rozpatrywana.
+Я отримав лист з установи, але не розумію його. | Dostał{em/am} list z urzędu, ale go nie rozumiem.
+Мені треба доповнити документи. | Muszę uzupełnić dokumenty.
+Який термін подання документів? | Jaki jest termin złożenia dokumentów? | Do kiedy trzeba złożyć dokumenty?
+Я хочу оскаржити це рішення. | Chcę odwołać się od tej decyzji. | Chcę się odwołać od tej decyzji.
+Чи є безкоштовна юридична допомога? | Czy jest bezpłatna pomoc prawna? | Czy jest darmowa pomoc prawna?
+Мені потрібен сертифікат зі знання польської. | Potrzebuję certyfikatu ze znajomości języka polskiego. | Potrzebuję certyfikatu z języka polskiego.
+Я уповноважую свою дружину. | Upoważniam swoją żonę. | Upoważniam moją żonę.
+Прошу про письмову відповідь. | Proszę o odpowiedź na piśmie. | Proszę o pisemną odpowiedź.
+Де я можу перевірити стан справи? | Gdzie mogę sprawdzić status sprawy? | Gdzie mogę sprawdzić stan sprawy?` },
+{ id: "b1_egz", lv: "B1", g: "🎓 Іспит B1", t: "Усна частина: опис і розповідь", p: "Na zdjęciu widać… · Po pierwsze…",
+  n: "На усному іспиті описують фото й висловлюють думку. На фото = na zdjęciu. На передньому плані = na pierwszym planie.", d: `
+На фото видно родину за столом. | Na zdjęciu widać rodzinę przy stole.
+На передньому плані стоїть жінка. | Na pierwszym planie stoi kobieta.
+Позаду видно гори. | W tle widać góry. | Z tyłu widać góry.
+Мабуть, вони святкують день народження. | Prawdopodobnie świętują urodziny. | Chyba świętują urodziny.
+Ця людина виглядає втомленою. | Ta osoba wygląda na zmęczoną.
+По-перше, це корисно для здоров’я, а по-друге — дешево. | Po pierwsze, to jest zdrowe, a po drugie, tanie.
+Тому я вважаю, що варто вчити мови. | Dlatego uważam, że warto uczyć się języków.
+Підсумовуючи, я хочу сказати, що це важливо. | Podsumowując, chcę powiedzieć, że to jest ważne. | Podsumowując, chcę powiedzieć, że to ważne.
+Чи могли б ви повторити запитання? (до пана / пані) | Czy {mógłby pan/mogłaby pani} powtórzyć pytanie?
+Це нагадує мені моє дитинство. | To przypomina mi moje dzieciństwo. | Przypomina mi to moje dzieciństwo.` },
+{ id: "b1_wojna", lv: "B1", g: "💬 Розмова", t: "Моя історія", p: "Przyjechałam do Polski, bo…",
+  n: "Коротко й спокійно розкажи про себе. Якщо не хочеш відповідати: Wolę o tym nie mówić.", d: `
+Я приїхав до Польщі через війну. | Przyjechał{em/am} do Polski z powodu wojny. | Przyjechał{em/am} do Polski przez wojnę.
+Мій чоловік залишився в Україні. | Mój mąż został w Ukrainie. | Mój mąż został na Ukrainie.
+Спочатку було дуже важко. | Na początku było bardzo trudno. | Na początku było bardzo ciężko.
+Поляки нам дуже допомогли. | Polacy bardzo nam pomogli.
+Я волію про це не говорити. | Wolę o tym nie mówić. | Wolę o tym nie rozmawiać.
+Я звик до життя тут. | Przyzwyczaił{em/am} się do życia tutaj. | Przyzwyczaił{em/am} się do tutejszego życia.
+Я ще не знаю, чи повернемося. | Jeszcze nie wiem, czy wrócimy. | Nie wiem jeszcze, czy wrócimy.
+Мої діти вже говорять без акценту. | Moje dzieci mówią już bez akcentu. | Moje dzieci już mówią bez akcentu.
+Мені бракує моїх близьких. | Brakuje mi moich bliskich. | Tęsknię za bliskimi.
+Я почав тут нове життя. | Zacząłem tu nowe życie. | Zaczęłam tu nowe życie.` },
+{ id: "b1_potocz", lv: "B1", g: "💬 Розмова", t: "Як говорять поляки насправді", p: "Spoko · Daj spokój · Nie ma sprawy",
+  n: "Розмовні вислови для друзів і колег. В установі краще казати офіційно.", d: `
+Без проблем! | Nie ma sprawy! | Nie ma problemu!
+Та годі тобі! | Daj spokój!
+Гаразд, домовилися. | Dobra, jesteśmy umówieni. | Dobrze, jesteśmy umówieni.
+Мені однаково. | Wszystko mi jedno. | Jest mi wszystko jedno.
+Тримаю за тебе кулаки! | Trzymam za ciebie kciuki! | Trzymam kciuki!
+Я не маю поняття. | Nie mam pojęcia.
+Це дрібниця. | To drobiazg. | To drobnostka.
+Дай знати, коли будеш удома. | Daj znać, jak będziesz w domu. | Daj znać, kiedy będziesz w domu.
+Я зараз прийду. | Zaraz przyjdę. | Zaraz będę.
+Мені не до жартів. | Nie jest mi do śmiechu. | Nie do śmiechu mi.
+Та ти що! | No co ty! | Nie gadaj!` }
+];
+
+/* ===== СЛОВА. Рядок: українською | польською | приклад | переклад прикладу | інший правильний варіант */
+const DECKS = [
+{ id: "w_ludzie", lv: "A1", t: "👨‍👩‍👧 Люди і родина", d: `
+чоловік (муж) | mąż | Mój mąż jest w pracy. | Мій чоловік на роботі.
+дружина | żona | Moja żona gotuje obiad. | Моя дружина готує обід.
+чоловік (не жінка) | mężczyzna | Ten mężczyzna czeka na pana. | Цей чоловік чекає на вас.
+жінка | kobieta | Ta kobieta jest lekarką. | Ця жінка — лікарка.
+людина | człowiek | To dobry człowiek. | Це добра людина.
+люди | ludzie | Tu jest dużo ludzi. | Тут багато людей.
+дитина | dziecko | Dziecko śpi. | Дитина спить.
+донька | córka | Moja córka ma pięć lat. | Моїй доньці п’ять років.
+батьки | rodzice | Moi rodzice mieszkają w Kijowie. | Мої батьки живуть у Києві.
+дідусь | dziadek | Dziadek czyta gazetę. | Дідусь читає газету.
+дядько | wujek | Wujek mieszka w Gdańsku. | Дядько живе в Гданську.
+тітка | ciocia | Ciocia przyjedzie jutro. | Тітка приїде завтра. | ciotka
+друг | przyjaciel | To mój najlepszy przyjaciel. | Це мій найкращий друг.
+знайомий, приятель | kolega | Kolega z pracy mi pomógł. | Колега з роботи мені допоміг. | znajomy
+сусід | sąsiad | Mój sąsiad jest bardzo miły. | Мій сусід дуже милий.` },
+{ id: "w_jedz", lv: "A1", t: "🍞 Їжа", d: `
+хліб | chleb | Kupiłam świeży chleb. | Я купила свіжий хліб.
+картопля | ziemniaki | Ziemniaki są gotowe. | Картопля готова. | ziemniak
+цибуля | cebula | Nie lubię cebuli. | Я не люблю цибулі.
+часник | czosnek | Dodaj trochę czosnku. | Додай трохи часнику.
+буряк | burak | Barszcz robi się z buraków. | Борщ роблять із буряків.
+овочі | warzywa | Jem dużo warzyw. | Я їм багато овочів.
+фрукти | owoce | Owoce są drogie zimą. | Фрукти взимку дорогі.
+полуниця | truskawka | Truskawki są słodkie. | Полуниці солодкі.
+м’ясо | mięso | Nie jem mięsa. | Я не їм м’яса.
+курка (м’ясо) | kurczak | Poproszę kurczaka z ryżem. | Курку з рисом, будь ласка.
+яловичина | wołowina | Wołowina jest droższa. | Яловичина дорожча.
+сир (твердий) | ser | Kanapka z serem. | Канапка із сиром.
+сир (домашній) | twaróg | Pierogi z twarogiem. | Вареники із сиром.
+сніданок | śniadanie | Jem śniadanie o siódmej. | Я снідаю о сьомій.
+вечеря | kolacja | Kolacja jest na stole. | Вечеря на столі.` },
+{ id: "w_dom", lv: "A1", t: "🏠 Дім", d: `
+квартира | mieszkanie | Mamy nowe mieszkanie. | У нас нова квартира.
+кімната | pokój | Mój pokój jest mały. | Моя кімната маленька.
+кухня | kuchnia | Jestem w kuchni. | Я на кухні.
+ванна кімната | łazienka | Gdzie jest łazienka? | Де ванна кімната?
+стілець | krzesło | Usiądź na krześle. | Сядь на стілець.
+крісло | fotel | Ten fotel jest wygodny. | Це крісло зручне.
+диван | kanapa | Śpię na kanapie. | Я сплю на дивані. | sofa
+килим | dywan | Dywan jest brudny. | Килим брудний.
+дзеркало | lustro | Lustro wisi w łazience. | Дзеркало висить у ванній.
+шафа | szafa | Kurtka jest w szafie. | Куртка в шафі.
+вікно | okno | Otwórz okno. | Відчини вікно.
+двері | drzwi | Zamknij drzwi. | Зачини двері.
+сходи | schody | Uwaga na schody! | Обережно, сходи!
+рушник | ręcznik | Potrzebuję czystego ręcznika. | Мені потрібен чистий рушник.
+ковдра | kołdra | Ta kołdra jest ciepła. | Ця ковдра тепла.` },
+{ id: "w_miasto", lv: "A1", t: "🏙️ Місто", d: `
+вулиця | ulica | To jest spokojna ulica. | Це спокійна вулиця.
+вокзал | dworzec | Jadę na dworzec. | Їду на вокзал.
+зупинка | przystanek | Przystanek jest za rogiem. | Зупинка за рогом.
+потяг | pociąg | Pociąg się spóźnia. | Потяг запізнюється.
+квиток | bilet | Kup bilet w automacie. | Купи квиток в автоматі.
+лікарня | szpital | Szpital jest daleko. | Лікарня далеко.
+церква (православна) | cerkiew | Cerkiew jest otwarta w niedzielę. | Церква відчинена в неділю.
+костел | kościół | Obok jest stary kościół. | Поруч старий костел.
+площа | plac | Spotkamy się na placu. | Зустрінемося на площі.
+міст | most | Idziemy przez most. | Ідемо через міст.
+центр | centrum | Mieszkam w centrum. | Я живу в центрі.
+кордон | granica | Granica jest niedaleko. | Кордон недалеко.
+місце | miejsce | To miejsce jest wolne. | Це місце вільне.
+місто | miasto | To duże miasto. | Це велике місто.` },
+{ id: "w_czas", lv: "A1", t: "📅 Час", d: `
+сьогодні | dzisiaj | Dzisiaj mam wolne. | Сьогодні в мене вихідний. | dziś
+завтра | jutro | Do jutra! | До завтра!
+учора | wczoraj | Wczoraj padał deszcz. | Учора йшов дощ.
+ранок | rano | Rano piję kawę. | Вранці я п’ю каву. | poranek
+вечір | wieczór | To był miły wieczór. | Це був приємний вечір.
+тиждень | tydzień | Wracam za tydzień. | Повертаюся через тиждень.
+місяць (січень, лютий…) | miesiąc | Pracuję tu od miesiąca. | Я працюю тут місяць.
+рік | rok | Mieszkam tu rok. | Я живу тут рік.
+година | godzina | To trwa godzinę. | Це триває годину.
+хвилина | minuta | Poczekaj minutę. | Зачекай хвилину.
+завжди | zawsze | Zawsze jestem punktualny. | Я завжди пунктуальний.
+ніколи | nigdy | Nigdy nie paliłem. | Я ніколи не курив.
+часто | często | Często tu przychodzę. | Я часто сюди приходжу.
+іноді | czasami | Czasami tęsknię za domem. | Іноді я сумую за домом. | czasem
+зараз | teraz | Teraz nie mogę rozmawiać. | Зараз не можу говорити.` },
+{ id: "w_cialo", lv: "A1", t: "🩺 Тіло і здоров’я", d: `
+голова | głowa | Boli mnie głowa. | У мене болить голова.
+рука | ręka | Podnieś rękę. | Підніми руку.
+нога | noga | Złamałem nogę. | Я зламав ногу.
+спина | plecy | Bolą mnie plecy. | У мене болить спина.
+живіт | brzuch | Dziecko boli brzuch. | У дитини болить живіт.
+горло | gardło | Mam chore gardło. | У мене хворе горло.
+зуб | ząb | Ten ząb mnie boli. | Цей зуб болить.
+око | oko | Coś mi wpadło do oka. | Щось потрапило мені в око.
+вухо | ucho | Nie słyszę na lewe ucho. | Не чую на ліве вухо.
+серце | serce | Mam chore serce. | У мене хворе серце.
+кров | krew | Muszę zbadać krew. | Мені треба здати аналіз крові.
+ліки | leki | Biorę leki dwa razy dziennie. | Приймаю ліки двічі на день. | lekarstwa
+нежить | katar | Mam katar i kaszel. | У мене нежить і кашель.
+кашель | kaszel | Kaszel nie mija. | Кашель не минає.` },
+{ id: "w_ubr", lv: "A1", t: "👕 Одяг і покупки", d: `
+взуття | buty | Te buty są za małe. | Це взуття замале. | obuwie
+шкарпетки | skarpetki | Potrzebuję ciepłych skarpetek. | Мені потрібні теплі шкарпетки.
+штани | spodnie | Te spodnie są za długie. | Ці штани задовгі.
+сорочка | koszula | Biała koszula na rozmowę. | Біла сорочка на співбесіду.
+сукня | sukienka | Ładna sukienka! | Гарна сукня! | suknia
+куртка | kurtka | Zimowa kurtka jest w szafie. | Зимова куртка в шафі.
+шапка | czapka | Załóż czapkę! | Одягни шапку!
+рукавички | rękawiczki | Zgubiłam rękawiczki. | Я загубила рукавички. | rękawice
+розмір | rozmiar | Jaki rozmiar pan nosi? | Який розмір ви носите?
+знижка | zniżka | Czy jest zniżka dla studentów? | Чи є знижка для студентів? | rabat
+розпродаж | wyprzedaż | Zimą są wyprzedaże. | Взимку бувають розпродажі.
+каса | kasa | Proszę podejść do kasy. | Підійдіть, будь ласка, до каси.
+чек | paragon | Proszę zachować paragon. | Збережіть, будь ласка, чек.
+дешевий | tani | To tani sklep. | Це дешевий магазин.
+дорогий | drogi | Ten telefon jest za drogi. | Цей телефон задорогий.` },
+{ id: "w_czas1", lv: "A1", t: "🏃 Дієслова 1", d: `
+забути | zapomnieć | Nie zapomnij kluczy! | Не забудь ключі!
+запам’ятати | zapamiętać | Muszę zapamiętać hasło. | Мушу запам’ятати пароль.
+шукати | szukać | Szukam pracy. | Шукаю роботу.
+знайти | znaleźć | Chcę znaleźć mieszkanie. | Хочу знайти квартиру.
+чекати | czekać | Czekam na autobus. | Чекаю на автобус.
+розмовляти | rozmawiać | Lubię rozmawiać z ludźmi. | Люблю розмовляти з людьми.
+питати | pytać | Możesz mnie pytać. | Можеш мене питати.
+купувати | kupować | Lubię kupować na targu. | Люблю купувати на базарі.
+прибирати | sprzątać | W sobotę sprzątam. | У суботу я прибираю.
+готувати (їжу) | gotować | Mama lubi gotować. | Мама любить готувати.
+прати | prać | Muszę prać codziennie. | Мушу прати щодня.
+спати | spać | Idę spać. | Іду спати.
+чути | słyszeć | Słyszysz mnie? | Ти мене чуєш?
+відчувати | czuć | Czuję zapach kawy. | Відчуваю запах кави.
+жити (десь) | mieszkać | Mieszkamy w Łodzi. | Ми живемо в Лодзі.` },
+{ id: "w_przym", lv: "A1", t: "🎨 Який? Яка?", d: `
+гарний | ładny | Masz ładny dom. | У тебе гарний дім. | piękny
+поганий | zły | To zły pomysł. | Це погана ідея.
+великий | duży | To duży problem. | Це велика проблема. | wielki
+маленький | mały | Mam mały pokój. | У мене маленька кімната.
+швидкий | szybki | Ten pociąg jest szybki. | Цей потяг швидкий.
+повільний | powolny | Internet jest dziś powolny. | Інтернет сьогодні повільний. | wolny
+легкий (не складний) | łatwy | To łatwy test. | Це легкий тест.
+складний | trudny | Polski nie jest trudny. | Польська не складна. | skomplikowany
+важкий (вага) | ciężki | Ten karton jest ciężki. | Ця коробка важка.
+вільний | wolny | Ten stolik jest wolny. | Цей столик вільний.
+зайнятий | zajęty | Jestem teraz zajęty. | Я зараз зайнятий.
+голодний | głodny | Jestem bardzo głodny. | Я дуже голодний.
+хворий | chory | Syn jest chory. | Син хворий.
+червоний | czerwony | Mam czerwony samochód. | У мене червона машина.
+синій | niebieski | Lubię niebieski kolor. | Люблю синій колір. | granatowy` },
+{ id: "w_urzad", lv: "A2", t: "🏛️ Установа і документи", d: `
+установа, управління | urząd | Urząd jest czynny do czwartej. | Установа працює до четвертої.
+заява | wniosek | Składam wniosek o kartę pobytu. | Подаю заяву на карту побиту. | podanie
+анкета, бланк | formularz | Proszę wypełnić formularz. | Заповніть, будь ласка, бланк.
+підпис | podpis | Tu brakuje podpisu. | Тут бракує підпису.
+посвідчення особи | dowód osobisty | Czy ma pani dowód osobisty? | Чи маєте посвідчення особи?
+свідоцтво про народження | akt urodzenia | Potrzebny jest akt urodzenia dziecka. | Потрібне свідоцтво про народження дитини.
+довідка | zaświadczenie | Proszę o zaświadczenie z pracy. | Прошу довідку з роботи.
+громадянство | obywatelstwo | Staram się o obywatelstwo. | Я клопочуся про громадянство.
+термін дії | termin ważności | Sprawdź termin ważności paszportu. | Перевір термін дії паспорта.
+оплата, збір | opłata | Opłata wynosi sto złotych. | Збір становить сто злотих.
+черга | kolejka | Kolejka jest bardzo długa. | Черга дуже довга.
+рішення (установи) | decyzja | Czekam na decyzję. | Чекаю на рішення.
+іноземець | cudzoziemiec | Każdy cudzoziemiec dostaje numer. | Кожен іноземець отримує номер. | obcokrajowiec
+громадянин | obywatel | Jestem obywatelem Ukrainy. | Я громадянин України.` },
+{ id: "w_praca", lv: "A2", t: "👷 Робота", d: `
+зарплата | pensja | Moja pensja wzrosła. | Моя зарплата зросла. | wypłata
+склад | magazyn | Pracuję w magazynie. | Працюю на складі.
+завод | fabryka | Fabryka jest za miastem. | Завод за містом. | zakład
+працівник | pracownik | Szukamy nowego pracownika. | Шукаємо нового працівника.
+роботодавець | pracodawca | Mój pracodawca jest uczciwy. | Мій роботодавець чесний.
+керівник | kierownik | Kierownik jest na zebraniu. | Керівник на нараді. | szef
+зміна | zmiana | Mam nocną zmianę. | У мене нічна зміна.
+графік | grafik | Kiedy będzie nowy grafik? | Коли буде новий графік?
+відпустка | urlop | Biorę urlop w lipcu. | Беру відпустку в липні.
+лікарняний | zwolnienie lekarskie | Jestem na zwolnieniu lekarskim. | Я на лікарняному. | zwolnienie
+договір | umowa | Podpisałem umowę o pracę. | Я підписав трудовий договір.
+понаднормові | nadgodziny | Nadgodziny są płatne. | Понаднормові оплачуються.
+інструмент | narzędzie | Gdzie są narzędzia? | Де інструменти?
+досвід | doświadczenie | Mam duże doświadczenie. | Маю великий досвід.
+обов’язок | obowiązek | To mój obowiązek. | Це мій обов’язок.` },
+{ id: "w_lekarz", lv: "A2", t: "🏥 Лікування", d: `
+лікар | lekarz | Lekarz przyjmuje od ósmej. | Лікар приймає з восьмої.
+рецепт | recepta | Dostałam receptę na antybiotyk. | Я отримала рецепт на антибіотик.
+направлення | skierowanie | Potrzebne jest skierowanie. | Потрібне направлення.
+обстеження | badanie | Badanie jest bezpłatne. | Обстеження безкоштовне.
+аналіз крові | badanie krwi | Jutro mam badanie krwi. | Завтра в мене аналіз крові.
+щеплення | szczepienie | Szczepienie dziecka jest obowiązkowe. | Щеплення дитини обов’язкове.
+тиск | ciśnienie | Mam wysokie ciśnienie. | У мене високий тиск.
+операція | operacja | Operacja się udała. | Операція пройшла вдало.
+біль | ból | Ból jest silny. | Біль сильний.
+рана | rana | Trzeba oczyścić ranę. | Треба очистити рану.
+застуда | przeziębienie | To zwykłe przeziębienie. | Це звичайна застуда.
+вагітна | w ciąży | Ona jest w ciąży. | Вона вагітна. | ciężarna
+швидка допомога | karetka | Karetka już jedzie. | Швидка вже їде. | pogotowie
+поліклініка | przychodnia | Przychodnia jest zamknięta. | Поліклініка зачинена.` },
+{ id: "w_uczucia", lv: "A2", t: "😊 Почуття і характер", d: `
+радість | radość | Co za radość! | Яка радість!
+сум | smutek | Widzę smutek w jej oczach. | Я бачу сум у її очах.
+страх | strach | Strach ma wielkie oczy. | У страху великі очі.
+розлючений | wściekły | Szef był wściekły. | Шеф був розлючений.
+втомлений | zmęczony | Jestem dziś zmęczony. | Я сьогодні втомлений.
+задоволений | zadowolony | Szef jest zadowolony. | Шеф задоволений.
+здивований | zdziwiony | Byłem bardzo zdziwiony. | Я був дуже здивований. | zaskoczony
+чемний, ввічливий | grzeczny | To grzeczne dziecko. | Це чемна дитина. | uprzejmy
+хоробрий | odważny | Ona jest bardzo odważna. | Вона дуже хоробра. | dzielny
+чесний | uczciwy | To uczciwy człowiek. | Це чесна людина.
+лінивий | leniwy | Mój kot jest leniwy. | Мій кіт лінивий.
+працьовитий | pracowity | Ukraińcy są pracowici. | Українці працьовиті.
+сумувати (за кимось) | tęsknić | Tęsknię za mamą. | Сумую за мамою.
+хвилюватися | martwić się | Nie martw się. | Не хвилюйся. | denerwować się` },
+{ id: "w_czas2", lv: "A2", t: "🏃 Дієслова 2", d: `
+погоджуватися | zgadzać się | Zgadzam się z tobą. | Я з тобою погоджуюся.
+відповідати | odpowiadać | Proszę odpowiadać na pytania. | Прошу відповідати на запитання.
+повідомити | zgłosić | Muszę zgłosić awarię. | Мушу повідомити про поломку. | powiadomić | poinformować | zawiadomić
+позичити | pożyczyć | Możesz mi pożyczyć ładowarkę? | Можеш позичити мені зарядку?
+повернутися | wrócić | Chcę wrócić do domu. | Хочу повернутися додому.
+намагатися | próbować | Próbuję mówić bez akcentu. | Намагаюся говорити без акценту. | starać się
+вирішити | zdecydować | Musimy zdecydować dzisiaj. | Мусимо вирішити сьогодні. | postanowić | rozwiązać
+спізнитися | spóźnić się | Nie chcę się spóźnić. | Не хочу спізнитися.
+винаймати | wynajmować | Wynajmujemy mały dom. | Винаймаємо маленький будинок.
+заробляти | zarabiać | Chcę zarabiać więcej. | Хочу заробляти більше.
+витрачати | wydawać | Nie chcę tyle wydawać. | Не хочу стільки витрачати.
+носити важке | dźwigać | Nie wolno mi dźwigać. | Мені не можна носити важке.
+пояснювати | wyjaśniać | Nauczyciel dobrze wyjaśnia. | Учитель добре пояснює. | tłumaczyć
+перекладати | tłumaczyć | Córka mi tłumaczy. | Донька мені перекладає.` },
+{ id: "w_lacz", lv: "A2", t: "🔗 Маленькі важливі слова", d: `
+тому що | bo | Nie idę, bo pada. | Не йду, бо дощ. | ponieważ | dlatego że
+тому | dlatego | Jestem chory, dlatego zostaję w domu. | Я хворий, тому лишаюся вдома. | więc
+але | ale | Rozumiem, ale słabo mówię. | Розумію, але погано говорю.
+якщо | jeśli | Jeśli chcesz, pomogę. | Якщо хочеш, допоможу. | jeżeli
+мабуть | chyba | Chyba masz rację. | Мабуть, ти маєш рацію. | pewnie | prawdopodobnie
+на жаль | niestety | Niestety nie mam czasu. | На жаль, не маю часу.
+звичайно | oczywiście | Oczywiście, że pomogę. | Звичайно, допоможу.
+ще | jeszcze | Jeszcze nie skończyłam. | Я ще не закінчила.
+уже | już | Już idę! | Уже йду!
+тільки | tylko | Mam tylko dziesięć złotych. | Маю тільки десять злотих.
+разом | razem | Chodźmy razem. | Ходімо разом.
+скільки | ile | Ile to kosztuje? | Скільки це коштує?
+багато | dużo | Mam dużo pracy. | Маю багато роботи. | wiele
+трохи | trochę | Mówię trochę po polsku. | Я трохи розмовляю польською.
+дуже | bardzo | Bardzo dziękuję. | Дуже дякую.` },
+{ id: "w_dompr", lv: "A2", t: "🔧 Побут і ремонт", d: `
+пральна машина | pralka | Pralka nie działa. | Пральна машина не працює.
+холодильник | lodówka | Lodówka jest pusta. | Холодильник порожній.
+опалення | ogrzewanie | Ogrzewanie jest drogie. | Опалення дороге.
+розетка | gniazdko | Gdzie jest gniazdko? | Де розетка? | kontakt | gniazdo
+лампочка | żarówka | Przepaliła się żarówka. | Перегоріла лампочка.
+ліфт | winda | Winda jest zepsuta. | Ліфт зламаний.
+під’їзд | klatka schodowa | Klatka schodowa jest czysta. | Під’їзд чистий.
+поверх | piętro | Mieszkam na trzecim piętrze. | Живу на четвертому поверсі (третій над партером).
+перший поверх | parter | Sklep jest na parterze. | Магазин на першому поверсі.
+сміття | śmieci | Wyrzuć śmieci. | Винеси сміття.
+орендна плата | czynsz | Czynsz płacę do dziesiątego. | Орендну плату сплачую до десятого.
+застава | kaucja | Kaucja to dwa tysiące. | Застава — дві тисячі.
+рахунок (до сплати) | rachunek | Rachunek za prąd jest wysoki. | Рахунок за світло високий.
+електрика | prąd | Nie ma prądu. | Немає світла. | elektryczność` },
+{ id: "w_b1sprawy", lv: "B1", t: "📄 Право і гроші", d: `
+податок | podatek | Podatek płacę co miesiąc. | Податок плачу щомісяця.
+страхування | ubezpieczenie | Mam ubezpieczenie zdrowotne. | Маю медичне страхування.
+допомога (виплата) | świadczenie | Dostaję świadczenie na dziecko. | Отримую допомогу на дитину. | zasiłek
+оскарження | odwołanie | Mam czternaście dni na odwołanie. | Маю чотирнадцять днів на оскарження.
+строк попередження | okres wypowiedzenia | Okres wypowiedzenia trwa miesiąc. | Строк попередження триває місяць.
+зняти гроші | wypłacić pieniądze | Chcę wypłacić pieniądze. | Хочу зняти гроші.
+рахунок у банку | konto | Założyłem konto w banku. | Я відкрив рахунок у банку. | rachunek | rachunek bankowy | konto bankowe
+переказ | przelew | Zrobiłam przelew wczoraj. | Я зробила переказ учора.
+борг | dług | Spłaciłem cały dług. | Я сплатив увесь борг.
+заощадження | oszczędności | Mamy małe oszczędności. | Маємо невеликі заощадження.
+клопотатися про | starać się o | Staram się o kartę pobytu. | Клопочуся про карту побиту. | ubiegać się o
+відповідальність | odpowiedzialność | To duża odpowiedzialność. | Це велика відповідальність.
+згода, дозвіл | zgoda | Potrzebna jest zgoda rodziców. | Потрібна згода батьків. | zezwolenie | pozwolenie
+скарга | skarga | Chcę złożyć skargę. | Хочу подати скаргу.` },
+{ id: "w_b1abstr", lv: "B1", t: "🧠 Думки й розмова", d: `
+переживання (подія) | przeżycie | To było trudne przeżycie. | Це було важке переживання.
+вплив | wpływ | Pogoda ma wpływ na nastrój. | Погода впливає на настрій.
+перевага | zaleta | Ta praca ma wiele zalet. | Ця робота має багато переваг.
+недолік | wada | Każde rozwiązanie ma wady. | Кожне рішення має недоліки.
+порівняння | porównanie | To dobre porównanie. | Це вдале порівняння.
+рішення (вихід) | rozwiązanie | Znaleźliśmy rozwiązanie. | Ми знайшли рішення.
+причина | powód | Jaki jest powód spóźnienia? | Яка причина запізнення? | przyczyna
+наслідок | skutek | Każda decyzja ma skutki. | Кожне рішення має наслідки. | konsekwencja
+мета | cel | Moim celem jest egzamin. | Моя мета — іспит.
+звичка | nawyk | Czytanie to dobry nawyk. | Читання — добра звичка. | przyzwyczajenie
+можливість | możliwość | Mam możliwość nauki. | Маю можливість навчатися.
+довкілля | środowisko | Dbamy o środowisko. | Ми дбаємо про довкілля.
+суспільство | społeczeństwo | Społeczeństwo się zmienia. | Суспільство змінюється.
+безпека | bezpieczeństwo | Bezpieczeństwo jest najważniejsze. | Безпека найважливіша.` },
+{ id: "w_b1frazy", lv: "B1", t: "💬 Сталі вислови", d: `
+мати рацію | mieć rację | Muszę przyznać, że masz rację. | Мушу визнати, що ти маєш рацію.
+брати участь | brać udział | Chcę brać udział w kursie. | Хочу брати участь у курсі.
+звертати увагу | zwracać uwagę | Zwracaj uwagę na akcent. | Звертай увагу на наголос.
+надавати допомогу | udzielać pomocy | Wolontariusze udzielają pomocy. | Волонтери надають допомогу.
+дотримуватися правил | przestrzegać zasad | Trzeba przestrzegać zasad. | Треба дотримуватися правил.
+домовитися про зустріч | umówić się | Chcę umówić się na jutro. | Хочу домовитися на завтра. | umówić się na spotkanie
+скористатися нагодою | skorzystać z okazji | Warto skorzystać z okazji. | Варто скористатися нагодою.
+справити враження | zrobić wrażenie | Chcę zrobić dobre wrażenie. | Хочу справити добре враження.
+мати намір | mieć zamiar | Mam zamiar zdać egzamin. | Маю намір скласти іспит.
+скласти іспит | zdać egzamin | Zdałam egzamin! | Я склала іспит!
+складати іспит (процес) | zdawać egzamin | Jutro zdaję egzamin. | Завтра складаю іспит.
+завдяки цьому | dzięki temu | Dzięki temu mówię lepiej. | Завдяки цьому я говорю краще.
+незважаючи на | mimo | Mimo zmęczenia uczę się. | Незважаючи на втому, я вчуся. | pomimo
+натомість | natomiast | On pracuje, ona natomiast studiuje. | Він працює, вона натомість навчається.` }
+];
+
+/* ===== РУШІЙ: польська орфографія → звуки, склади, наголос, кирилична вимова ===== */
+const VOW = "aeiouyóąę", isVow = (c) => !!c && VOW.includes(c);
+const DEVO = { b: "p", d: "t", g: "k", v: "f", z: "s", "ж": "ш", "ʑ": "ɕ", dz: "ts", "дж": "ч", "dʑ": "tɕ" };
+const VOI = {}; Object.keys(DEVO).forEach((k) => { VOI[DEVO[k]] = k; });
+const VLESS = new Set(["p", "t", "k", "f", "s", "ш", "ɕ", "ts", "ч", "tɕ", "x"]);
+const OBS = new Set([...Object.keys(DEVO), ...VLESS]);
+const SOFT = new Set(["ɕ", "ʑ", "tɕ", "dʑ", "ɲ"]);
+/* слова, які читаються інакше, ніж пишуться (заміна зберігає кількість складів) */
+const RESPELL = { __proto__: null, "jabłko": "japko", "jabłka": "japka", "sześćdziesiąt": "sześdziesiąt", "sześćset": "szejset", "pięćdziesiąt": "pieńdziesiąt", "dziewięćdziesiąt": "dziewieńdziesiąt", "weekend": "łikent", "weekendu": "łikendu", "weekendy": "łikendy", "weekendzie": "łikendzie", "weekendowy": "łikendowy", "weekendów": "łikenduw", "mailem": "mejlem", "pizza": "picca", "pizzę": "piccę", "hobby": "hobby", "mógł": "muk", "pomógł": "pomuk", "mógłby": "mugby", "mógłbyś": "mugbyś", "mógłbym": "mugbym" };
+
+function units(w) {
+  const u = [], add = (t, src, x) => u.push(Object.assign({ t, src, v: false, cat: null }, x));
+  let i = 0;
+  while (i < w.length) {
+    const c = w[i], r2 = w.substr(i, 2), r3 = w.substr(i, 3);
+    let s = r3 === "dzi" ? ["dʑ", 3] : r2 === "ci" ? ["tɕ", 2] : r2 === "si" ? ["ɕ", 2] : r2 === "zi" ? ["ʑ", 2] : r2 === "ni" ? ["ɲ", 2] : null;
+    if (s) {
+      const eat = isVow(w[i + s[1]]) && w[i + s[1]] !== "i" ? s[1] : s[1] - 1;   // «i» перед голосним лише пом’якшує
+      add(s[0], w.substr(i, eat), { cat: s[0] === "ɲ" ? null : "soft" }); i += eat; continue;
+    }
+    const D = { "dż": ["дж", "soft"], "dź": ["dʑ", "soft"], dz: ["dz", null], ch: ["x", "g"], cz: ["ч", "soft"], sz: ["ш", "soft"], rz: ["ж", "rz"] }[r2];
+    if (D) { add(D[0], r2, { cat: D[1], rz: r2 === "rz" }); i += 2; continue; }
+    if ((c === "u" && i && ((w[i - 1] === "a" && !/(^|nie|wy|do)[nz]a$/.test(w.slice(0, i))) || (w[i - 1] === "e" && (i === 1 || /^(farmac|terap|n)eut/.test(w)))))) { add("w", c, { gl: true }); i++; continue; }   // auto, euro
+    if (r2 === "ee" && w.startsWith("week")) { add("e", r2, { v: true }); i += 2; continue; }
+    if ("aeo".includes(c)) { add(c, c, { v: true }); i++; continue; }
+    if (c === "u" || c === "ó") { add("u", c, { v: true }); i++; continue; }
+    if (c === "y") { add("y", c, { v: true, cat: "y" }); i++; continue; }
+    if (c === "ą" || c === "ę") { add(c === "ą" ? "o" : "e", c, { v: true, nas: true, cat: "nasal" }); i++; continue; }
+    if (c === "i") {
+      const p = u[u.length - 1], gl = p && !p.v && isVow(w[i + 1]);
+      add(gl ? "j" : "i", c, { v: !gl, gl, pal: gl }); i++; continue;
+    }
+    if (c === "j") { add("j", c, { gl: true }); i++; continue; }
+    if (c === "ł") { add("w", c, { gl: true, cat: "l" }); i++; continue; }
+    const S = { "ż": ["ж", "soft"], "ź": ["ʑ", "soft"], "ś": ["ɕ", "soft"], "ć": ["tɕ", "soft"], "ń": ["ɲ"], w: ["v", "w"], v: ["v"], h: ["x", "g"], c: ["ts"], g: ["g", "g"], l: ["l", "l"], q: ["k"] }[c];
+    if (S) add(S[0], c, { cat: S[1] || null }); else if (c === "x") add("ks", c); else add(c, c);
+    i++;
+  }
+  // асиміляції
+  const n = u.length;
+  for (let k = n - 1; k >= 0 && OBS.has(u[k].t); k--) if (DEVO[u[k].t]) { u[k].t = DEVO[u[k].t]; u[k].dev = true; }
+  for (let k = 1; k < n; k++) if ((u[k].src === "w" || u[k].rz) && VLESS.has(u[k - 1].t) && DEVO[u[k].t]) u[k].t = DEVO[u[k].t];
+  for (let k = n - 2; k >= 0; k--) {
+    const a = u[k], b = u[k + 1]; if (!OBS.has(a.t) || !OBS.has(b.t)) continue;
+    if (VLESS.has(b.t)) { if (DEVO[a.t]) a.t = DEVO[a.t]; } else if (b.src !== "w" && !b.rz && VOI[a.t]) a.t = VOI[a.t];
+  }
+  u.forEach((x, k) => {   // носові
+    if (!x.nas) return; const b = u[k + 1], t = b && b.t;
+    x.n = !b ? (x.t === "e" ? "" : "ⁿ") : t === "p" || t === "b" ? "м" : t === "tɕ" || t === "dʑ" ? "нь" : t === "l" || t === "w" ? "" : ["s", "z", "ш", "ж", "ɕ", "ʑ", "f", "v", "x"].includes(t) ? "ⁿ" : "н";
+  });
+  return u;
+}
+/* Індекс наголошеного голосного серед units. Винятки: byliśmy, zrobiłbym, matematyka, czterysta… */
+const ANTE = /^(matematy|fizy|muzy|polity|amery|afry|klini|gramaty|statysty|logi|techni|grafi|kryty|prakty|informaty|ety|elektroni|turysty|logisty|mechani|republi)(k(a|i|ę|ą|o)|ce)$|^uniwersytet$|^(czterysta|siedemset|osiemset|dziewięćset|kilkaset|ryzyko)$|(li|ły)(śmy|ście)$|[łl][aioy]?by(m|ś)?$|^powinien(em|eś)$|^powinn[iy](śmy|ście)$|^(gdy|że|a|jak|czy|choć)by(śmy|ście)$/;
+const ANTE4 = /(li|ły)by(śmy|ście)$/;
+function stressAt(w, u) {
+  const nuc = []; u.forEach((x, k) => { if (x.v) nuc.push(k); });
+  if (nuc.length < 2) return -1;
+  const back = ANTE4.test(w) ? 4 : ANTE.test(w) && !/^(aby|żeby|gdyby|kiedyby|oby|byłby)$/.test(w) ? 3 : 2;
+  return nuc[Math.max(0, nuc.length - (w === "byłby" ? 2 : back))];
+}
+const IOT = { a: "я", e: "є", u: "ю", o: "ьо", i: "і", y: "и" }, HARD = { a: "а", e: "е", u: "у", o: "о", i: "і", y: "и" };
+const CYR = { b: "б", p: "п", d: "д", t: "т", g: "ґ", k: "к", v: "в", f: "ф", z: "з", s: "с", ts: "ц", dz: "дз", x: "х", m: "м", n: "н", r: "р", l: "л", w: "ў", "ɕ": "ш", "ʑ": "ж", "tɕ": "ч", "dʑ": "дж", "ɲ": "н", ks: "кс" };
+function toCyr(u, st) {
+  let out = "";
+  u.forEach((x, k) => {
+    const p = u[k - 1], b = u[k + 1];
+    if (x.v) {
+      let ch;
+      if (p && p.t === "j") ch = p.pal || (u[k - 2] && !u[k - 2].v && !p.pal) ? { a: "я", e: "є", u: "ю", o: "йо", i: "ї", y: "ї" }[x.t] : { a: "я", e: "є", u: "ю", o: "йо", i: "ї", y: "ї" }[x.t];
+      else ch = p && (SOFT.has(p.t) || p.t === "l") ? IOT[x.t] : HARD[x.t];
+      out += ch + (k === st ? "\u0301" : "") + (x.n || "");
+    } else if (x.t === "j") {
+      if (b && b.v) out += p && !p.v && !["k", "g", "x", "l"].includes(p.t) && b.t !== "o" ? "’" : ""; else out += "й";
+    } else if (SOFT.has(x.t) || x.t === "l") out += CYR[x.t] + (b && b.v ? "" : "ь");
+    else out += CYR[x.t] || x.t;
+  });
+  return out;
+}
+const TOK = /^([^0-9A-Za-zÀ-ž]*)(.*?)([^0-9A-Za-zÀ-ž]*)$/;
+function wordInfo(tok) {
+  const m = tok.match(TOK), lw = m[2].toLowerCase(), u = units(lw);
+  return { m, lw, u, st: lw && !/\d/.test(lw) ? stressAt(lw, u) : -1 };
+}
+/* абревіатури по літерах: наголос на кінці */
+const ABBR = { nfz: "енефзе\u0301т", bhp: "бехапе\u0301", sms: "есеме\u0301с" };
+const PROCL = new Set(["w", "z", "od", "nad", "pod", "przed", "bez", "przez"]);
+/* «nie» + односкладове дієслово: наголос на nie (NIE wiem) */
+const MONO = new Set("wiem wie wiesz mam ma masz chcę chce chcesz jest jem je jesz piję śpię śpi dam da znam zna gra gram wiem jedz pij bój martw".split(" "));
+function phon(text) {
+  const T = String(text).split(/\s+/).filter(Boolean), out = [];
+  for (let i = 0; i < T.length; i++) {
+    const a = wordInfo(T[i]);
+    if (!a.lw || /\d/.test(a.lw)) { out.push(T[i]); continue; }
+    if (Object.hasOwn(ABBR, a.lw)) { out.push(a.m[1] + ABBR[a.lw] + a.m[3]); continue; }
+    if (PROCL.has(a.lw) && T[i + 1]) {   // w, z вимовляємо разом із наступним словом
+      const b = wordInfo(T[i + 1]);
+      if (b.lw && !/\d/.test(b.lw)) {
+        const b2 = RESPELL[b.lw] || b.lw, u = units(a.lw + b2);
+        let c = 0, len = 0; while (len < a.lw.length) len += u[c++].src.length;
+        const rest = u.slice(c);
+        if (len === a.lw.length) { out.push(a.m[1] + toCyr(u.slice(0, c), -1) + " " + b.m[1] + toCyr(rest, stressAt(b2, rest)) + b.m[3]); i++; continue; }
+      }
+    }
+    const lw = RESPELL[a.lw] || a.lw, u = units(lw);
+    let st = stressAt(lw, u);
+    if (a.lw === "nie" && T[i + 1] && MONO.has(wordInfo(T[i + 1]).lw) && u.length) st = u.findIndex((x) => x.v);
+    out.push(a.m[1] + toCyr(u, st) + a.m[3]);
+  }
+  return out.join(" ");
+}
+/* Слово з підкресленим наголошеним голосним (HTML). next – наступне слово (для «nie wiem») */
+function markStress(tok, next) {
+  const a = wordInfo(tok); if (!a.lw || /\d/.test(a.lw)) return esc(tok);
+  let st = a.st;
+  if (a.lw === "nie" && next && MONO.has(wordInfo(next).lw)) st = a.u.findIndex((x) => x.v);
+  if (st < 0) return esc(tok);
+  let pos = 0, h = ""; a.u.forEach((x, k) => { const s = a.m[2].substr(pos, x.src.length); pos += x.src.length; h += k === st ? `<b class="st">${esc(s)}</b>` : esc(s); });
+  return esc(a.m[1]) + h + esc(a.m[3]);
+}
+/* Склади: na-u-czy-ciel. Повертає { syl: […], st: номер наголошеного } */
+function syllables(word) {
+  const lw = word.toLowerCase(), u = units(lw), nuc = []; u.forEach((x, k) => { if (x.v) nuc.push(k); });
+  if (nuc.length < 2) return { syl: [word], st: 0 };
+  const LIQ = /^(r|l|ł|rz|w|j)$/, cuts = [];
+  for (let n = 0; n < nuc.length - 1; n++) {
+    const cons = []; for (let k = nuc[n] + 1; k < nuc[n + 1]; k++) if (!(u[k].pal || (u[k].gl && u[k].src === "u"))) cons.push(k);
+    let start = nuc[n] + 1; while (u[start] && u[start].gl && u[start].src === "u") start++;
+    if (cons.length <= 1) { cuts.push(start); continue; }
+    let cut = cons[cons.length - 1]; const pr = cons[cons.length - 2];
+    if (LIQ.test(u[cut].src) && u[cut].src !== "j" && pr === cut - 1 && !LIQ.test(u[pr].src) && !/^(m|n|ń|ni)$/.test(u[pr].src)) cut = pr;
+    cuts.push(cut);
+  }
+  const syl = []; let a = 0, pos = 0;
+  cuts.concat(u.length).forEach((c) => { const len = u.slice(a, c).reduce((s, x) => s + x.src.length, 0); syl.push(word.substr(pos, len)); pos += len; a = c; });
+  return { syl, st: nuc.indexOf(stressAt(lw, u)) };
+}
+function soundCats(word) {
+  const lw = String(word).toLowerCase().replace(/[^a-ząćęłńóśźż]/g, ""); if (!lw) return [];
+  const u = units(lw), S = new Set(); u.forEach((x) => { if (x.cat) S.add(x.cat); });
+  let run = 0; u.forEach((x) => { run = !x.v && !x.gl ? run + 1 : 0; if (run >= 3) S.add("clust"); });
+  if (u.length > 2 && u[u.length - 1].dev) S.add("dev");
+  return [...S];
+}
+
+/* ===== ДАНІ: розбір рядків ===== */
+/* {a/b} → два зв’язані варіанти (чоловік / жінка) */
+function forms(s) { if (!s.includes("{")) return [s]; return [0, 1].map((i) => s.replace(/\{([^/}]*)\/([^}]*)\}/g, (_, a, b) => (i ? b : a))); }
+function parseTopic(t) {
+  const out = []; let tpl = null;
+  const add = (uk, pls) => { const all = [...new Set(pls.flatMap(forms))]; out.push({ uk, pl: all[0], alts: all.slice(1), topic: t.id }); };
+  t.d.trim().split("\n").forEach((l) => {
+    if (l[0] === "@") tpl = l.slice(1).split("|").map((x) => x.trim());
+    else if (l[0] === ">") l.slice(1).split(";").forEach((f) => {
+      const [a, b] = f.split("=").map((x) => x.trim());
+      add(tpl[0].replace(/\{a\}/g, a), tpl.slice(1).map((p) => p.replace("{b}", b)));
+    });
+    else { const p = l.split("|").map((x) => x.trim()); add(p[0], p.slice(1)); }
+  });
+  return out;
+}
+TOPICS.forEach((t) => { t.items = parseTopic(t); });
+DECKS.forEach((d) => { d.items = d.d.trim().split("\n").map((l) => { const p = l.split("|").map((x) => x.trim()); return { uk: p[0], pl: p[1], ex: p[2], exUk: p[3], alts: p.slice(4), word: true }; }); });
+/* Тестові картки x: { id, set, q, say?, opts, right, why } */
+const XSETS = [];
+XSETS.push({ id: "friends", icon: "🎭", title: "Фальшиві друзі", rule: "Слова, що звучать знайомо, але означають інше. Саме через них виникають найкумедніші непорозуміння.",
+  items: FRIENDS.map((f) => ({ id: "f_" + f[0], q: `Що означає «${f[0]}»?`, say: f[0], right: f[1], wrong: [f[2]], why: `${f[0]} = ${f[1]}. А «${f[2]}» польською — ${f[3]}.`, ex: f[4], exUk: f[5] })) });
+RULES.forEach((r) => XSETS.push({ id: r.id, icon: "⚠️", title: r.title, rule: r.rule, pl: true,
+  items: r.items.trim().split("\n").map((l) => { const p = l.split("|").map((x) => x.trim()); return { id: r.id + "_" + p[1], q: `Як сказати польською: ${p[0]}`, right: p[1], wrong: [p[2], p[3]].filter(Boolean), why: p[4], sayRight: true }; }) }));
+BRIDGE.forEach((r) => XSETS.push({ id: r.id, icon: "🌉", title: r.title, rule: r.rule, pl: true, bridge: true,
+  items: r.items.trim().split("\n").map((l) => { const p = l.split("|").map((x) => x.trim()); return { id: r.id + "_" + p[1], q: `Вгадай польське слово: ${p[0]}`, right: p[1], wrong: [p[2]], why: `${p[0]} → ${p[1]}`, sayRight: true }; }) }));
+const STRESS_ITEMS = STRESS.map(([uk, pl]) => ({ uk, pl }));
+const ALL_P = TOPICS.flatMap((t) => t.items), ALL_W = DECKS.flatMap((d) => d.items), ALL_X = XSETS.flatMap((s) => s.items);
+
+/* ===== ОЦІНКА ===== */
+const norm = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+const bare = (s) => s.replace(/[ąćęłńóśźż]/g, (c) => "acelnoszz"["ąćęłńóśźż".indexOf(c)]);
+function lev(a, b) {
+  let p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+  return p[b.length];
+}
+const sim = (a, b) => 1 - lev(a, b) / Math.max(a.length, b.length, 1);
+/* порівняння слів речення з почутим або написаним */
+const sound = (w) => units(w).map((x) => x.t + (x.n || "")).join("");   // може = morze, kod = kot
+function align(target, got, speech) {
+  const W = target.split(/\s+/).map((d) => ({ d, w: norm(d) })).filter((x) => x.w), H = norm(got).split(" ").filter(Boolean), n = W.length, m = H.length;
+  const S = (i, j) => { const s = speech && sound(W[i].w) === sound(H[j]) ? 1 : sim(W[i].w, H[j]); return s >= 0.5 ? s : -1; };
+  const D = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) { const s = S(i - 1, j - 1); D[i][j] = Math.max(D[i - 1][j], D[i][j - 1], s > 0 ? D[i - 1][j - 1] + s : -1); }
+  let i = n, j = m; const M = new Array(n).fill(null); let used = 0;
+  while (i && j) { const s = S(i - 1, j - 1); if (s > 0 && Math.abs(D[i][j] - D[i - 1][j - 1] - s) < 1e-9) { M[--i] = { h: H[--j], s }; H[j] = null; used++; } else if (D[i][j] === D[i - 1][j]) i--; else j--; }
+  let pts = 0, miss = 0;
+  W.forEach((x, k) => { const q = M[k]; x.h = q ? q.h : null; x.s = !q ? "miss" : q.s === 1 ? "ok" : q.s >= 0.6 ? "close" : "miss"; if (x.s === "ok") pts++; else if (x.s === "close") pts += 0.5; else miss++; });
+  return { words: W, score: n ? pts / n : 0, miss, extra: m - used, left: H.filter(Boolean), target, got };
+}
+/* числівники → цифри: браузер часто пише «25», «8:00» */
+const NUM = {}; [["zero"], ["jeden", "jedna", "jedną", "pierwsza", "pierwszej", "pierwszy", "pierwszym"], ["dwa", "dwie", "dwóch", "dwoje", "druga", "drugiej"], ["trzy", "trzecia", "trzeciej", "trzecim", "trzecią"], ["cztery", "czwarta", "czwartej"], ["pięć", "piąta", "piątej"], ["sześć", "szósta", "szóstej"], ["siedem", "siódma", "siódmej"], ["osiem", "ósma", "ósmej"], ["dziewięć", "dziewiąta", "dziewiątej"], ["dziesięć", "dziesiąta", "dziesiątej", "dziesiątego"]].forEach((f, i) => f.forEach((w) => { NUM[w] = i; }));
+Object.assign(NUM, { czternaście: 14, dwadzieścia: 20, trzydzieści: 30, sto: 100 });
+function digits(s) {
+  const half = (_, w) => (w in NUM || /^\d+$/.test(w) ? (w in NUM ? NUM[w] : Number(w)) - 1 + " 30" : _);
+  const T = norm(s.replace(/(\d+)[:.]00/g, "$1").replace(/(\d) (?=\d{3}\b)/g, "$1").replace(/\bzł(?![\p{L}])/gu, "złotych").replace(/\bmin\b/gi, "minut")).replace(/wpół do (\S+)/, half).split(" "), out = [];
+  T.forEach((w) => { if (/^tys/.test(w) && typeof out[out.length - 1] === "number") out[out.length - 1] *= 1000; else if (w in NUM) { const v = NUM[w], p = out[out.length - 1]; if (typeof p === "number" && p >= 20 && p % 10 === 0 && v < 10) out[out.length - 1] = p + v; else out.push(v); } else out.push(/^\d+$/.test(w) ? Number(w) : w); });
+  return out.join(" ");
+}
+const STRICT = { A1: 0.8, A2: 0.85, B1: 0.9 };
+/* та сама основа, інше закінчення: pracował / pracowałem, kawa / kawę, idą / idę – це помилка, а не «майже» */
+function wrongEnd(w, h) { let p = 0; while (p < w.length && w[p] === h[p]) p++; return p >= 3 && w.length - p <= 4 && h.length - p <= 4; }
+const rank = (r) => r.score - (r.ends.length + (r.not ? 1 : 0)) * 0.01;
+/* коротенькі слова, де одна літера змінює особу: «ma» замість «mam» – помилка */
+const SWAP = new Set(["mam ma", "ma mam", "jem je", "je jem", "on ona", "ona on", "pan pani", "pani pan", "jest są", "są jest", "nie mnie", "mnie nie"]);
+/* «nie nie wiem» → «nie wiem»; «nie zgodne» → «niezgodne», якщо так у зразку */
+const tidy = (h, t) => { const T = norm(t).split(" "); return norm(h).replace(/(^| )nie(?: nie)+(?= |$)/g, "$1nie").replace(/(^| )nie (\S+)/g, (m, a, w) => (T.includes("nie" + w) ? a + "nie" + w : m)); };
+const noFill = (s) => s.replace(/^((no|tak|ja|a) )+/, "");
+function scoreSpeech(d, heard, free) {
+  const lv = d.topic ? (TOPICS.find((t) => t.id === d.topic) || {}).lv : "A2"; let best = null;
+  const V = [d.pl].concat(d.alts || []), all = free ? V.concat(V.map(moved).filter(Boolean)) : V;
+  heard.forEach((h) => all.forEach((t) => {
+    const r = align(t, tidy(h, t), true); r.got = h;
+    if (/\d|(^|\s)(zł|min|tys)/.test(h) && noFill(digits(h)) === noFill(digits(t))) { r.words.forEach((w) => { w.s = "ok"; }); r.score = 1; r.miss = 0; r.left = []; }
+    r.ends = r.words.filter((w) => w.h && w.s !== "ok" && (SWAP.has(w.w + " " + w.h) || (w.s === "close" && wrongEnd(w.w, w.h)))); r.not = r.left.includes("nie");
+    if (!best || rank(r) > rank(best) + 1e-9) best = r;
+  }));
+  best.pass = !best.miss && !best.ends.length && !best.not && best.score >= (STRICT[lv] || 0.8);
+  return best;
+}
+/* письмо: ok | note (бракує польських значків) | bad */
+function judge(d, raw) {
+  const u = norm(raw), all = [d.pl].concat(d.alts || []);
+  if (/[а-яіїєґ]/i.test(raw)) return { v: "cyr" };
+  for (const t of all) if (norm(t) === u) return { v: "ok", t };
+  if (/\d/.test(raw)) for (const t of all) if (digits(t) === digits(raw)) return { v: "ok", t };
+  for (const t of all) if (bare(norm(t)) === bare(u) && onlyMissing(norm(t), u)) return { v: "note", t };
+  const o = all.find((t) => moved(t) === u); if (o) return { v: "order", t: o };
+  let best = null; all.forEach((t) => { const r = align(t, raw), s = r.score - r.extra * 0.05; if (!best || s > best.s) best = { v: "bad", t, r, s }; });
+  return best;
+}
+/* зайвий значок (ł замість l) – це помилка; пропущений – лише зауваження */
+const onlyMissing = (t, u) => t.length === u.length && [...t].every((c, i) => c === u[i] || bare(c) === u[i]);
+/* Польський порядок слів вільний, але не довільний. Приймаємо лише одне: обставина часу з початку на кінці або навпаки
+   («wieczorem oglądam filmy» = «oglądam filmy wieczorem»). Речення з «się», з комою та питання перевіряємо строго. */
+const TIME = new Set("wieczorem rano codziennie jutro wczoraj dzisiaj dziś zwykle zazwyczaj wkrótce niedługo teraz".split(" "));
+const GLUE = new Set("w we z ze do na o od po za dla nie bez przez pod nad przed przy i a że żeby co".split(" "));
+function moved(t) {
+  const W = norm(t).split(" "), n = W.length; if (n < 3 || /[,?]/.test(t) || W.includes("się")) return null;
+  if (TIME.has(W[0])) return W.slice(1).concat(W[0]).join(" ");
+  return TIME.has(W[n - 1]) && !GLUE.has(W[n - 2]) ? [W[n - 1]].concat(W.slice(0, -1)).join(" ") : null;
+}
+
+/* ===== ОСНОВА ===== */
+const $ = (id) => document.getElementById(id), main = $("main");
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* текст із позначкою наголосу (вода́, wo̱da) → підкреслений голосний */
+const acc = (t) => esc(t).replace(/(.)[\u0301\u0331]/gu, '<b class="st">$1</b>');
+const plural = (n, a, b, c) => n + " " + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
+let toastT; function toast(t) { let e = $("toast"); if (!e) { e = document.createElement("div"); e.id = "toast"; e.className = "toast"; e.setAttribute("role", "status"); document.body.append(e); } e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, 7000); }
+
+/* Уся пам’ять програми – одна «шухляда» в браузері */
+const KEY = "ukpl_v1", isObj = (o) => o && typeof o === "object" && !Array.isArray(o);
+const DEF = () => ({ set: { theme: "light", rate: 0.9, phon: true, stress: true, auto: true, voice: "", mic: false, goal: 20, size: "m" }, pref: { lv: "", mode: "repeat", wmode: "card", wdir: "uk", len: 10, sec: "home", snd: "stress", topic: "" }, srs: {}, done: {}, snd: {}, days: {}, own: [] });
+function clean(o) {
+  const d = DEF(); if (!isObj(o)) return d;
+  for (const k of ["set", "pref"]) if (isObj(o[k])) for (const x in d[k]) if (typeof o[k][x] === typeof d[k][x]) d[k][x] = o[k][x];
+  if (isObj(o.srs)) for (const k in o.srs) { const r = o.srs[k]; if (isObj(r) && Number.isInteger(r.b) && /^\d{4}-\d\d-\d\d$/.test(r.due)) d.srs[k] = { b: Math.min(5, Math.max(0, r.b)), due: r.due }; }
+  if (isObj(o.done)) for (const k in o.done) if (o.done[k] === 1) d.done[k] = 1;
+  for (const f of ["snd", "days"]) if (isObj(o[f])) for (const k in o[f]) { const r = o[f][k]; if ((f === "days" || Object.hasOwn(SOUND_BY_ID, k)) && isObj(r) && r.n >= 0 && r.c >= 0) d[f][k] = { n: Number(r.n), c: Number(r.c) }; }
+  if (Array.isArray(o.own)) d.own = o.own.filter((w) => Array.isArray(w) && typeof w[0] === "string" && typeof w[1] === "string" && w[1].trim()).map((w) => [w[0], w[1]]);
+  if (!["", "A1", "A2", "B1"].includes(d.pref.lv)) d.pref.lv = "";
+  if (![0.7, 0.9, 1].includes(d.set.rate)) d.set.rate = 0.9;
+  if (!["repeat", "say", "tiles", "type", "dict"].includes(d.pref.mode)) d.pref.mode = "repeat";
+  if (!["card", "say", "listen", "type"].includes(d.pref.wmode)) d.pref.wmode = "card";
+  if (!Object.hasOwn(SOUND_BY_ID, d.pref.snd)) d.pref.snd = "stress";
+  if (![10, 20, 40].includes(d.pref.len)) d.pref.len = 10;
+  if (![10, 20, 40].includes(d.set.goal)) d.set.goal = 20;
+  if (!["m", "l", "xl"].includes(d.set.size)) d.set.size = "m";
+  return d;
+}
+let M; try { M = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { M = DEF(); }
+let saveWarned = false;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) { if (!saveWarned) { saveWarned = true; toast("Браузер не дозволяє зберігати результати (можливо, приватний режим)."); } } }
+const dkey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const day = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return dkey(d); };
+const GAPS = [1, 2, 4, 8, 16, 32];
+/* повторення: помилка → завтра, далі через 2, 4, 8, 16, 32 дні */
+function mark(k, ok, always) {
+  if (ok) M.done[k] = 1; else delete M.done[k];
+  const r = M.srs[k];
+  if (!ok) M.srs[k] = { b: 0, due: day(1) };
+  else if (r) { if (r.due <= day(0)) { if (r.b >= 5) { if (!always) delete M.srs[k]; else r.due = day(32); } else { r.b++; r.due = day(GAPS[r.b]); } } }
+  else if (always) M.srs[k] = { b: 0, due: day(1) };
+}
+const ownWords = () => M.own.map((w) => ({ uk: w[0], pl: w[1], alts: [], word: true, own: true }));
+function resolve(k) {
+  const id = k.slice(2);
+  if (k[0] === "p") { const d = ALL_P.find((x) => x.pl === id); return d && { k: "p", d, mode: M.pref.mode }; }
+  if (k[0] === "w") { const d = ALL_W.concat(ownWords()).find((x) => x.pl === id); return d && { k: "w", d, mode: M.pref.wmode }; }
+  if (k[0] === "x") { const d = ALL_X.find((x) => x.id === id); return d && { k: "x", d }; }
+  if (k[0] === "s") { const d = STRESS_ITEMS.find((x) => x.pl === id); return d && { k: "s", d }; }
+  return null;
+}
+const due = () => Object.keys(M.srs).filter((k) => M.srs[k].due <= day(0)).map(resolve).filter(Boolean);
+const today = () => M.days[day(0)] || { n: 0, c: 0 };
+function streak() { let n = 0, i = M.days[day(0)] ? 0 : -1; while (M.days[day(i)]) { n++; i--; } return n; }
+
+/* ===== ГОЛОС ===== */
+const synth = window.speechSynthesis, UA = navigator.userAgent;
+const IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+let vlist = [], seq = 0, keep = null;
+const voices = () => (vlist.length ? vlist : synth ? synth.getVoices() : []).filter((v) => /^pl([-_]|$)/i.test(v.lang));
+if (synth) { vlist = synth.getVoices(); try { synth.addEventListener("voiceschanged", () => { vlist = synth.getVoices(); }); } catch (e) {} }
+function voice() {
+  const a = voices(); if (!a.length) return null;
+  return a.find((v) => v.voiceURI === M.set.voice) || a.find((v) => /premium|enhanced|розшир|rozszerz/i.test(v.name + v.voiceURI)) || ["Zosia", "Krzysztof", "Ewa", "Paulina", "Marek", "Agnieszka", "Zofia", "Google"].map((n) => a.find((v) => v.name.includes(n))).find(Boolean) || a[0];
+}
+let noVoice = false;
+async function say1(text, rate, btn) {
+  // iPhone: диктор чекає, доки мікрофон утихне, і позначає, що його могли почути
+  const my = seq; if (IOS && iosBusy) { toast("Диктор озветься, коли мікрофон вимкнеться."); await iosBusy; await wait(250); if (my !== seq) return; } if (IOS && iosOpen) iosOpen.dirty = true;
+  return new Promise((ok) => {
+    const u = new SpeechSynthesisUtterance(text), v = voice(); u.lang = "pl-PL"; if (v) { u.voice = v; u.lang = v.lang; }
+    else if (vlist.length && !noVoice) { noVoice = true; toast("На цьому пристрої немає польського голосу. Дивись: ⚙️ Ще → Налаштування → Голос."); }
+    u.rate = rate; const end = () => { if (btn) btn.classList.remove("on"); ok(); };
+    u.onstart = () => { if (btn) btn.classList.add("on"); }; u.onend = end; u.onerror = end; keep = u; synth.speak(u);
+  });
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let mine = null;   // награнням голосу учня керуємо звідси
+function hush() { seq++; if (mine) { mine.pause(); mine = null; } if (synth) synth.cancel(); }
+/* Повільно: речення по словах, окреме слово – по складах і цілком. Короткі w, z, o – разом із наступним словом */
+async function say(text, slow, btn) {
+  if (!synth) return toast("Цей браузер не вміє читати вголос. Спробуй Chrome, Edge або Safari.");
+  hush(); stopMic(); const my = seq;
+  if (!slow) return say1(text, M.set.rate, btn);
+  const T = text.replace(/[.,!?…„”]/g, "").split(/\s+/).filter(Boolean), ch = [];
+  for (let i = 0; i < T.length; i++) { let t = T[i], n = [i]; while (T[i].length === 1 && T[i + 1]) { t += " " + T[++i]; n.push(i); } ch.push({ t, n }); }
+  const list = ch.length === 1 && !ch[0].t.includes(" ") ? syllables(ch[0].t).syl.map((s) => ({ t: s.toLowerCase(), n: [] })).concat(ch) : ch;
+  for (const c of list.length === 2 && ch.length === 1 ? ch : list) {
+    if (my !== seq) break;
+    const sp = document.querySelectorAll("#plText .w"); sp.forEach((s, i) => s.classList.toggle("rd", sp.length === T.length && c.n.includes(i)));
+    await say1(c.t, 0.7, btn); await wait(330);
+  }
+  if (my === seq) document.querySelectorAll(".rd").forEach((s) => s.classList.remove("rd"));
+}
+
+/* ===== МІКРОФОН: перевіряє слова, не акцент ===== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, micTok = 0, micClosing = null;
+function stopMic() { micTok++; if (rec) { const r = rec; rec = null; try { r.abort(); } catch (e) {} } const b = $("mic"); if (b && b.classList.contains("on")) { b.classList.remove("on"); if ($("micSt")) $("micSt").textContent = "Мікрофон вимкнено. Натисни 🎤, щоб говорити."; } stopRec(); }
+const T_BLOCK = "Немає дозволу на мікрофон. Натисни значок біля адреси сторінки, дозволь мікрофон і спробуй ще раз.";
+const T_NONE = "Нічого не чую. Натисни 🎤 і скажи голосніше, ближче до пристрою.";
+const T_NET = "Розпізнавання мовлення потребує інтернету.";
+/* iPhone: обхід помилки WebKit 321436 – коротка фраза диктора перед кожним слуханням, без stop()/abort() */
+let iosBusy = null, iosKeep = null;
+let iosOpen = null, iosMiss = 0;
+function iosListen(SR, o) {
+  const synth = window.speechSynthesis;
+  const begin = () => {
+    if (!o.live()) return;
+    if (iosOpen) return iosOpen.join(o);
+    const r = new SR(); r.lang = o.lang; r.continuous = false; r.interimResults = false; r.maxAlternatives = o.alts;
+    let own = null, alts = null, err = "", over = false, started = false, timer = null, mine = null, release = null, closed;
+    const done = new Promise((ok) => { closed = ok; });
+    const free = () => { clearTimeout(timer); if (iosBusy === mine) iosBusy = null; if (release) release(); };
+    const watch = (ms, then) => { clearTimeout(timer); timer = setTimeout(then, ms); };
+    const end = () => {
+      if (over) return; over = true; free();
+      if (iosOpen === S) iosOpen = null;
+      closed();
+      const w = own; own = null;
+      if (w && w.live()) { iosMiss = 0; if (alts) w.result(alts); else w.fail(err); }
+    };
+
+    const quiet = () => {
+      if (over) return; free(); S.dirty = false;
+      const w = own; own = null;
+      if (w && w.live()) { iosMiss++; w.fail(iosMiss < 2 ? "quiet" : "deaf"); }
+    };
+    const take = (next) => {
+      own = next; mine = iosBusy = new Promise((ok) => { release = ok; });
+      next.status(started ? "listen" : "ask");
+      watch(started ? 15000 : 60000, quiet);
+    };
+    const S = iosOpen = {
+      dirty: false,
+      join: (next) => {
+        if (!S.dirty && !alts) return take(next);
+        next.status("wait"); if (synth && synth.speaking) synth.cancel();
+
+        let gone = false; const go = (then) => { if (gone) return; gone = true; if (next.live()) then(); };
+        done.then(() => setTimeout(() => go(() => iosListen(SR, next)), 250));
+        setTimeout(() => { if (!over && !alts) go(() => { S.dirty = false; take(next); }); }, 6000);
+      }
+    };
+    const hear = () => { if (over || alts || started) return; started = true; watch(15000, quiet); if (own && own.live()) own.status("listen"); };
+    r.onstart = r.onaudiostart = hear;
+    r.onsoundstart = r.onspeechstart = () => { if (over || alts) return; S.dirty = true; watch(15000, quiet); };
+    r.onspeechend = () => { if (!over && !alts && own && own.live()) own.status("check"); };
+    r.onresult = (e) => { if (alts) return; alts = Array.from(e.results[0]).map((a) => a.transcript); watch(1500, end); };
+    r.onerror = (e) => { err = e.error; watch(1500, end); };
+    r.onend = end;
+    iosKeep = r; take(o);
+    try { r.start(); } catch (e) { err = "start"; end(); }
+  };
+  const talk = () => {
+    if (!o.live()) return;
+    let went = false;
+    const go = () => { if (went) return; went = true; setTimeout(begin, 300); };
+    if (!synth) return go();
+    let heard = false;
+    const speak = () => {
+      const u = new SpeechSynthesisUtterance(o.phrase); u.lang = o.lang; if (o.voice) { u.voice = o.voice; u.lang = o.voice.lang; }
+      u.onstart = () => { heard = true; }; u.onend = u.onerror = go; iosKeep = u; synth.speak(u);
+    };
+    speak();
+    setTimeout(() => { if (!heard && !went && o.live() && !synth.speaking) speak(); }, 900);
+    setTimeout(go, 6000);
+  };
+  const ready = () => {
+    if (!o.live()) return;
+    if (synth && (synth.speaking || synth.pending)) { synth.cancel(); setTimeout(talk, 250); } else talk();
+  };
+  if (iosOpen) iosOpen.join(o); else { o.status("start"); ready(); }
+}
+
+function micStart(onText) {
+  const st = $("micSt"), b = $("mic"); if (!SR || !st) return;
+  if (!M.set.mic) {
+    st.innerHTML = `<div class="note" style="text-align:left"><b>Перш ніж увімкнути мікрофон:</b> твій голос може бути надісланий компанії, яка розпізнає мовлення в браузері (наприклад, Google або Apple). Ця програма його не зберігає. Мікрофон перевіряє <b>слова</b>, а не акцент. Без нього теж можна вчитися.<div class="row next"><button type="button" class="pri" id="micYes">Зрозуміло, увімкнути</button><button type="button" id="micNo">Не зараз</button></div></div>`;
+    $("micYes").onclick = () => { M.set.mic = true; save(); micStart(onText); }; $("micNo").onclick = () => { st.textContent = ""; }; return;
+  }
+  if (b.classList.contains("on")) { stopMic(); st.textContent = "Зупинено. Натисни 🎤, щоб спробувати ще раз."; return; }
+  if (!IOS) hush(); else { seq++; if (mine) { mine.pause(); mine = null; } }
+  stopMic(); const tok = micTok, live = () => tok === micTok && st.isConnected; b.classList.add("on");
+  const end = (t) => { b.classList.remove("on"); st.textContent = t; };
+  if (IOS) {
+    const L = { listen: "🔴 Слухаю… говори зараз.", check: "Перевіряю, що я почув…", wait: "Хвилинку… закінчую попереднє слухання.", start: "Спочатку озветься диктор, потім говори ти.", ask: "Вмикаю мікрофон. Якщо iPhone запитає, дозволь." };
+    return iosListen(SR, { lang: "pl-PL", phrase: "Słucham cię.", voice: voice(), alts: 5, live, status: (k) => { st.textContent = L[k]; }, result: (a) => { end(""); onText(a); },
+      fail: (w) => end(w === "deaf" ? "iPhone перестав слухати. Це помилка системи, а не твоя. Повністю закрий браузер (змахни його вікно вгору) і відкрий курс знову." : /not-allowed/.test(w) ? "Немає дозволу на мікрофон. Дозволь мікрофон, коли iPhone запитає. Перевір також: Параметри → Загальні → Клавіатура → «Увімкнути диктування»." : w === "network" ? T_NET : T_NONE) });
+  }
+  st.textContent = "Вмикаю мікрофон… Якщо браузер запитає, дозволь.";
+  Promise.race([micClosing || Promise.resolve(), wait(1500)]).then(() => {
+    if (!live()) return;
+    const r = rec = new SR(); r.lang = "pl-PL"; r.interimResults = true; r.maxAlternatives = 5;
+    let done = false, part = "", timer = null, closed; micClosing = new Promise((ok) => { closed = ok; });
+    const fin = (alts, msg) => { if (done) return; done = true; clearTimeout(timer); if (rec === r) rec = null; try { r.stop(); } catch (e) {} if (!live()) return; alts = (alts || []).filter((x) => x && x.trim()); end(alts.length ? "" : msg || T_NONE); if (alts.length) onText(alts); };
+    const arm = (ms) => { clearTimeout(timer); timer = setTimeout(() => fin([part]), ms); };
+    r.onaudiostart = () => { if (live() && !done) { st.textContent = "🔴 Слухаю… говори зараз."; arm(14000); } };
+    r.onresult = (e) => { const L = e.results[e.results.length - 1]; if (L.isFinal && e.results.length === 1) return fin([...L].map((a) => a.transcript)); part = [...e.results].map((x) => x[0].transcript).join(" "); if (L.isFinal) fin([part]); else arm(2800); };
+    r.onspeechend = () => { if (!done && live()) { st.textContent = "Перевіряю, що я почув…"; arm(6000); } };
+    r.onerror = (e) => fin([part], e.error === "not-allowed" || e.error === "service-not-allowed" ? T_BLOCK : e.error === "network" ? T_NET : e.error === "audio-capture" ? "Не знайдено мікрофона." : T_NONE);
+    r.onend = () => { setTimeout(closed, 250); fin([part]); };
+    try { r.start(); } catch (e) { closed(); fin([], "Не вдалося ввімкнути мікрофон. Спробуй ще раз."); }
+  });
+}
+/* Порівняння голосу: запис лишається тільки в пам’яті сторінки. На iPhone вимкнено (запис глушить розпізнавання) */
+const CANREC = !IOS && window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+let mr = null, recTok = 0; function stopRec() { recTok++; if (mr) { if ($("cmpOut")) $("cmpOut").textContent = ""; const m = mr; mr = null; try { m.stop(); } catch (e) {} m.stream.getTracks().forEach((t) => t.stop()); } }
+async function compare(text, btn, out) {
+  if (mr) { const m = mr; mr = null; m.stop(); return; }
+  hush(); stopMic(); const my = recTok; let s;
+  try { s = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { out.textContent = T_BLOCK; return; }
+  if (my !== recTok || !out.isConnected) { s.getTracks().forEach((t) => t.stop()); return; }
+  const m = mr = new MediaRecorder(s), ch = [], label = btn.textContent; m.ondataavailable = (e) => ch.push(e.data);
+  btn.textContent = "⏹ Готово"; out.textContent = "🔴 Записую… скажи і натисни «Готово».";
+  const cut = setTimeout(() => { if (mr === m) { mr = null; m.stop(); } }, 10000);
+  m.onstop = async () => {
+    clearTimeout(cut); s.getTracks().forEach((t) => t.stop()); btn.textContent = label;
+    if (my !== recTok || !out.isConnected) return;
+    const url = URL.createObjectURL(new Blob(ch, { type: m.mimeType })), a = new Audio(url);
+    out.innerHTML = `<b>1.</b> диктор → <b>2.</b> ти. Порівняй наголос і ритм. <button type="button" id="cmpMe">▶ Мій голос ще раз</button>`;
+    $("cmpMe").onclick = () => { hush(); stopMic(); mine = a; a.currentTime = 0; a.play(); };
+    hush(); const q = seq; await say1(text, M.set.rate); await wait(400); if (q === seq && out.isConnected) (mine = a).play().catch(() => {});
+  };
+  m.start();
+}
+
+/* ===== СПІЛЬНІ ФРАГМЕНТИ ===== */
+const plSpan = (h) => `<span lang="pl" translate="no">${h}</span>`;
+function words(text, cls) {
+  const T = text.split(/\s+/).filter(Boolean);
+  return plSpan(T.map((w, i) => `<span class="w${cls && cls[i] ? " w-" + cls[i] : ""}" data-say="${esc(w.replace(/[.,!?…]/g, ""))}">${M.set.stress ? markStress(w, T[i + 1]) : esc(w)}</span>`).join(" "));
+}
+const phonH = (t) => (M.set.phon ? `<div class="phon">[${acc(phon(t))}]</div>` : "");
+const audioRow = `<div class="row mid next"><button type="button" id="play">🔊 Слухати</button><button type="button" id="slow">🐢 Повільно</button></div>`;
+function bindAudio(t) { if ($("play")) $("play").onclick = (e) => say(t, false, e.currentTarget); if ($("slow")) $("slow").onclick = (e) => say(t, true, e.currentTarget); }
+const exH = (d) => (d.ex ? `<div class="tip"><button type="button" data-say="${esc(d.ex)}" aria-label="Слухати приклад">🔊</button> <b>${words(d.ex)}</b><br>${esc(d.exUk)}</div>` : "");
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-say]"); if (b) { const w = b.classList.contains("w"); say(b.dataset.say, w, b.tagName === "BUTTON" ? b : null); } });
+
+/* ===== СЕСІЯ ===== */
+let S = null;
+function start(title, q, o) {
+  if (!q.length) return;
+  S = Object.assign({ title, q, i: 0, n: 0, c: 0, miss: [], bad: {}, back: M.pref.sec, again: null, note: "" }, o);
+  document.body.classList.add("insess"); drill();
+}
+function drill() {
+  hush(); stopMic();
+  if (S.i >= S.q.length) return finish();
+  const it = S.q[S.i]; S.done = false;
+  main.innerHTML = `<div class="row sesh"><button type="button" id="quit">← Закінчити</button><b style="flex:1">${esc(S.title)}</b><span class="muted">${S.i + 1} / ${S.q.length}</span></div>
+    <div class="prog"><i style="width:${(S.i / S.q.length) * 100}%"></i></div>
+    ${S.i === 0 && S.note ? `<div class="note">${acc(S.note)}</div>` : ""}<div class="card" id="card"></div>`;
+  $("quit").onclick = () => finish(true);
+  ({ p: drawPhrase, w: drawWord, s: drawStress, m: drawPair, x: drawX })[it.k](it, $("card"));
+  window.scrollTo(0, 0);
+}
+/* зараховуємо лише першу спробу */
+function result(ok, r) {
+  const it = S.q[S.i]; if (S.done) return false; S.done = true; S.n++; if (ok) S.c++;
+  const k = it.k === "m" ? null : it.k + ":" + (it.k === "x" ? it.d.id : it.d.pl);
+  if (k && !it.re && !S.test && !ok) S.saved = true;
+  if (k && !it.re && !S.test) mark(k, ok, it.k === "w");
+  if (!ok) { const label = it.k === "x" ? it.d.right : it.k === "m" ? it.d.p[it.ans] : it.d.pl; if (!S.miss.some((m) => m.pl === label)) S.miss.push({ pl: label, uk: it.d.uk || (it.k === "x" ? it.d.why : ""), cyr: it.k === "x" && /[а-яіїєґ]/i.test(label) }); if (!it.re && !S.test && it.k !== "m") S.q.push(Object.assign({}, it, { re: true })); }
+  const D = M.days[day(0)] || (M.days[day(0)] = { n: 0, c: 0 }); D.n++; if (ok) D.c++;
+  const add = (c, good) => { const x = M.snd[c] || (M.snd[c] = { n: 0, c: 0 }); x.n++; if (good) x.c++; else S.bad[c] = (S.bad[c] || 0) + 1; };
+  if (it.k === "s") add("stress", ok); if (it.k === "m") add(it.d.cat, ok);
+  if (r) r.words.forEach((w) => soundCats(w.w).forEach((c) => add(c, w.s === "ok")));
+  save(); return true;
+}
+function next() { if (!S) return; S.i++; drill(); }
+function feedback(cls, title, body, more) {
+  const f = $("fb"); if (!f) return;
+  f.innerHTML = `<div class="fb ${cls}" role="status"><b>${title}</b>${body || ""}${more || ""}</div><button type="button" class="pri wide big next" id="next">Далі →</button>`;
+  $("next").onclick = next; $("next").focus({ preventScroll: true }); $("next").scrollIntoView({ block: "nearest" });
+}
+const MODES = { repeat: ["🔁 Повтори", "Слухаєш і повторюєш уголос. Стеж за підкресленим наголосом."], say: ["🎤 Скажи", "Бачиш українською — кажеш польською."], tiles: ["🧩 Склади", "Складаєш речення зі слів. Зручно на телефоні."], type: ["⌨️ Напиши", "Перекладаєш письмово. Є кнопки ą, ć, ę…"], dict: ["👂 Диктант", "Чуєш польське речення і записуєш його."] };
+function micBlock(label, skip) {
+  return SR ? `<div class="speak"><button type="button" class="pri mic" id="mic" aria-label="Говорити">🎤</button><div id="micSt" role="status">${label}</div>${CANREC ? `<button type="button" id="cmp">⏺ Записати й порівняти голос</button><div id="cmpOut" class="muted"></div>` : ""}${skip ? `<button type="button" id="skip">${skip}</button>` : ""}</div>`
+    : `<div class="speak"><p class="muted">Цей браузер не розпізнає мовлення (спробуй Chrome або Safari). Скажи вголос і оціни себе сам:</p>${CANREC ? `<button type="button" id="cmp">⏺ Записати й порівняти голос</button><div id="cmpOut" class="muted"></div>` : ""}<div class="row mid"><button type="button" id="selfNo">✗ Було важко</button><button type="button" class="pri" id="selfOk">✓ Вийшло</button></div></div>`;
+}
+function bindMic(d, reveal) {
+  const full = () => (reveal ? `<div class="pl">${words(d.pl)}</div>${phonH(d.pl)}` : "");
+  if ($("cmp")) $("cmp").onclick = (e) => compare(d.pl, e.currentTarget, $("cmpOut"));
+  if ($("mic")) $("mic").onclick = () => micStart((alts) => {
+    const r = scoreSpeech(d, alts, reveal); result(r.pass, r); const ends = r.ends, bad = r.words.filter((w) => w.s !== "ok" && !ends.includes(w)), cats = [...new Set(bad.flatMap((w) => soundCats(w.w)))].filter((c) => SOUND_BY_ID[c]).slice(0, 2);
+    feedback(r.pass ? "g" : "b", r.pass ? "✓ Слова розпізнано!" : "✗ Майже. Повтори позначені слова",
+      `<div class="pl">${words(r.target, r.words.map((w) => w.s))}</div><div>Браузер почув: <span lang="pl">«${esc(r.got)}»</span></div>` + ends.slice(0, 2).map((w) => `<div class="tip"><b>Закінчення!</b> Не «${esc(w.h)}», а <b lang="pl">${esc(w.w)}</b>. ${/(ł|ła|li|ły)$/.test(w.h) && /ł|li/.test(w.w) ? "Дієслово в минулому часі показує особу: robiłem, robiłaś, robiliśmy." : "Закінчення змінює особу або відмінок."}</div>`).join("") + (r.not ? `<div class="tip"><b>Зайве «nie»</b> змінює зміст речення на протилежний.</div>` : "") + cats.map((c) => `<div class="tip"><b>${esc(SOUND_BY_ID[c].letters)}</b> — ${acc(SOUND_BY_ID[c].tip)}</div>`).join(""),
+      (reveal && !r.pass ? full() : "") + `<p class="muted">Програма перевіряє слова, а наголос порівняй сам: 🔊 або «Записати й порівняти». Можеш натиснути 🎤 ще раз.</p>`);
+    ["skip", "did"].forEach((k) => { if ($(k)) $(k).remove(); });
+  });
+  if (!reveal && $("skip") && $("mic")) {   // повторення без мікрофона – теж вправа, а не помилка
+    $("skip").insertAdjacentHTML("beforebegin", `<button type="button" id="did">✓ Повторено вголос, далі</button>`); $("skip").textContent = "✗ Було важко";
+    $("did").onclick = () => { if (S.done) return next(); stopMic(); result(true); next(); };
+  }
+  if ($("skip")) $("skip").onclick = () => { if ($("did")) $("did").remove(); stopMic(); result(false); feedback("n", reveal ? "Ось правильна відповідь. Послухай і повтори:" : "Повернемося до цього пізніше.", full()); $("skip").remove(); if (reveal) say(d.pl); };
+  const self = (ok) => { result(ok); feedback(ok ? "g" : "n", ok ? "✓ Чудово!" : "Нічого, повернемося до цього.", full()); document.querySelectorAll("#selfOk,#selfNo").forEach((b) => { b.disabled = true; }); };
+  if ($("selfOk")) { $("selfOk").onclick = () => self(true); $("selfNo").onclick = () => self(false); }
+}
+const auto = (t) => { const k = micTok, it = S.q[S.i]; if (M.set.auto) setTimeout(() => { if (S && !S.done && k === micTok && S.q[S.i] === it) say(t); }, 300); };
+function drawPhrase(it, c) {
+  const d = it.d, m = it.mode;
+  if (m === "repeat") {
+    c.innerHTML = `<div class="lab">Послухай і повтори вголос</div><div class="pl" id="plText">${words(d.pl)}</div>${phonH(d.pl)}<div class="uk sm">${esc(d.uk)}</div>${audioRow}${micBlock("Натисни 🎤 і повтори", "Пропустити")}<div id="fb"></div>`;
+    bindAudio(d.pl); bindMic(d, false); auto(d.pl);
+  } else if (m === "say") {
+    c.innerHTML = `<div class="lab">Скажи польською</div><div class="uk">${esc(d.uk)}</div>${micBlock("Натисни 🎤 і скажи", "Не знаю — показати")}<div id="fb"></div>`;
+    if ($("cmp")) { $("cmp").remove(); $("cmpOut").remove(); } bindMic(d, true);
+  } else if (m === "tiles") drawTiles(d, c);
+  else drawType(d, c, m === "dict");
+}
+function drawTiles(d, c) {
+  const T = d.pl.split(/\s+/).map((w) => w.replace(/[.!?]$/, "")), low = (w, i) => (i === 0 && !/^(Pan|Polsk|Ukrai|Kra|Kij|Oks)/.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w);
+  const base = T.map(low), pool = shuffle(ALL_P.filter((x) => x.topic === d.topic && x.pl !== d.pl).flatMap((x) => x.pl.replace(/[.,!?]/g, "").split(" ").slice(1))).filter((w, i, L) => L.indexOf(w) === i && !base.some((b) => norm(b) === norm(w)));
+  const all = shuffle(base.concat(pool.slice(0, T.length > 6 ? 1 : 2)).map((w, i) => ({ w, i }))); let pick = [];
+  c.innerHTML = `<div class="lab">Склади речення польською</div><div class="uk">${esc(d.uk)}</div><div class="tiles slot" id="slot" aria-label="Твоє речення"></div><div class="tiles" id="pool"></div><div class="row mid"><button type="button" id="undo">↶ Назад</button><button type="button" class="pri" id="chk">Перевірити</button></div><div id="fb"></div>`;
+  const draw = () => {
+    $("slot").innerHTML = pick.map((x) => `<button type="button" lang="pl" data-i="${x.i}">${esc(x.w)}</button>`).join(""); $("pool").innerHTML = all.filter((x) => !pick.includes(x)).map((x) => `<button type="button" lang="pl" data-i="${x.i}">${esc(x.w)}</button>`).join("");
+    c.querySelectorAll(".tiles button").forEach((b) => { b.onclick = (e) => { if (S.done) return; const x = all.find((y) => y.i === Number(b.dataset.i)); pick = pick.includes(x) ? pick.filter((y) => y !== x) : pick.concat(x); draw(); if (!e.detail) ($("pool").querySelector("button") || $("chk")).focus(); }; }); $("chk").disabled = !pick.length || S.done; $("undo").disabled = !pick.length || S.done;
+  };
+  draw(); $("undo").onclick = () => { pick.pop(); draw(); };
+  $("chk").onclick = () => { const J = judge(d, pick.map((x) => x.w).join(" ")); typed(d, J, ""); draw(); };
+}
+const LET = "ą ć ę ł ń ó ś ź ż".split(" ");
+function drawType(d, c, dict) {
+  c.innerHTML = `<div class="lab">${dict ? "Запиши, що чуєш" : "Напиши польською"}</div>${dict ? `<div class="row mid"><button type="button" class="pri big" id="play">🔊 Слухати</button><button type="button" id="slow">🐢 Повільно</button></div>` : `<div class="uk">${esc(d.uk)}</div>`}
+    <input type="text" id="inp" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Відповідь польською" class="next"><div class="row keys">${LET.map((l) => `<button type="button" data-l="${l}">${l}</button>`).join("")}</div>
+    <div class="row mid"><button type="button" id="dunno">Не знаю</button><button type="button" class="pri" id="chk">Перевірити</button></div><div id="fb"></div>`;
+  const I = $("inp"); if (dict) { bindAudio(d.pl); auto(d.pl); }
+  c.querySelectorAll("[data-l]").forEach((b) => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { if (S.done) return; I.setRangeText(b.dataset.l, I.selectionStart, I.selectionEnd, "end"); I.focus(); }; });
+  const go = () => { if (S.done || !I.value.trim()) return; const J = judge(d, I.value); if (J.v === "cyr") return toast("Пиши латинкою: перемкни клавіатуру на польську."); typed(d, J, dict ? d.uk : ""); I.disabled = $("chk").disabled = $("dunno").disabled = true; };
+  $("chk").onclick = go; I.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); go(); } };
+  $("dunno").onclick = () => { if (S.done) return; typed(d, { v: "skip" }, dict ? d.uk : ""); I.disabled = $("chk").disabled = $("dunno").disabled = true; };
+  if (!IOS && matchMedia("(pointer:fine)").matches) I.focus();
+}
+function typed(d, J, uk) {
+  const ok = J.v === "ok" || J.v === "note" || J.v === "order", t = J.t || d.pl; result(ok);
+  const shown = J.v === "bad" ? words(t, J.r.words.map((w) => (w.s === "ok" ? "" : w.s))) : words(t);
+  feedback(J.v === "ok" ? "g" : J.v === "note" || J.v === "order" || J.v === "skip" ? "n" : "b", J.v === "ok" ? "✓ Правильно!" : J.v === "note" ? "✓ Зараховано, але стеж за польськими літерами:" : J.v === "order" ? "✓ Зараховано! Звичніший порядок слів:" : J.v === "skip" ? "Ось відповідь:" : J.r.miss === J.r.words.length ? "✗ Правильно так:" : "✗ Є помилка. Правильно так:",
+    `<div class="pl">${shown}</div>${phonH(t)}`, (uk ? `<div class="uk sm">${esc(uk)}</div>` : "") + (J.v === "ok" && norm(t) !== norm(d.pl) ? `<p>Також можна: <span lang="pl">${esc(d.pl)}</span></p>` : "") + `<div class="row next"><button type="button" data-say="${esc(t)}">🔊 Слухати</button></div>` + (d.word ? exH(d) : ""));
+  say(t);
+}
+const WM = { card: ["🃏 Картки", "Бачиш слово, пригадуєш переклад і сам кажеш, чи знав."], say: ["🎤 Вимова", "Слухаєш слово і повторюєш у мікрофон."], listen: ["👂 На слух", "Чуєш польське слово і вибираєш значення."], type: ["⌨️ Письмо", "Бачиш українською — пишеш польською."] };
+function drawWord(it, c) {
+  const d = it.d;
+  if (it.mode === "say") { c.innerHTML = `<div class="lab">Послухай і вимов</div><div class="pl" id="plText">${words(d.pl)}</div>${phonH(d.pl)}<div class="uk sm">${esc(d.uk)}</div>${audioRow}${micBlock("Натисни 🎤 і повтори", "Пропустити")}<div id="fb"></div>${exH(d)}`; bindAudio(d.pl); bindMic(d, false); return auto(d.pl); }
+  if (it.mode === "type") return drawType(d, c, false);
+  if (it.mode === "listen") {
+    const opts = shuffle([d.uk].concat(shuffle(ALL_W.filter((x) => x.uk !== d.uk && x.pl !== d.pl)).slice(0, 3).map((x) => x.uk)));
+    c.innerHTML = `<div class="lab">Що означає це слово?</div><div class="row mid"><button type="button" class="pri big" id="play">🔊 Слухати</button><button type="button" id="slow">🐢 Повільно</button></div>${optsH(opts)}<div id="fb"></div>`;
+    bindAudio(d.pl); auto(d.pl); return bindOpts(c, opts, d.uk, (ok) => { result(ok); feedback(ok ? "g" : "b", ok ? "✓ Правильно!" : "✗ Ні", `<div class="pl">${words(d.pl)}</div>${phonH(d.pl)}<div class="uk sm">${esc(d.uk)}</div>${exH(d)}`); });
+  }
+  const pl = `<div class="pl" id="plText">${words(d.pl)}</div>${phonH(d.pl)}${audioRow}`, uk = `<div class="uk">${esc(d.uk)}</div>`, fromUk = M.pref.wdir === "uk";
+  c.innerHTML = `<div class="lab">${fromUk ? "Як це польською? Скажи вголос" : "Що це означає?"}</div>${fromUk ? uk : pl}<button type="button" class="pri wide big next" id="flip">Показати відповідь</button><div id="bk" hidden><hr class="sep">${fromUk ? pl : uk}${exH(d)}<div class="opts two"><button type="button" id="no">✗ Не знав</button><button type="button" class="pri" id="yes">✓ Знав</button></div></div>`;
+  bindAudio(d.pl); if (!fromUk) auto(d.pl);
+  $("flip").onclick = () => { $("flip").remove(); $("bk").hidden = false; $("yes").focus({ preventScroll: true }); if (fromUk && M.set.auto) say(d.pl); $("yes").scrollIntoView({ block: "nearest" }); };
+  $("yes").onclick = () => { result(true); next(); }; $("no").onclick = () => { result(false); next(); };
+}
+const optsH = (o, pl) => `<div class="opts">${o.map((x, i) => `<button type="button" data-o="${i}"${pl ? ' lang="pl"' : ""}>${esc(x)}</button>`).join("")}</div>`;
+function bindOpts(c, opts, right, cb) { const B = c.querySelectorAll("[data-o]"); B.forEach((b) => { b.onclick = () => { if (S.done) return; const ok = opts[b.dataset.o] === right; B.forEach((x) => { x.disabled = true; if (opts[x.dataset.o] === right) x.classList.add("right"); }); if (!ok) b.classList.add("wrong"); cb(ok); }; }); }
+function drawX(it, c) {
+  const d = it.d, isPl = d.sayRight, opts = shuffle([d.right].concat(d.wrong));
+  c.innerHTML = `<div class="uk">${esc(d.q)}</div>${d.say ? `<div class="row mid next"><button type="button" data-say="${esc(d.say)}">🔊 Слухати</button></div>` : ""}${optsH(opts, isPl)}<div id="fb"></div>`;
+  bindOpts(c, opts, d.right, (ok) => { result(ok); feedback(ok ? "g" : "b", ok ? "✓ Правильно!" : "✗ Обережно, пастка!", (isPl ? `<div class="pl">${words(d.right)}</div>${phonH(d.right)}` : "") + `<p>${acc(d.why)}</p>` + exH(d)); if (isPl && M.set.auto) say(d.right); });
+}
+function drawStress(it, c) {
+  const d = it.d, y = syllables(d.pl), W = d.pl;
+  c.innerHTML = `<div class="lab">Натисни на наголошений склад</div><div class="uk sm">українською: <b>${acc(d.uk)}</b></div><div class="syl" lang="pl">${y.syl.map((s, i) => `<button type="button" data-o="${i}">${esc(s)}</button>`).join("")}</div><div id="fb"></div>`;
+  const B = c.querySelectorAll("[data-o]");
+  B.forEach((b) => { b.onclick = () => {
+    if (S.done) return; const ok = Number(b.dataset.o) === y.st, n = y.syl.length, from = n - y.st; B.forEach((x, i) => { x.disabled = true; if (i === y.st) x.classList.add("right"); }); if (!ok) b.classList.add("wrong"); result(ok);
+    feedback(ok ? "g" : "b", ok ? "✓ Так!" : "✗ Ні, послухай:", `<div class="pl" id="plText">${words(W)}</div><div class="phon">[${acc(phon(W))}]</div><p>${from === 2 ? "Наголос на передостанньому складі — як майже завжди." : "Це виняток: наголос на " + (from === 3 ? "третьому" : "четвертому") + " складі від кінця. Так буває у формах -liśmy, -łbym і в словах на -yka, -ika, а також у czterysta, siedemset, uniwersytet."}</p>`, `<div class="row"><button type="button" data-say="${esc(W)}">🔊 Ще раз</button>${CANREC ? `<button type="button" id="cmp">⏺ Записати й порівняти голос</button>` : ""}</div><div id="cmpOut" class="muted"></div>`);
+    if ($("cmp")) $("cmp").onclick = (e) => compare(W, e.currentTarget, $("cmpOut")); say(W);
+  }; });
+}
+const pairItems = (id) => SOUNDS.filter((s) => !id || s.id === id).flatMap((s) => s.pairs.map((p) => ({ cat: s.id, p })));
+const pairQ = (L) => L.map((d) => ({ k: "m", d, ans: Math.random() < 0.5 ? 0 : 1 }));
+function drawPair(it, c) {
+  const p = it.d.p, w = p[it.ans], s = SOUND_BY_ID[it.d.cat];
+  c.innerHTML = `<div class="lab">Яке слово ти чуєш?</div><div class="row mid"><button type="button" class="pri big" id="play">🔊 Слухати</button><button type="button" id="slow">🐢 Повільно</button></div><div class="opts two" lang="pl">${[0, 1].map((i) => `<button type="button" data-o="${i}">${esc(p[i])}<small lang="uk">${esc(p[i + 2])}</small></button>`).join("")}</div><div id="fb"></div>`;
+  bindAudio(w); auto(w); const B = c.querySelectorAll("[data-o]");
+  B.forEach((b) => { b.onclick = () => { if (S.done) return say(p[b.dataset.o]); const ok = Number(b.dataset.o) === it.ans; B[it.ans].classList.add("right"); if (!ok) b.classList.add("wrong"); result(ok); feedback(ok ? "g" : "b", ok ? "✓ Добрий слух!" : `✗ Було «${esc(w)}»`, `<div class="tip"><b>${esc(s.letters)}</b> — ${acc(s.tip)}</div><p class="muted">Натисни обидва слова, щоб порівняти 🔊</p>`); }; });
+}
+function finish(quit) {
+  hush(); stopMic(); document.body.classList.remove("insess"); const s = S; S = null;
+  if (!s || !s.n) return go(s ? s.back : "home");
+  if (s.test && !quit) return testEnd(s);
+  const pct = Math.round((s.c / s.n) * 100), cats = Object.keys(s.bad).filter((c) => SOUND_BY_ID[c]).sort((a, b) => s.bad[b] - s.bad[a]).slice(0, 3);
+  main.innerHTML = `<div class="card" style="text-align:center"><h2>${esc(s.title)}</h2><div style="font-size:2.6rem;font-weight:800">${s.c} / ${s.n}</div><p>${pct >= 90 ? "Чудово! Це вже твоє. 🎉" : pct >= 65 ? "Добре! Ще одне коло — і запам’ятається." : "Нормально для початку. Повторення робить свою справу."}</p><p class="muted">Сьогодні: ${today().n} з ${M.set.goal} відповідей · днів поспіль: ${streak()}</p>
+    <div class="row mid">${s.again && !quit ? `<button type="button" id="again">↻ Ще раз</button>` : ""}<button type="button" class="pri" id="home">Готово</button></div></div>
+    ${cats.length ? `<div class="card"><h3 style="margin-top:0">Звуки для тренування</h3><div class="row">${cats.map((c) => `<button type="button" data-snd="${c}">${esc(SOUND_BY_ID[c].letters)} · ${esc(SOUND_BY_ID[c].title)}</button>`).join("")}</div></div>` : ""}
+    ${s.miss.length ? `<div class="card"><h3 style="margin-top:0">Що було важким${s.saved ? " (повернеться завтра)" : ""}</h3>${s.miss.map((m) => `<div class="tip">${m.cyr ? `<b>${esc(m.pl)}</b>` : `<button type="button" data-say="${esc(m.pl)}" aria-label="Слухати">🔊</button> <b>${words(m.pl)}</b>`}<br><span class="muted">${acc(m.uk)}</span></div>`).join("")}</div>` : ""}`;
+  if ($("again")) $("again").onclick = s.again; $("home").onclick = () => go(s.back); bindSnd(); window.scrollTo(0, 0);
+}
+const bindSnd = () => main.querySelectorAll("[data-snd]").forEach((b) => { b.onclick = () => { M.pref.snd = b.dataset.snd; go("sound"); }; });
+
+/* підтвердження: дві окремі кнопки, щоб подвійний дотик нічого не стер */
+function sure(btn, q, yes, f) {
+  const box = document.createElement("div"); box.className = "err"; box.innerHTML = `<p><b>${esc(q)}</b></p><div class="row"><button type="button" data-no>Скасувати</button><button type="button" data-yes>${esc(yes)}</button></div>`;
+  btn.hidden = true; btn.after(box); const close = () => { box.remove(); btn.hidden = false; };
+  box.querySelector("[data-no]").onclick = () => { close(); btn.focus(); }; box.querySelector("[data-yes]").onclick = () => { close(); f(); }; box.querySelector("[data-no]").focus();
+}
+/* ===== ЕКРАНИ ===== */
+const SECS = { home: ["🏠", "Сьогодні", home], phr: ["🗣️", "Фрази", phrases], wrd: ["🃏", "Слова", wordsHome], sound: ["👄", "Вимова", sounds], trap: ["⚠️", "Пастки", traps], prog: ["⚙️", "Ще", progress] };
+function go(sec) {
+  hush(); stopMic(); S = null; document.body.classList.remove("insess"); if (!Object.hasOwn(SECS, sec)) sec = "home"; M.pref.sec = sec; save();
+  $("nav").innerHTML = Object.keys(SECS).map((k) => `<button type="button" data-sec="${k}" class="${k === sec ? "on" : ""}"${k === sec ? ' aria-current="page"' : ""}><span>${SECS[k][0]}</span>${SECS[k][1]}</button>`).join("");
+  $("nav").querySelectorAll("button").forEach((b) => { b.onclick = () => go(b.dataset.sec); }); SECS[sec][2](); window.scrollTo(0, 0);
+}
+const topicPct = (t) => Math.round((t.items.filter((d) => M.done["p:" + d.pl]).length / t.items.length) * 100);
+const setPct = (s) => Math.round((s.items.filter((d) => M.done["x:" + d.id]).length / s.items.length) * 100);
+const deckPct = (d) => Math.round((d.items.filter((w) => (M.srs["w:" + w.pl] || {}).b >= 3).length / d.items.length) * 100);
+const LV = { A1: ["🟢 Початок", "Короткі фрази на щодень"], A2: ["🟡 Упевненіше", "Минулий і майбутній час, установи, лікар, школа"], B1: ["🔴 Вільно", "Співбесіда, думки, документи, іспит B1"] };
+const lvTabs = (cur) => `<div class="row" style="margin-bottom:12px">${Object.keys(LV).map((l) => `<button type="button" data-lv="${l}" class="${l === cur ? "on" : ""}">${LV[l][0]} · ${l}</button>`).join("")}</div>`;
+const bindLv = (f) => main.querySelectorAll("[data-lv]").forEach((b) => { b.onclick = () => { M.pref.lv = b.dataset.lv; save(); f(); }; });
+const curLv = () => M.pref.lv || "A1";
+const worst = () => Object.keys(M.snd).filter((c) => SOUND_BY_ID[c] && M.snd[c].n >= 5).map((c) => ({ c, p: M.snd[c].c / M.snd[c].n })).sort((a, b) => a.p - b.p)[0];
+
+function daily() {
+  const L = ["A1", "A2", "B1"], from = L.indexOf(curLv()), ord = L.slice(from).concat(L.slice(0, from));
+  const byLv = (A) => ord.flatMap((l) => A.filter((x) => x.lv === l));
+  const T = byLv(TOPICS).find((t) => topicPct(t) < 100) || shuffle(TOPICS)[0], D = byLv(DECKS).find((d) => d.items.some((w) => !M.srs["w:" + w.pl])) || shuffle(DECKS)[0], X = XSETS.find((s) => setPct(s) < 100) || shuffle(XSETS)[0];
+  const fresh = (A, k, id, n) => { const no = A.filter((x) => !M.done[k + x[id]]); return shuffle(no.length ? no : A).slice(0, n); };
+  const w = worst(), pc = w && pairItems(w.c).length ? w.c : null, R = shuffle(due()).slice(0, 6), rk = new Set(R.map((r) => r.d));
+  const not = (A) => A.filter((x) => !rk.has(x.d));
+  const newW = D.items.filter((x) => !M.srs["w:" + x.pl]);
+  return { T, D, X, q: [...R, ...not(fresh(STRESS_ITEMS, "s:", "pl", 4).map((d) => ({ k: "s", d }))), ...pairQ(shuffle(pairItems(pc)).slice(0, 3)),
+    ...not((newW.length ? newW : shuffle(D.items)).slice(0, 5).map((d) => ({ k: "w", d, mode: "card" }))), ...not(fresh(X.items, "x:", "id", 4).map((d) => ({ k: "x", d }))),
+    ...not(fresh(T.items, "p:", "pl", 6).map((d, i) => ({ k: "p", d, mode: i < 3 ? "repeat" : "tiles" })))] };
+}
+function home() {
+  if (!M.pref.lv) return welcome();
+  const n = today().n, g = M.set.goal, d = due().length, D = daily(), w = worst();
+  main.innerHTML = `<div class="card"><h2>${n >= g ? "Ціль на сьогодні виконано! 🎉" : n ? "Продовжуймо!" : "Вітаємо! Почнімо сьогоднішній урок"}</h2><div class="bar" style="height:16px"><i style="width:${Math.min(100, (n / g) * 100)}%"></i></div><p>${n} з ${g} відповідей · 🔥 днів поспіль: ${streak()}</p>
+    <button type="button" class="pri wide big" id="go">▶ Урок на сьогодні</button><p class="muted">${plural(D.q.length, "вправа", "вправи", "вправ")}: наголос, звуки, 5 слів, пастка «${esc(D.X.title)}» і тема «${esc(D.T.t)}».</p></div>
+    ${d ? `<div class="card"><h2>🧠 Повторення: ${d}</h2><p>Те, що було важким. Повертається через 1, 2, 4, 8, 16 і 32 дні.</p><button type="button" class="wide" id="rev">Повторити зараз</button></div>` : ""}
+    <div class="card"><h2>👄 ${w ? "Твій звук для тренування" : "Почни з наголосу"}</h2><p>${acc(w ? SOUND_BY_ID[w.c].err : SOUND_BY_ID.stress.err)}</p><button type="button" class="wide" data-snd="${w ? w.c : "stress"}">Тренувати ${esc(SOUND_BY_ID[w ? w.c : "stress"].letters)}</button></div>
+    <div class="card"><b>Твій рівень: ${LV[curLv()][0]} (${curLv()})</b><div class="row next"><button type="button" id="test">Пройти тест (12 запитань)</button><button type="button" id="chg">Змінити рівень</button></div></div>`;
+  const run = () => start("Урок на сьогодні", daily().q, { back: "home", again: run }); $("go").onclick = run;
+  if ($("rev")) $("rev").onclick = () => start("Повторення", shuffle(due()).slice(0, 25), { back: "home" });
+  $("test").onclick = test; $("chg").onclick = () => { M.pref.lv = ""; home(); }; bindSnd();
+}
+function welcome() {
+  main.innerHTML = `<div class="card"><h2>Привіт! 👋</h2><p>Ти вже розумієш багато польських слів, бо наші мови — сестри. Тому тут головне інше: <b>наголос</b>, <b>звуки</b> і <b>пастки</b>, на яких українці помиляються найчастіше.</p><button type="button" class="pri wide big" id="test">Дізнатися мій рівень</button><p class="muted">12 коротких запитань</p></div>
+    <div class="card"><h2>Або вибери сам</h2><div class="opts"><button type="button" data-lv="A1">🟢 Я щойно починаю<small>Привітання, магазин, лікар, перший день на роботі</small></button><button type="button" data-lv="A2">🟡 Розумію, але говорю з помилками<small>Минулий час, установи, школа, оренда</small></button><button type="button" data-lv="B1">🔴 Говорю, хочу звучати краще<small>Співбесіда, думки, іспит B1</small></button></div></div>
+    <p class="muted">Безкоштовно, без реєстрації й реклами. Результати зберігаються лише на цьому пристрої.</p>`;
+  $("test").onclick = test; bindLv(() => go("home"));
+}
+function test() {
+  const x = (id) => ({ k: "x", d: ALL_X.find((y) => y.id === id) }), s = (pl) => ({ k: "s", d: STRESS_ITEMS.find((y) => y.pl === pl) });
+  start("Тест рівня", [x("g_byc_Jestem kierowcą."), x("f_sklep"), x("g_mam_Mam dwoje dzieci."), s("ręka"), x("g_pan_Gdzie pani mieszka?"), x("g_past_Byłam w domu."), x("f_dywan"), x("g_prep_Wrócę za godzinę."), x("g_plural_Moi bracia byli w domu."), s("byliśmy"), x("g_cond_Gdybym miał czas, przyszedłbym."), x("g_plural_Pięciu mężczyzn czekało.")], { test: true, back: "home", note: "Не хвилюйся через помилки: тест лише підбере рівень." });
+}
+function testEnd(s) {
+  const lv = s.c <= 5 ? "A1" : s.c <= 9 ? "A2" : "B1"; M.pref.lv = lv; save();
+  main.innerHTML = `<div class="card" style="text-align:center"><h2>Твій результат: ${s.c} з 12</h2><p>Радимо почати з рівня <b>${LV[lv][0]} (${lv})</b>.</p><p class="muted">${LV[lv][1]}. Рівень можна змінити будь-коли. Це орієнтир, а не офіційний тест.</p><button type="button" class="pri big wide" id="home">До першого уроку →</button></div>`; $("home").onclick = () => go("home"); window.scrollTo(0, 0);
+}
+function phrases() {
+  const lv = curLv(), T = TOPICS.filter((t) => t.lv === lv), G = [...new Set(T.map((t) => t.g))];
+  main.innerHTML = `${lvTabs(lv)}<div class="card"><b>Як вправляємося?</b><div class="row next">${Object.keys(MODES).map((m) => `<button type="button" data-m="${m}" class="${m === M.pref.mode ? "on" : ""}">${MODES[m][0]}</button>`).join("")}</div><p class="muted">${MODES[M.pref.mode][1]}</p><div class="row"><span>Скільки речень:</span>${[10, 20, 40].map((n) => `<button type="button" data-n="${n}" class="${n === M.pref.len ? "on" : ""}">${n}</button>`).join("")}</div></div>
+    <h2>Вибери тему 👇</h2><div class="grid">${G.map((g) => T.filter((t) => t.g === g).map((t) => `<button type="button" class="tile" data-t="${t.id}"><small>${esc(g)}</small><b>${esc(t.t)}</b><div class="pat">${esc(t.p)}</div><div class="bar"><i style="width:${topicPct(t)}%"></i></div><small>${plural(t.items.length, "речення", "речення", "речень")} · засвоєно ${topicPct(t)}%</small></button>`).join("")).join("")}</div>`;
+  bindLv(phrases); const keepY = (f) => { const y = scrollY; f(); scrollTo(0, y); };
+  main.querySelectorAll("[data-m]").forEach((b) => { b.onclick = () => { M.pref.mode = b.dataset.m; save(); keepY(phrases); }; });
+  main.querySelectorAll("[data-n]").forEach((b) => { b.onclick = () => { M.pref.len = Number(b.dataset.n); save(); keepY(phrases); }; });
+  main.querySelectorAll("[data-t]").forEach((b) => { b.onclick = () => topic(b.dataset.t); });
+}
+function topic(id) {
+  const t = TOPICS.find((x) => x.id === id), no = shuffle(t.items.filter((d) => !M.done["p:" + d.pl])), yes = shuffle(t.items.filter((d) => M.done["p:" + d.pl])); let q = no.concat(yes);
+  while (q.length < M.pref.len) q = q.concat(shuffle(t.items)); 
+  start(t.t, q.slice(0, M.pref.len).map((d) => ({ k: "p", d, mode: M.pref.mode })), { back: "phr", note: t.n, again: () => topic(id) });
+}
+function wordsHome() {
+  const lv = curLv(), D = DECKS.filter((d) => d.lv === lv), own = ownWords();
+  main.innerHTML = `${lvTabs(lv)}<div class="card"><b>Як вправляємося?</b><div class="row next">${Object.keys(WM).map((m) => `<button type="button" data-m="${m}" class="${m === M.pref.wmode ? "on" : ""}">${WM[m][0]}</button>`).join("")}</div><p class="muted">${WM[M.pref.wmode][1]}</p>${M.pref.wmode === "card" ? `<div class="row"><button type="button" data-d="uk" class="${M.pref.wdir === "uk" ? "on" : ""}">Українська → польська</button><button type="button" data-d="pl" class="${M.pref.wdir === "pl" ? "on" : ""}">Польська → українська</button></div>` : ""}</div>
+    <div class="grid">${D.map((d) => `<button type="button" class="tile" data-w="${d.id}"><b>${esc(d.t)}</b><div class="pat">${esc(d.items.slice(0, 3).map((w) => w.pl).join(" · "))}…</div><div class="bar"><i style="width:${deckPct(d)}%"></i></div><small>${plural(d.items.length, "слово", "слова", "слів")} · засвоєно ${deckPct(d)}%</small></button>`).join("")}</div>
+    <div class="card next"><h2>⭐ Мої слова</h2><p>Додай слова зі своєї роботи чи життя. Вимова й наголос з’являться самі.</p><label class="fld" for="ou">Українською</label><input type="text" id="ou" placeholder="візок"><label class="fld" for="op">Польською</label><input type="text" id="op" lang="pl" placeholder="wózek" autocapitalize="off" spellcheck="false"><div class="phon" id="oph"></div><button type="button" class="pri wide next" id="oa">Додати</button>
+    ${own.map((w, i) => `<div class="tip"><button type="button" data-say="${esc(w.pl)}" aria-label="Слухати">🔊</button> <b>${words(w.pl)}</b> — ${esc(w.uk)} <button type="button" data-del="${i}">Видалити</button></div>`).join("")}${own.length ? `<button type="button" class="wide next" data-w="own">▶ Вправляти мої слова (${own.length})</button>` : ""}</div>`;
+  bindLv(wordsHome);
+  main.querySelectorAll("[data-m]").forEach((b) => { b.onclick = () => { M.pref.wmode = b.dataset.m; save(); wordsHome(); }; }); main.querySelectorAll("[data-d]").forEach((b) => { b.onclick = () => { M.pref.wdir = b.dataset.d; save(); wordsHome(); }; });
+  main.querySelectorAll("[data-w]").forEach((b) => { b.onclick = () => deck(b.dataset.w); });
+  main.querySelectorAll("[data-del]").forEach((b) => { b.onclick = () => sure(b, "Видалити це слово?", "Так, видалити", () => { const w = M.own.splice(Number(b.dataset.del), 1)[0]; if (!ALL_W.some((x) => x.pl === w[1])) delete M.srs["w:" + w[1]]; save(); wordsHome(); }); });
+  $("op").oninput = () => { const v = $("op").value.trim(); $("oph").innerHTML = v && !/[а-яіїєґ]/i.test(v) ? "[" + acc(phon(v)) + "]" : ""; };
+  $("oa").onclick = () => { const a = $("ou").value.trim(), b = $("op").value.trim(); if (!a || !b) return toast("Заповни обидва поля."); if (/[а-яіїєґ]/i.test(b)) return toast("Польське слово напиши латинкою."); if (M.own.some((w) => w[1] === b)) return toast("Це слово вже є у твоєму списку."); M.own.push([a, b]); save(); wordsHome(); toast("Додано: " + b); };
+}
+function deck(id) { const own = id === "own", d = own ? { t: "Мої слова", items: ownWords() } : DECKS.find((x) => x.id === id); start(d.t, shuffle(d.items).map((w) => ({ k: "w", d: w, mode: M.pref.wmode })), { back: "wrd", again: () => deck(id) }); }
+function sounds() {
+  const s = SOUND_BY_ID[M.pref.snd], st = M.snd[s.id];
+  main.innerHTML = `<div class="card"><h2>Вимова: прибираємо акцент</h2><p>Вибери звук. Спочатку навчися <b>чути</b> різницю, потім говори.</p><div class="row">${SOUNDS.map((x) => `<button type="button" data-snd="${x.id}" class="${x.id === s.id ? "on" : ""}">${esc(x.letters)}</button>`).join("")}</div></div>
+    <div class="card" id="snd"><h2>${esc(s.letters)} — ${esc(s.title)}</h2><div class="err"><b>Типова помилка:</b> ${acc(s.err)}</div><p>${acc(s.desc)}</p>${st && st.n >= 5 ? `<p class="muted">Твоя точність: ${Math.round((st.c / st.n) * 100)}% (${st.n})</p>` : ""}
+    <div class="grid">${s.ex.map((e) => `<button type="button" class="tile" data-say="${esc(e[1])}"><b lang="pl">🔊 ${markStress(e[1])}</b><small>[${acc(phon(e[1]))}] · ${acc(e[0])}</small></button>`).join("")}</div>
+    ${s.id === "stress" ? `<div class="note"><b>Винятки:</b> ${["byliśmy", "zrobiliście", "zrobiłbym", "chciałabym", "matematyka", "muzyka", "uniwersytet", "czterysta", "siedemset"].map((w) => markStress(w)).join(", ")}, ${markStress("nie", "wiem")} wiem, ${markStress("nie", "mam")} mam.</div>` : ""}
+    <div class="opts">${s.id === "stress" ? `<button type="button" class="pri" id="gs">👆 Знайди наголос (12 слів)</button>` : ""}${s.pairs.length ? `<button type="button" class="pri" id="gp">👂 Почуй різницю (${plural(s.pairs.length, "пара", "пари", "пар")})</button>` : ""}<button type="button" id="ge">🎤 Вимов ці слова</button></div></div>
+    <div class="card"><details><summary>🔤 Як читати польські літери</summary><p class="muted">Обережно: деякі латинські літери схожі на наші, але звучать інакше.</p><table>${ABC.map((a) => `<tr><td><b lang="pl">${esc(a[0])}</b></td><td>${esc(a[1])}</td><td><button type="button" data-say="${esc(a[2])}" lang="pl">🔊 ${markStress(a[2])}</button></td></tr>`).join("")}</table></details>
+    <details><summary>👂 Усі пари слів упереміш</summary><button type="button" class="wide" id="gall">Почати (15 пар)</button></details>
+    <details><summary>👅 Скоромовки</summary>${TWISTERS.map((t) => `<div class="tip"><button type="button" data-say="${esc(t[1])}" aria-label="Слухати">🔊</button> <button type="button" data-slow="${esc(t[1])}" aria-label="Повільно">🐢</button> <b>${words(t[1])}</b>${phonH(t[1])}<span class="muted">${esc(t[0])}</span></div>`).join("")}</details>
+    <p class="muted">У квадратних дужках — приблизна вимова нашими літерами: ў = «в» у слові «був»; шь, чь, жь, джь = м’які ś, ć, ź, dź; ⁿ = звук у ніс. Найточніше — слухай диктора.</p></div>`;
+  main.querySelectorAll("[data-snd]").forEach((b) => { b.onclick = () => { M.pref.snd = b.dataset.snd; save(); sounds(); $("snd").scrollIntoView({ block: "start" }); }; });
+  main.querySelectorAll("[data-slow]").forEach((b) => { b.onclick = () => say(b.dataset.slow, true); });
+  const run = (t, f) => { const r = () => start(t, f(), { back: "sound", again: r, note: s.tip }); return r; };
+  if ($("gs")) $("gs").onclick = run("Знайди наголос", () => { const no = STRESS_ITEMS.filter((d) => !M.done["s:" + d.pl]); return shuffle(no).concat(shuffle(STRESS_ITEMS.filter((d) => !no.includes(d)))).slice(0, 12).map((d) => ({ k: "s", d })); });
+  if ($("gp")) $("gp").onclick = run("Почуй різницю: " + s.letters, () => { const L = pairItems(s.id); return pairQ(shuffle(L).concat(shuffle(L)).slice(0, Math.max(8, Math.min(12, L.length)))); });
+  $("gall").onclick = run("Пари слів", () => pairQ(shuffle(pairItems()).slice(0, 15)));
+  $("ge").onclick = run("Вимова: " + s.letters, () => { const L = s.ex.map((e) => ({ uk: e[0], pl: e[1] })).concat(s.pairs.flatMap((p) => [{ uk: p[2], pl: p[0] }, { uk: p[3], pl: p[1] }])); return L.map((d) => ({ k: "p", d: Object.assign({ alts: [] }, d), mode: "repeat", re: true })); });
+}
+function traps() {
+  const grp = (t, d, F) => `<h3>${t}</h3><p>${d}</p><div class="grid">${XSETS.filter(F).map((s) => `<button type="button" class="tile" data-x="${s.id}"><b>${s.icon} ${esc(s.title)}</b><div class="bar"><i style="width:${setPct(s)}%"></i></div><small>${plural(s.items.length, "завдання", "завдання", "завдань")} · засвоєно ${setPct(s)}%</small></button>`).join("")}</div>`;
+  main.innerHTML = `<div class="card"><h2>Пастки для українців</h2><p>Мови схожі, тому рука тягнеться перекласти слово в слово. Тут зібрано місця, де це не працює.</p></div>
+    ${grp("🎭 Слова-обманки", "Звучать як наші, а означають інше.", (s) => s.id === "friends")}${grp("⚠️ Граматика: у нас так, а в них інакше", "Найтиповіші помилки українців.", (s) => s.id !== "friends" && !s.bridge)}${grp("🌉 Місток: вгадуй польські слова", "Закономірності, завдяки яким ти вже знаєш сотні слів.", (s) => s.bridge)}`;
+  main.querySelectorAll("[data-x]").forEach((b) => { b.onclick = () => trap(b.dataset.x); });
+}
+function trap(id) { const s = XSETS.find((x) => x.id === id), no = s.items.filter((d) => !M.done["x:" + d.id]), q = shuffle(no).concat(shuffle(s.items.filter((d) => !no.includes(d)))).slice(0, 12); start(s.title, q.map((d) => ({ k: "x", d })), { back: "trap", note: s.rule, again: () => trap(id) }); }
+function progress() {
+  const V = voices(), v = voice(), C = Object.keys(M.snd).filter((c) => SOUND_BY_ID[c] && M.snd[c].n >= 3).map((c) => ({ c, p: Math.round((M.snd[c].c / M.snd[c].n) * 100) })).sort((a, b) => a.p - b.p), tot = Object.values(M.days).reduce((a, d) => a + d.n, 0);
+  const sw = (k, L) => `<div class="row">${L.map(([val, t]) => `<button type="button" data-set="${k}" data-v='${JSON.stringify(val)}' class="${M.set[k] === val ? "on" : ""}">${t}</button>`).join("")}</div>`, yn = [[true, "Так"], [false, "Ні"]];
+  main.innerHTML = `<div class="row" style="margin-bottom:12px"><button type="button" id="toset" class="wide">⚙️ Налаштування: голос, мікрофон, вигляд</button></div><div class="card"><h2>Прогрес</h2><div class="stats"><div><b>🔥 ${streak()}</b>днів поспіль</div><div><b>${tot}</b>відповідей</div><div><b>${ALL_P.filter((d) => M.done["p:" + d.pl]).length} / ${ALL_P.length}</b>речень</div><div><b>${ALL_W.filter((d) => M.srs["w:" + d.pl]).length} / ${ALL_W.length}</b>слів почато</div><div><b>${ALL_X.filter((d) => M.done["x:" + d.id]).length} / ${ALL_X.length}</b>пасток</div><div><b>${due().length}</b>на повторення</div></div></div>
+    <div class="card"><h2>Твої звуки</h2>${C.length ? C.map((x) => `<div class="row"><b style="min-width:150px">${esc(SOUND_BY_ID[x.c].letters)}</b><div class="bar" style="flex:1;min-width:90px"><i style="width:${x.p}%"></i></div><span>${x.p}%</span><button type="button" data-snd="${x.c}">Тренувати</button></div>`).join("") : "<p>Після кількох вправ тут буде видно, які звуки даються важче.</p>"}<p class="muted">За результатами вправ на слух і розпізнавання слів. Це не оцінка акценту.</p></div>
+    <div class="card" id="sets"><h2>Налаштування</h2>
+    <p><b>Голос</b> ${v ? "" : "— польського голосу не знайдено"}</p>${V.length ? `<select id="vs" style="width:100%;padding:10px;border-radius:12px;background:var(--soft);min-height:50px" aria-label="Польський голос">${V.map((x) => `<option value="${esc(x.voiceURI)}"${x === v ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>` : ""}<div class="row next"><button type="button" data-say="Dzień dobry! Miło mi cię poznać.">🔊 Перевірити голос</button></div>
+    <details><summary>Немає звуку або голос поганий?</summary><p><b>iPhone / iPad:</b> Параметри → Доступність → Читання вголос → Голоси → Польська → завантаж «Zosia» (краще розширену). Перевір перемикач беззвучного режиму.</p><p><b>Mac:</b> Системні параметри → Доступність → Читання вголос → Голос системи → Керувати голосами → Польська.</p><p><b>Android:</b> Налаштування → Спеціальні можливості → Синтез мовлення → Google → установи польську.</p><p><b>Windows:</b> Параметри → Час і мова → Мовлення → Додати голоси → Polski.</p><p class="muted">Назви пунктів можуть трохи відрізнятися.</p></details>
+    <p class="muted">Деякі голоси (наприклад, Google) працюють через інтернет: тоді текст для читання йде до їхнього сервісу.</p><div class="sets"><div><p><b>Розмір літер</b></p>${sw("size", [["m", "Звичайний"], ["l", "Більший"], ["xl", "Найбільший"]])}</div><div><p><b>Мікрофон</b></p>${sw("mic", yn)}<p class="muted">Голос може йти до Google або Apple для розпізнавання.</p></div><div><p><b>Швидкість голосу</b></p>${sw("rate", [[0.7, "Повільно"], [0.9, "Звичайно"], [1, "Швидко"]])}</div><div><p><b>Показувати наголос у словах</b></p>${sw("stress", yn)}</div><div><p><b>Показувати вимову кирилицею</b></p>${sw("phon", yn)}</div><div><p><b>Читати вголос автоматично</b></p>${sw("auto", yn)}</div><div><p><b>Ціль на день (відповідей)</b></p>${sw("goal", [[10, "10"], [20, "20"], [40, "40"]])}</div></div></div>
+    <div class="card"><h2>Копія результатів</h2><p>Результати зберігаються лише в цьому браузері. Збережи копію, щоб перенести їх на інший пристрій.</p><div class="row"><button type="button" id="exp">⬇ Зберегти копію</button><button type="button" id="imp">⬆ Відновити з копії</button><input type="file" id="file" accept=".json,application/json" hidden></div><hr class="sep"><button type="button" id="reset">Почати з нуля…</button></div>`;
+  $("toset").onclick = () => $("sets").scrollIntoView({ block: "start" });
+  bindSnd(); if ($("vs")) $("vs").onchange = () => { M.set.voice = $("vs").value; save(); say("Dzień dobry! Miło mi cię poznać."); };
+  main.querySelectorAll("[data-set]").forEach((b) => { b.onclick = () => { M.set[b.dataset.set] = JSON.parse(b.dataset.v); save(); theme(); const y = scrollY; progress(); scrollTo(0, y); }; });
+  $("exp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(M)], { type: "application/json" })); a.download = "polska-na-praktytsi-" + day(0) + ".json"; a.click(); toast("Копію підготовлено. Зазвичай вона в папці «Завантаження»."); };
+  $("imp").onclick = (e) => { if (!tot && !M.own.length) return $("file").click(); sure(e.currentTarget, "Копія замінить поточні результати й твої слова.", "Так, вибрати файл", () => { $("file").click(); }); };
+  $("file").onchange = async () => { try { const f = $("file").files[0]; if (!f) return; const o = JSON.parse(await f.text()); if (!isObj(o) || !isObj(o.pref) || !isObj(o.done)) throw 0; const mic = M.set.mic; M = clean(o); M.set.mic = mic; save(); theme(); go("prog"); toast("Результати відновлено."); } catch (e) { toast("Це не схоже на копію з цієї програми. Нічого не змінено."); } };
+  $("reset").onclick = (e) => { sure(e.currentTarget, "Стерти всі результати? Це не можна повернути.", "Так, стерти", () => { const own = M.own; M = DEF(); M.own = own; save(); theme(); go("home"); toast("Результати стерто. Твої власні слова залишились."); }); };
+}
+function theme() { document.documentElement.style.fontSize = { m: 18, l: 20, xl: 23 }[M.set.size] + "px"; document.documentElement.dataset.theme = M.set.theme === "dark" ? "dark" : "light"; $("theme").textContent = M.set.theme === "dark" ? "☀️ Світлий" : "🌙 Темний"; }
+$("theme").onclick = () => { M.set.theme = M.set.theme === "dark" ? "light" : "dark"; save(); theme(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && S && S.done && $("next") && !e.target.closest("button,input,select,summary")) next(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { hush(); if (!IOS) stopMic(); } });
+if (location.protocol === "file:") $("fileNote").hidden = false;   // з файлу Chrome не запам’ятовує дозвіл на мікрофон
+const guard = () => { $("warn").hidden = !/translated-(ltr|rtl)/.test(document.documentElement.className); }; new MutationObserver(guard).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+theme(); go(M.pref.sec);
+
+</script>
+</body>
+</html>
