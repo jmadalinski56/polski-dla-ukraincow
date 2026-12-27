@@ -29,7 +29,7 @@ button:disabled { color:var(--muted); border-color:var(--line); background:var(-
 :focus-visible { outline:4px solid var(--yel); outline-offset:2px; }
 .pri { background:var(--acc); color:var(--onacc); border-color:var(--acc); } @media (hover:hover) { .pri:not(:disabled):hover { background:var(--acc2); } } .pri:disabled { background:var(--soft); color:var(--muted); border-color:var(--line); }
 .wide { width:100%; } .big { font-size:1.15rem; padding:9px 20px; }
-nav { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:10px; }
+nav { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:10px; }
 nav button { padding:6px 2px; font-size:1rem; line-height:1.25; } nav button span { margin-right:5px; }
 nav button.on { background:var(--acc); color:var(--onacc); border-color:var(--acc); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:10px; }
@@ -70,10 +70,14 @@ input[type=text] { width:100%; border:2px solid var(--btn); background:var(--sof
 table { width:100%; border-collapse:collapse; } td { padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
 .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; } .stats div { background:var(--soft); border-radius:14px; padding:7px; text-align:center; } .stats b { display:block; font-size:1.6rem; }
 summary { cursor:pointer; font-weight:650; padding:8px 0; min-height:44px; }
+.talks { grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr)); } .talks .tile { padding:8px 10px; } @media (min-width:760px) { .talks { grid-template-columns:repeat(4,1fr); } }
+.say { background:var(--card); border:2px solid var(--line); border-radius:18px 18px 18px 4px; padding:8px 12px; margin:8px 10% 8px 0; font-size:1.15rem; } .say.me { background:var(--accsoft); border-radius:18px 18px 4px 18px; margin:8px 0 8px 10%; } .say.hl { border-color:var(--acc); box-shadow:0 0 0 3px var(--acc); }
+.say > .who { display:flex; gap:10px; align-items:center; } .say .who > div { flex:1; } .say .muted { margin-top:2px; } .say details summary { min-height:44px; padding:8px 0; font-weight:500; color:var(--muted); } .turn .uk { margin-bottom:4px; } .turn .err { padding:8px 14px; } #tAll.on { position:sticky; top:8px; z-index:2; background:var(--accsoft); border-color:var(--acc); }
+@media (min-width:601px) and (max-width:900px) { nav button span { display:block; margin:0; } }
 .toast { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:var(--text); color:var(--bg); padding:12px 18px; border-radius:14px; width:max-content; max-width:92vw; z-index:9; }
 .sep { border:0; border-top:2px dashed var(--line); margin:16px 0; }
 [hidden] { display:none !important; }
-@media (max-width:600px) { #app { padding:8px 10px 24px; } header h1 { font-size:1.35rem; } .sesh b { order:3; flex:1 0 100% !important; } .sesh span { margin-left:auto; } nav { grid-template-columns:repeat(auto-fit,minmax(5.2rem,1fr)); } nav button { min-height:44px; padding:4px 2px; } nav button span { margin-right:3px; } .card { padding:10px 12px; } .pl { font-size:1.4rem; } .uk { font-size:1.2rem; } .mic { width:72px; height:72px; } .syl button { font-size:1.35rem; padding:8px 14px; } }
+@media (max-width:600px) { #app { padding:8px 10px 24px; } header h1 { font-size:1.35rem; } .sesh b { order:3; flex:1 0 100% !important; } .sesh span { margin-left:auto; } nav { grid-template-columns:repeat(auto-fit,minmax(4.7rem,1fr)); } nav button { min-height:44px; padding:3px 0; } nav button span { display:block; margin:0; line-height:1.1; } .card { padding:10px 12px; } .pl { font-size:1.4rem; } .uk { font-size:1.2rem; } .mic { width:72px; height:72px; } .syl button { font-size:1.35rem; padding:8px 14px; } }
 @media (min-width:760px) { .insess .opts:not(.two) { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); } .sets { columns:2; column-gap:28px; } .sets > div { break-inside:avoid; } }
 
 </style>
@@ -1213,6 +1217,299 @@ const DECKS = [
 натомість | natomiast | On pracuje, ona natomiast studiuje. | Він працює, вона натомість навчається.` }
 ];
 
+/* ===== РОЗМОВИ =====
+   === id | рівень | значок | назва | ситуація
+   A: репліка диктора | українською
+   B: відповідь учня | що сказати українською | інші правильні варіанти через крапку з комою
+   {чоловік/жінка} – обидві форми зараховуються. Репліки A пишемо без «pan/pani», щоб підходили всім. */
+const TALKS_SRC = `
+=== t_znaj | A1 | 👋 | Знайомство | На мовних курсах поруч із тобою сідає нова людина.
+A: Cześć! Jestem Ania. A ty jak masz na imię? | Привіт! Я Аня. А тебе як звати?
+B: Mam na imię Oksana. | Мене звати Оксана. | Jestem Oksana.; Cześć, jestem Oksana.; Cześć, mam na imię Oksana.; Nazywam się Oksana.
+A: Miło mi. Skąd jesteś? | Дуже приємно. Звідки ти?
+B: Jestem z Ukrainy. | Я з України. | Z Ukrainy.; Pochodzę z Ukrainy.
+A: A gdzie teraz mieszkasz? | А де ти зараз живеш?
+B: Mieszkam w Krakowie. | Я живу в Кракові. | Teraz mieszkam w Krakowie.; Mieszkam teraz w Krakowie.; W Krakowie.
+A: Długo już jesteś w Polsce? | Ти вже довго в Польщі?
+B: Jestem tu od roku. | Я тут уже рік. | Od roku.; Jestem tutaj od roku.; Jestem w Polsce od roku.; Mieszkam tu od roku.; Jestem tu już rok.; Jestem tu już od roku.; Mieszkam tu już rok.
+A: Świetnie mówisz po polsku! | Ти чудово говориш польською!
+B: Dziękuję, ciągle się uczę. | Дякую, я постійно вчуся. | Dziękuję, cały czas się uczę.; Dzięki, ciągle się uczę.; Dziękuję, wciąż się uczę.
+A: Może pójdziemy na kawę? | Може, підемо на каву?
+B: Bardzo chętnie! | Залюбки! | Chętnie!; Z przyjemnością!; Tak, bardzo chętnie!
+=== t_kawa | A1 | ☕ | У кав’ярні | Уранці ти заходиш до маленької кав’ярні.
+A: Dzień dobry! Co podać? | Добрий день! Що вам подати?
+B: Poproszę kawę z mlekiem. | Каву з молоком, будь ласка. | Dzień dobry, poproszę kawę z mlekiem.; Kawę z mlekiem poproszę.; Kawę z mlekiem proszę.
+A: Dużą czy małą? | Велику чи маленьку?
+B: Małą, proszę. | Маленьку, будь ласка. | Poproszę małą.; Małą poproszę.
+A: Coś jeszcze? | Щось іще?
+B: Tak, jeszcze kawałek sernika. | Так, ще шматочок сирника. | Tak, poproszę kawałek sernika.; Tak, i kawałek sernika.; Tak, poproszę jeszcze kawałek sernika.
+A: Na miejscu czy na wynos? | Тут чи з собою?
+B: Na miejscu. | Тут. | Na miejscu poproszę.; Tutaj, na miejscu.
+A: Razem dwadzieścia osiem złotych. | Разом двадцять вісім злотих.
+B: Czy mogę zapłacić kartą? | Чи можу я заплатити карткою? | Mogę zapłacić kartą?; Czy można zapłacić kartą?; Można kartą?; Czy można płacić kartą?
+A: Oczywiście. Proszę zbliżyć kartę. | Звичайно. Прикладіть картку.
+B: Dziękuję bardzo! | Дуже дякую! | Bardzo dziękuję!; Dziękuję!
+=== t_sklep | A1 | 🛒 | У продуктовому магазині | Ти робиш покупки після роботи і стоїш біля прилавка.
+A: Dzień dobry, co podać? | Добрий день, що вам подати?
+B: Poproszę dwadzieścia deka szynki. | Двісті грамів шинки, будь ласка. (по-польськи: 20 дека) | Dzień dobry, poproszę dwadzieścia deka szynki.; Dwadzieścia deka szynki poproszę.; Poproszę dwieście gramów szynki.
+A: W plasterkach czy w kawałku? | Скибочками чи шматком?
+B: W plasterkach, proszę. | Скибочками, будь ласка. | Poproszę w plasterkach.; W plasterkach poproszę.
+A: Czy coś jeszcze? | Чи щось іще?
+B: Czy ten ser jest świeży? | Цей сир свіжий? | Ten ser jest świeży?; A czy ten ser jest świeży?
+A: Tak, dzisiejsza dostawa. | Так, сьогодні привезли.
+B: To poproszę ten ser. | Тоді я візьму цей сир. | W takim razie poproszę ten ser.; To wezmę ten ser.; Poproszę ten ser.; W takim razie wezmę ten ser.
+A: Potrzebna siatka? | Потрібен пакет?
+B: Nie, dziękuję, mam swoją. | Ні, дякую, у мене є свій. | Nie, mam swoją.; Nie, dziękuję, mam własną.; Nie, dziękuję, mam swoją siatkę.
+=== t_rest | A1 | 🍽️ | У ресторані | Ти хочеш смачно пообідати. Підходить офіціант.
+A: Dzień dobry! Czy mają państwo rezerwację? | Добрий день! У вас заброньовано?
+B: Nie, nie mamy rezerwacji. | Ні, у нас не заброньовано. | Nie mamy rezerwacji.; Niestety nie mamy rezerwacji.; Nie, nie mamy.; Nie mamy.
+A: Nie ma problemu. Oto menu. Co do picia? | Нічого страшного. Ось меню. Що будете пити?
+B: Poproszę wodę niegazowaną. | Воду без газу, будь ласка. | Wodę niegazowaną poproszę.; Dla mnie woda niegazowana.; Wodę niegazowaną proszę.
+A: A co do jedzenia? | А що з їжі?
+B: Co pan poleca? | Що ви порадите? (до чоловіка) | A co pan poleca?; Co by pan polecił?; Co pan może polecić?; Co mi pan poleca?; Co może pan polecić?
+A: Dzisiaj polecam żurek i pierogi. | Сьогодні раджу журек і вареники.
+B: To poproszę pierogi z mięsem. | Тоді вареники з м’ясом, будь ласка. | Poproszę pierogi z mięsem.; W takim razie poproszę pierogi z mięsem.; To wezmę pierogi z mięsem.
+A: Smakowało? | Смачно було?
+B: Tak, było pyszne. | Так, було дуже смачно. | Tak, było bardzo smaczne.; Było pyszne.; Tak, wszystko było pyszne.; Tak, bardzo dobre.; Tak, było bardzo dobre.
+A: Bardzo się cieszę. Czy podać coś jeszcze? | Дуже радий. Подати ще щось?
+B: Nie, dziękuję. Poproszę rachunek. | Ні, дякую. Рахунок, будь ласка. | Poproszę rachunek.; Nie, poproszę rachunek.; Nie, dziękuję, tylko rachunek.; Nie, dziękuję. Proszę o rachunek.; Nie, dziękuję. Rachunek poproszę.
+=== t_droga | A1 | 🗺️ | Як пройти? | Ти в незнайомому місті й зупиняєш перехожу.
+B: Przepraszam, jak dojść do dworca? | Вибачте, як пройти до вокзалу? | Przepraszam, jak dojdę do dworca?; Dzień dobry, jak dojść do dworca?; Przepraszam, gdzie jest dworzec?; Przepraszam panią, jak dojść do dworca?; Przepraszam, jak dojść na dworzec?
+A: Proszę iść prosto, a potem skręcić w lewo. | Ідіть прямо, а потім поверніть ліворуч.
+B: Czy to daleko? | Це далеко? | To daleko?; Czy to jest daleko?; Daleko to jest?
+A: Nie, jakieś dziesięć minut pieszo. | Ні, хвилин десять пішки.
+B: A czy jedzie tam jakiś autobus? | А їде туди якийсь автобус? | Czy jedzie tam jakiś autobus?; Czy jedzie tam autobus?; A czy jedzie tam autobus?
+A: Tak, sto pięćdziesiąt dwa. Przystanek jest za rogiem. | Так, сто п’ятдесят другий. Зупинка за рогом.
+B: Przepraszam, nie zrozumiał{em/am}. Czy może pani powtórzyć? | Вибачте, я не зрозумів / не зрозуміла. Можете повторити? (до жінки) | Przepraszam, czy może pani powtórzyć?; Nie zrozumiał{em/am}. Czy może pani powtórzyć?; Przepraszam, nie rozumiem. Czy może pani powtórzyć?
+A: Autobus sto pięćdziesiąt dwa, zaraz za rogiem. | Автобус сто п’ятдесят два, одразу за рогом.
+B: Dziękuję pani za pomoc! | Дякую вам за допомогу! (до жінки) | Dziękuję za pomoc!; Bardzo dziękuję za pomoc!; Bardzo pani dziękuję!; Dziękuję bardzo za pomoc!
+=== t_dworzec | A1 | 🚆 | На вокзалі | Ти купуєш квиток на поїзд до Варшави.
+A: Dzień dobry, słucham. | Добрий день, слухаю.
+B: Poproszę bilet do Warszawy. | Квиток до Варшави, будь ласка. | Dzień dobry, poproszę bilet do Warszawy.; Poproszę jeden bilet do Warszawy.; Bilet do Warszawy poproszę.
+A: Na kiedy? | На коли?
+B: Na jutro rano. | На завтра зранку. | Jutro rano.; Na jutro z rana.
+A: Jest pociąg o siódmej dwadzieścia. | Є поїзд о сьомій двадцять.
+B: Bardzo dobrze. Ile kosztuje bilet? | Дуже добре. Скільки коштує квиток? | Ile kosztuje bilet?; Dobrze. Ile kosztuje bilet?; Dobrze, ile kosztuje?; Dobrze. A ile kosztuje bilet?
+A: Sześćdziesiąt złotych. Czy jest jakaś zniżka? | Шістдесят злотих. Чи маєте якусь знижку?
+B: Nie, poproszę normalny. | Ні, звичайний, будь ласка. | Nie, normalny proszę.; Nie, bilet normalny.; Nie mam zniżki, poproszę normalny.; Poproszę normalny.
+A: Proszę, oto bilet. | Прошу, ось квиток.
+B: Z którego peronu odjeżdża pociąg? | З якої платформи відправляється поїзд? | Z którego peronu odjeżdża?; A z którego peronu odjeżdża pociąg?; Który to peron?; Z jakiego peronu odjeżdża pociąg?
+A: Z peronu trzeciego. Miłej podróży! | З третьої платформи. Щасливої дороги!
+B: Dziękuję, do widzenia! | Дякую, до побачення! | Do widzenia!; Bardzo dziękuję, do widzenia!
+=== t_apteka | A1 | 💊 | В аптеці | Зранку болить горло. Ти заходиш до аптеки.
+A: Dzień dobry, w czym mogę pomóc? | Добрий день, чим можу допомогти?
+B: Boli mnie gardło. | У мене болить горло. | Dzień dobry, boli mnie gardło.; Bardzo boli mnie gardło.; Mam ból gardła.; Gardło mnie boli.
+A: Od kiedy? | Відколи?
+B: Od wczoraj. | Від учора. | Boli mnie od wczoraj.; Od wczoraj mnie boli.
+A: Czy jest też gorączka? | Чи є ще й температура?
+B: Nie, nie mam gorączki. | Ні, температури немає. | Nie mam gorączki.; Nie, gorączki nie mam.; Nie, bez gorączki.; Nie, nie mam temperatury.; Nie mam temperatury.
+A: Polecam te tabletki do ssania. | Раджу ці таблетки для розсмоктування.
+B: Jak często mam je brać? | Як часто їх приймати? | Jak często je brać?; Jak często trzeba je brać?; Jak często powin{ienem/nam} je brać?; Jak mam je brać?; Jak często mam je zażywać?; Jak często mam je przyjmować?
+A: Co trzy godziny, ale najwyżej sześć na dobę. | Кожні три години, але не більше шести на добу.
+B: Dobrze, wezmę je. Ile płacę? | Добре, я їх візьму. Скільки з мене? | Dobrze, wezmę je. Ile to kosztuje?; Wezmę je. Ile płacę?; Dobrze, poproszę. Ile płacę?; Dobrze, ile płacę?
+=== t_ubrania | A1 | 👕 | У магазині одягу | Ти шукаєш теплу куртку на зиму.
+A: Dzień dobry, czy mogę w czymś pomóc? | Добрий день, чи можу чимось допомогти?
+B: Tak, szukam ciepłej kurtki. | Так, я шукаю теплу куртку. | Szukam ciepłej kurtki.; Dzień dobry, szukam ciepłej kurtki.; Tak, potrzebuję ciepłej kurtki.
+A: Jaki rozmiar? | Який розмір?
+B: Rozmiar czterdzieści. | Сороковий розмір. | Czterdzieści.; Noszę rozmiar czterdzieści.; Mam rozmiar czterdzieści.
+A: Proszę, ta jest bardzo ciepła. | Прошу, ця дуже тепла.
+B: Czy mogę ją przymierzyć? | Чи можна її приміряти? | Mogę ją przymierzyć?; Czy mogę przymierzyć?; Czy można ją przymierzyć?
+A: Oczywiście, przymierzalnia jest po prawej. I jak? | Звичайно, примірочна праворуч. Ну як?
+B: Jest trochę za mała. | Вона трохи замала. | Trochę za mała.; Ta kurtka jest trochę za mała.; Jest na mnie trochę za mała.; Niestety, jest trochę za mała.
+A: Oto większa. Teraz dobrze? | Ось більша. Тепер добре?
+B: Tak, pasuje idealnie. Biorę ją. | Так, ідеально пасує. Я її беру. | Tak, jest idealna. Biorę ją.; Tak, biorę ją.; Pasuje idealnie. Biorę ją.; Tak, pasuje idealnie. Wezmę ją.
+=== t_taxi | A1 | 🚕 | У таксі | Ти сідаєш у таксі з важкою валізою.
+A: Dzień dobry! Dokąd jedziemy? | Добрий день! Куди їдемо?
+B: Na lotnisko, proszę. | В аеропорт, будь ласка. | Dzień dobry, na lotnisko proszę.; Poproszę na lotnisko.; Na lotnisko poproszę.
+A: Jasne. O której jest samolot? | Гаразд. О котрій літак?
+B: O dziewiątej. Trochę się spieszę. | О дев’ятій. Я трохи поспішаю. | Samolot mam o dziewiątej. Trochę się spieszę.; O dziewiątej. Spieszę się trochę.
+A: Spokojnie, będziemy za dwadzieścia minut. | Спокійно, будемо за двадцять хвилин.
+B: Ile to będzie kosztowało? | Скільки це коштуватиме? | Ile to będzie kosztować?; Ile będzie kosztował kurs?; Ile zapłacę?; A ile to będzie kosztowało?
+A: Około pięćdziesięciu złotych. | Близько п’ятдесяти злотих.
+B: Dobrze. Proszę się zatrzymać przy wejściu. | Добре. Зупиніться, будь ласка, біля входу. | Proszę się zatrzymać przy wejściu.; Dobrze, proszę zatrzymać się przy wejściu.; Proszę zatrzymać się przy wejściu.; Proszę stanąć przy wejściu.
+A: Jesteśmy na miejscu. Pięćdziesiąt dwa złote. | Ми на місці. П’ятдесят два злоті.
+B: Proszę, reszty nie trzeba. | Прошу, решти не треба. | Reszty nie trzeba.; Proszę bardzo, reszty nie trzeba.; Dziękuję, reszty nie trzeba.
+=== t_weekend | A2 | 🌞 | Плани на вихідні | Колега з роботи питає про твої плани.
+A: Hej! Masz jakieś plany na weekend? | Привіт! Маєш якісь плани на вихідні?
+B: Jeszcze nie wiem. A ty? | Ще не знаю. А ти? | Hej, jeszcze nie wiem. A ty?; Nie wiem jeszcze. A ty?; Jeszcze nie mam planów. A ty?
+A: Jadę z rodziną w góry. Może pojedziesz z nami? | Їду з родиною в гори. Може, поїдеш із нами?
+B: Z przyjemnością! Kiedy wyjeżdżacie? | Із задоволенням! Коли ви виїжджаєте? | Bardzo chętnie! Kiedy wyjeżdżacie?; Chętnie! Kiedy wyjeżdżacie?; Chętnie! Kiedy jedziecie?; Z przyjemnością! Kiedy jedziecie?
+A: W sobotę o siódmej rano. | У суботу о сьомій ранку.
+B: Co mam ze sobą wziąć? | Що мені взяти з собою? | Co mam wziąć ze sobą?; Co wziąć ze sobą?; A co mam ze sobą wziąć?; Co powin{ienem/nam} wziąć?; Co mam zabrać?; Co mam wziąć?
+A: Ciepłą kurtkę i dobre buty. | Теплу куртку і добре взуття.
+B: Czy mogę zabrać dzieci? | Чи можна мені взяти дітей? | Mogę zabrać dzieci?; Czy mogę wziąć dzieci?; A czy mogę zabrać dzieci?; Czy mogę zabrać ze sobą dzieci?
+A: Jasne, moje też jadą! | Звісно, мої теж їдуть!
+B: Super, już się nie mogę doczekać! | Чудово, вже не можу дочекатися! | Super, nie mogę się doczekać!; Świetnie, już nie mogę się doczekać!; Super, już nie mogę się doczekać!; Nie mogę się doczekać!; Świetnie, nie mogę się doczekać!
+=== t_przych | A2 | 📞 | Дзвінок до поліклініки | Ти телефонуєш, щоб записатися до лікаря. Телефоном говорити найважче, тож потренуймося!
+A: Przychodnia Zdrowie, dzień dobry. | Поліклініка «Здоров’я», добрий день.
+B: Dzień dobry, chciał{bym/abym} umówić wizytę u lekarza. | Добрий день, я хотів би / хотіла б записатися до лікаря. | Dzień dobry, chciał{bym/abym} umówić się do lekarza.; Dzień dobry, chcę umówić wizytę u lekarza.; Chciał{bym/abym} umówić wizytę u lekarza.; Dzień dobry, chciał{bym/abym} się umówić do lekarza.; Dzień dobry, chciał{bym/abym} zapisać się do lekarza.; Dzień dobry, chciał{bym/abym} umówić się na wizytę u lekarza.; Dzień dobry, chciał{bym/abym} umówić się na wizytę.
+A: Do lekarza rodzinnego czy do specjalisty? | До сімейного лікаря чи до спеціаліста?
+B: Do lekarza rodzinnego. | До сімейного лікаря. | Do rodzinnego.; Do lekarza rodzinnego proszę.
+A: Najbliższy termin jest w czwartek o jedenastej. | Найближчий час — у четвер об одинадцятій.
+B: Niestety pracuję. Czy jest coś po południu? | На жаль, я працюю. Чи є щось після обіду? | Niestety wtedy pracuję. Czy jest coś po południu?; Niestety nie mogę. Czy jest coś po południu?; Czy jest coś po południu?; Wtedy pracuję. Czy jest coś po południu?
+A: Tak, w piątek o szesnastej trzydzieści. | Так, у п’ятницю о шістнадцятій тридцять.
+B: Bardzo dobrze, pasuje mi. | Дуже добре, мені підходить. | Dobrze, pasuje mi.; Tak, pasuje mi.; Świetnie, pasuje mi.; Bardzo dobrze, to mi pasuje.; Dobrze, to mi pasuje.
+A: Poproszę imię i nazwisko. | Прошу ім’я та прізвище.
+B: Czy może pani mówić wolniej? | Чи можете говорити повільніше? (до жінки) | Przepraszam, czy może pani mówić wolniej?; Czy mogłaby pani mówić wolniej?; Proszę mówić wolniej.; Czy może pani mówić trochę wolniej?
+A: Oczywiście. Poproszę imię i nazwisko. | Звичайно. Прошу ім’я та прізвище.
+B: Nazywam się Oksana Koval. | Мене звати Оксана Коваль. | Oksana Koval.; Oksana Kowal.; Nazywam się Oksana Kowal.
+=== t_lekarz | A2 | 🩺 | У лікаря | Ти погано почуваєшся. Лікарка запрошує тебе до кабінету.
+A: Dzień dobry. Co się dzieje? | Добрий день. Що трапилося?
+B: Źle się czuję i boli mnie głowa. | Я погано почуваюся, і в мене болить голова. | Dzień dobry, źle się czuję i boli mnie głowa.; Boli mnie głowa i źle się czuję.; Źle się czuję, boli mnie głowa.
+A: Od kiedy to trwa? | Відколи це триває?
+B: Od trzech dni. | Три дні. | Od trzech dni źle się czuję.; To trwa od trzech dni.; Już trzy dni.; Trzy dni.
+A: Czy jest jakaś alergia na leki? | Чи є алергія на якісь ліки?
+B: Tak, jestem uczulon{y/a} na penicylinę. | Так, у мене алергія на пеніцилін. | Tak, mam alergię na penicylinę.; Tak, na penicylinę.; Mam alergię na penicylinę.; Jestem uczulon{y/a} na penicylinę.; Tak, mam uczulenie na penicylinę.
+A: Rozumiem. Zapiszę inny lek. | Розумію. Випишу інші ліки.
+B: Czy potrzebuję zwolnienia z pracy? | Чи потрібен мені лікарняний? | Czy dostanę zwolnienie z pracy?; Czy dostanę zwolnienie?; Czy mogę dostać zwolnienie?; Czy mogę dostać zwolnienie z pracy?; Czy potrzebuję zwolnienia?; Czy może mi pani wypisać zwolnienie?; Czy dostanę zwolnienie lekarskie?; Czy potrzebuję zwolnienia lekarskiego?
+A: Tak, wypiszę zwolnienie do piątku. | Так, випишу лікарняний до п’ятниці.
+B: Dziękuję. Kiedy mam przyjść na kontrolę? | Дякую. Коли мені прийти на контроль? | Kiedy mam przyjść na kontrolę?; Dziękuję. A kiedy mam przyjść na kontrolę?; Dziękuję. Kiedy powin{ienem/nam} przyjść na kontrolę?
+A: Za tydzień. Dużo zdrowia! | За тиждень. Одужуйте!
+B: Dziękuję, do widzenia! | Дякую, до побачення! | Dziękuję, pani doktor. Do widzenia!; Dziękuję bardzo, do widzenia!; Do widzenia!
+=== t_fryzjer | A2 | 💇 | У перукарні | Ти записуєшся на стрижку і сідаєш у крісло.
+A: Dzień dobry! Jak strzyżemy? | Добрий день! Як стрижемо?
+B: Proszę tylko podciąć końcówki. | Підстрижіть, будь ласка, тільки кінчики. | Tylko podciąć końcówki.; Proszę podciąć tylko końcówki.; Dzień dobry, proszę tylko podciąć końcówki.; Chciał{bym/abym} tylko podciąć końcówki.
+A: Ile centymetrów? | На скільки сантиметрів?
+B: Nie za krótko, około dwóch centymetrów. | Не дуже коротко, близько двох сантиметрів. | Około dwóch centymetrów.; Około dwóch centymetrów, nie za krótko.; Dwa centymetry, nie za krótko.; Nie za krótko, dwa centymetry.
+A: A grzywka? | А чубчик?
+B: Grzywkę proszę zostawić. | Чубчик залиште, будь ласка. | Proszę zostawić grzywkę.; Grzywka może zostać.; Grzywki proszę nie ścinać.
+A: Myjemy głowę? | Миємо голову?
+B: Tak, poproszę. | Так, прошу. | Tak, proszę.; Tak, poproszę z myciem.
+A: Gotowe! Jak się podoba? | Готово! Як вам, подобається?
+B: Bardzo mi się podoba, dziękuję! | Мені дуже подобається, дякую! | Bardzo mi się podoba!; Dziękuję, bardzo mi się podoba!; Bardzo ładnie, dziękuję!
+=== t_poczta | A2 | 📮 | На пошті | Ти хочеш відправити посилку рідним в Україну.
+A: Dzień dobry, proszę. | Добрий день, прошу.
+B: Chciał{bym/abym} wysłać paczkę do Ukrainy. | Я хотів би / хотіла б відправити посилку в Україну. | Dzień dobry, chciał{bym/abym} wysłać paczkę do Ukrainy.; Chciał{bym/abym} wysłać paczkę na Ukrainę.; Chcę wysłać paczkę do Ukrainy.; Dzień dobry, chcę wysłać paczkę do Ukrainy.
+A: Co jest w środku? | Що всередині?
+B: Ubrania i słodycze dla dzieci. | Одяг і солодощі для дітей. | Ubrania oraz słodycze dla dzieci.; Słodycze i ubrania dla dzieci.; W środku są ubrania i słodycze dla dzieci.
+A: Proszę wypełnić ten formularz. | Заповніть, будь ласка, цей бланк.
+B: Czy może mi pan pomóc go wypełnić? | Чи можете допомогти мені його заповнити? (до чоловіка) | Czy mógłby mi pan pomóc go wypełnić?; Czy może mi pan pomóc?; Czy pan może mi pomóc go wypełnić?; Czy może pan mi pomóc go wypełnić?; Czy mógłby mi pan pomóc?
+A: Jasne. Tutaj adres, a tu podpis. | Звісно. Тут адреса, а тут підпис.
+B: Ile dni idzie taka paczka? | Скільки днів іде така посилка? | Ile dni idzie paczka?; Jak długo idzie taka paczka?; Jak długo idzie paczka?; Ile idzie taka paczka?
+A: Zwykle około dwóch tygodni. | Зазвичай близько двох тижнів.
+B: Dobrze, poproszę potwierdzenie nadania. | Добре, дайте, будь ласка, підтвердження відправлення. | Poproszę potwierdzenie nadania.; Dobrze. Poproszę o potwierdzenie nadania.; Poproszę o potwierdzenie nadania.
+=== t_pesel | A2 | 🏛️ | В установі: PESEL | Ти прийшов або прийшла до міської установи (urząd miasta) у справі PESEL.
+A: Dzień dobry, w jakiej sprawie? | Добрий день, у якій справі?
+B: Chciał{bym/abym} złożyć wniosek o numer PESEL. | Я хотів би / хотіла б подати заяву на номер PESEL. | Dzień dobry, chciał{bym/abym} złożyć wniosek o numer PESEL.; Chcę złożyć wniosek o numer PESEL.; Chciał{bym/abym} złożyć wniosek o PESEL.; Dzień dobry, chcę złożyć wniosek o PESEL.; Chciał{bym/abym} złożyć wniosek o nadanie numeru PESEL.
+A: Poproszę dokument tożsamości. | Прошу документ, що посвідчує особу.
+B: Proszę, oto mój paszport. | Прошу, ось мій паспорт. | Oto mój paszport.; Proszę, to mój paszport.; Proszę bardzo, oto mój paszport.; Proszę, tu jest mój paszport.
+A: Dziękuję. Czy jest też zdjęcie? | Дякую. А фотографія є?
+B: Nie wiedział{em/am}, że potrzebne jest zdjęcie. | Я не знав / не знала, що потрібна фотографія. | Nie wiedział{em/am}, że jest potrzebne zdjęcie.; Nie wiedział{em/am}, że potrzebuję zdjęcia.; Nie wiedział{em/am}, że zdjęcie jest potrzebne.
+A: Nic nie szkodzi, można zrobić je obok. | Нічого страшного, можна зробити її поруч.
+B: Do której urząd jest otwarty? | До котрої установа відчинена? | Do której jest otwarty urząd?; A do której urząd jest otwarty?; Do której godziny urząd jest otwarty?; Do której jest otwarte?; Do której urząd jest czynny?
+A: Dzisiaj do osiemnastej. | Сьогодні до вісімнадцятої.
+B: Dobrze, zaraz wrócę ze zdjęciem. | Добре, зараз повернуся з фотографією. | Zaraz wrócę ze zdjęciem.; Dobrze, wrócę zaraz ze zdjęciem.; Dobrze, niedługo wrócę ze zdjęciem.
+=== t_najem | A2 | 🏠 | Оренда квартири | Ти телефонуєш за оголошенням про оренду.
+A: Halo, słucham? | Алло, слухаю?
+B: Dzień dobry, dzwonię w sprawie mieszkania. | Добрий день, я телефоную щодо квартири. | Dzień dobry, dzwonię w sprawie ogłoszenia.; Dzwonię w sprawie mieszkania.; Dzień dobry, dzwonię w sprawie mieszkania do wynajęcia.
+A: Tak, jest jeszcze wolne. | Так, вона ще вільна.
+B: Ile wynosi czynsz? | Скільки становить оренда? | Ile wynosi czynsz za miesiąc?; A ile wynosi czynsz?; Ile kosztuje wynajem?; Jaki jest czynsz?
+A: Dwa tysiące pięćset złotych plus media. | Дві тисячі п’ятсот злотих плюс комунальні.
+B: Czy potrzebna jest kaucja? | Чи потрібна застава? | Czy jest potrzebna kaucja?; Czy jest kaucja?; A czy potrzebna jest kaucja?; Czy trzeba wpłacić kaucję?
+A: Tak, w wysokości jednego czynszu. Kto będzie mieszkał? | Так, у розмірі місячної оплати. Хто житиме?
+B: Ja i dwoje dzieci. | Я і двоє дітей. | Ja z dwojgiem dzieci.; Ja i moje dwoje dzieci.; Ja i dwójka dzieci.
+A: Rozumiem, dzieci są mile widziane. | Розумію, дітям ми раді.
+B: Kiedy mogę obejrzeć mieszkanie? | Коли я можу оглянути квартиру? | Kiedy mógł{bym/abym} obejrzeć mieszkanie?; A kiedy mogę obejrzeć mieszkanie?; Kiedy można obejrzeć mieszkanie?; Kiedy mogę zobaczyć mieszkanie?
+A: Może jutro o siedemnastej? | Може, завтра о сімнадцятій?
+B: Świetnie. Proszę podać adres. | Чудово. Скажіть, будь ласка, адресу. | Dobrze, proszę podać adres.; Proszę podać adres.; Świetnie. Jaki jest adres?; Dobrze. Jaki to adres?
+=== t_awaria | A2 | 🔧 | Удома щось зламалося | Тече кран. Ти телефонуєш власникові квартири.
+A: Tak, słucham? | Так, слухаю?
+B: Dzień dobry, mam problem w mieszkaniu. | Добрий день, у мене проблема у квартирі. | Dzień dobry, mam problem z mieszkaniem.; Mam problem w mieszkaniu.; Dzień dobry, w mieszkaniu jest problem.
+A: Ojej, co się stało? | Ой, що трапилося?
+B: Cieknie kran w kuchni. | На кухні тече кран. | W kuchni cieknie kran.; Kran w kuchni cieknie.
+A: Bardzo cieknie? | Сильно тече?
+B: Tak, na podłodze jest dużo wody. | Так, на підлозі багато води. | Na podłodze jest dużo wody.; Tak, jest dużo wody na podłodze.; Tak, bardzo. Na podłodze jest dużo wody.
+A: Proszę zakręcić zawór pod zlewem. | Перекрийте, будь ласка, вентиль під мийкою.
+B: Już zakręcił{em/am}. Kiedy może przyjść hydraulik? | Я вже перекрив / перекрила. Коли може прийти сантехнік? | Zakręcił{em/am}. Kiedy może przyjść hydraulik?; Kiedy może przyjść hydraulik?; Już zakręcił{em/am}. Kiedy przyjdzie hydraulik?; Już to zrobił{em/am}. Kiedy może przyjść hydraulik?
+A: Będzie dzisiaj po piętnastej. | Буде сьогодні після п’ятнадцятої.
+B: Dobrze, będę w domu. Dziękuję! | Добре, я буду вдома. Дякую! | Dobrze, będę w domu.; Dziękuję, będę w domu.; Dobrze, dziękuję, będę w domu.; Dobrze, będę czekać w domu. Dziękuję!
+=== t_szkola | A2 | 🎒 | Дитина йде до школи | Ти записуєш дитину до польської школи.
+A: Dzień dobry, sekretariat szkoły, w czym mogę pomóc? | Добрий день, секретаріат школи, чим можу допомогти?
+B: Chcę zapisać córkę do szkoły. | Я хочу записати доньку до школи. | Dzień dobry, chcę zapisać córkę do szkoły.; Chciał{bym/abym} zapisać córkę do szkoły.; Dzień dobry, chciał{bym/abym} zapisać córkę do szkoły.
+A: Ile córka ma lat? | Скільки доньці років?
+B: Moja córka ma dziewięć lat. | Моїй доньці дев’ять років. | Ma dziewięć lat.; Dziewięć lat.; Córka ma dziewięć lat.
+A: Czy mówi już po polsku? | Чи вона вже говорить польською?
+B: Dużo rozumie, ale mało mówi. | Вона багато розуміє, але мало говорить. | Rozumie dużo, ale mówi mało.; Rozumie dużo, ale mało mówi.; Dużo rozumie, ale jeszcze mało mówi.
+A: Mamy dodatkowe lekcje polskiego. | У нас є додаткові уроки польської.
+B: To świetnie! Jakie dokumenty są potrzebne? | Чудово! Які документи потрібні? | Świetnie! Jakie dokumenty są potrzebne?; Jakie dokumenty są potrzebne?; To świetnie! Jakie są potrzebne dokumenty?; Super! Jakie dokumenty są potrzebne?
+A: Akt urodzenia i świadectwo z poprzedniej szkoły. | Свідоцтво про народження і табель із попередньої школи.
+B: Od kiedy córka może chodzić do szkoły? | З якого дня донька може ходити до школи? | Od kiedy może chodzić do szkoły?; Od kiedy moja córka może chodzić do szkoły?; Kiedy córka może zacząć chodzić do szkoły?; Kiedy córka może zacząć szkołę?
+A: Już od poniedziałku. Zapraszamy! | Уже з понеділка. Запрошуємо!
+B: Dziękuję bardzo, do zobaczenia! | Дуже дякую, до зустрічі! | Bardzo dziękuję, do zobaczenia!; Dziękuję, do zobaczenia!; Do zobaczenia!
+=== t_praca1 | A2 | 👷 | Перший день на роботі | Ти приходиш на нову роботу. Тебе зустрічає керівниця зміни.
+A: Dzień dobry! To jest pierwszy dzień, prawda? | Добрий день! Це перший день, так?
+B: Tak, zaczynam dzisiaj pracę. | Так, я сьогодні починаю працювати. | Tak, dzisiaj zaczynam pracę.; Tak, to mój pierwszy dzień.; Dzień dobry, dzisiaj zaczynam pracę.; Tak, dziś zaczynam pracę.
+A: Witamy w zespole! Czy są jakieś pytania? | Вітаємо в команді! Чи є якісь запитання?
+B: Tak, gdzie jest szatnia? | Так, де роздягальня? | Gdzie jest szatnia?; Tak, gdzie znajduje się szatnia?; Gdzie znajduje się szatnia?
+A: Na końcu korytarza. Tu jest ubranie robocze. | У кінці коридору. Ось робочий одяг.
+B: O której jest przerwa? | О котрій перерва? | A o której jest przerwa?; O której mamy przerwę?; Kiedy jest przerwa?
+A: O dwunastej, trwa pół godziny. | О дванадцятій, триває пів години.
+B: Co mam teraz robić? | Що мені зараз робити? | A co mam teraz robić?; Co teraz mam robić?; Co mam robić?; Od czego mam zacząć?
+A: Najpierw szkolenie BHP. | Спершу навчання з техніки безпеки.
+B: Dobrze. Do kogo mogę zwrócić się o pomoc? | Добре. До кого я можу звернутися по допомогу? | Do kogo mogę się zwrócić o pomoc?; Dobrze. Do kogo mogę się zwrócić o pomoc?; Do kogo mogę zwrócić się o pomoc?; Dobrze. Kogo mogę zapytać?; Dobrze. Kogo mogę poprosić o pomoc?
+A: Do mnie albo do Marka. Powodzenia! | До мене або до Марека. Успіхів!
+B: Dziękuję, postaram się! | Дякую, я постараюся! | Dziękuję, będę się starać!; Dziękuję bardzo, postaram się!; Postaram się!; Dziękuję, będę się {starał/starała}!
+=== t_112 | A2 | 🚑 | Дзвінок на 112 | Перехожий упав на вулиці. Номер 112 безкоштовний і працює в усьому Євросоюзі.
+A: Numer alarmowy sto dwanaście, słucham. | Номер екстреної допомоги сто дванадцять, слухаю.
+B: Proszę przysłać karetkę! | Надішліть, будь ласка, швидку! | Proszę o karetkę!; Potrzebna jest karetka!; Dzień dobry, proszę przysłać karetkę!; Potrzebuję karetki!; Proszę wysłać karetkę!
+A: Co się stało? | Що сталося?
+B: Mężczyzna upadł i nie może wstać. | Чоловік упав і не може підвестися. | Jakiś mężczyzna upadł i nie może wstać.; Pewien mężczyzna upadł i nie może wstać.; Człowiek upadł i nie może wstać.
+A: Czy jest przytomny i oddycha? | Він притомний і дихає?
+B: Tak, oddycha, ale bardzo boli go noga. | Так, дихає, але в нього дуже болить нога. | Oddycha, ale bardzo boli go noga.; Tak, jest przytomny, ale bardzo boli go noga.; Tak, oddycha, ale noga bardzo go boli.; Tak, ale bardzo boli go noga.
+A: Jaki jest adres? | Яка адреса?
+B: Kraków, ulica Długa pięć, obok apteki. | Краків, вулиця Длуга, п’ять, біля аптеки. | Ulica Długa pięć, obok apteki.; Długa pięć, obok apteki.; Ulica Długa pięć, koło apteki.; Ulica Długa numer pięć, obok apteki.; Jesteśmy przy ulicy Długiej pięć, obok apteki.; Ulica Długa pięć, przy aptece.; Kraków, ulica Długa pięć, przy aptece.; Kraków, Długa pięć, obok apteki.
+A: Karetka już jedzie. Proszę zostać na miejscu. | Швидка вже їде. Залишайтеся, будь ласка, на місці.
+B: Dobrze, poczekam na karetkę. | Добре, я почекаю на швидку. | Dobrze, zaczekam na karetkę.; Dobrze, czekam na karetkę.; Tak, poczekam na karetkę.; Dobrze, zostanę i poczekam.; Dobrze, poczekam.
+=== t_rekrut | B1 | 💼 | Співбесіда | Ти прийшов або прийшла на співбесіду до невеликої фірми.
+A: Dzień dobry, proszę usiąść. Proszę opowiedzieć coś o sobie. | Добрий день, сідайте. Розкажіть щось про себе.
+B: Mam pięć lat doświadczenia w tej branży. | Я маю п’ять років досвіду в цій галузі. | W tej branży mam pięć lat doświadczenia.; Mam pięcioletnie doświadczenie w tej branży.; Dzień dobry, mam pięć lat doświadczenia w tej branży.; Pracuję w tej branży od pięciu lat.
+A: Skąd pomysł na pracę właśnie u nas? | Чому саме в нас ви вирішили працювати?
+B: Zależy mi na stałej pracy i rozwoju. | Для мене важливі постійна робота і розвиток. | Bo zależy mi na stałej pracy i rozwoju.; Ponieważ zależy mi na stałej pracy i rozwoju.; Zależy mi na rozwoju i stałej pracy.
+A: Proszę wymienić swoje mocne strony. | Назвіть, будь ласка, свої сильні сторони.
+B: Szybko się uczę i dobrze pracuję w zespole. | Я швидко вчуся і добре працюю в команді. | Szybko się uczę i lubię pracować w zespole.; Dobrze pracuję w zespole i szybko się uczę.; Szybko się uczę i umiem pracować w zespole.
+A: A oczekiwania finansowe? | А фінансові очікування?
+B: Chciał{bym/abym} zarabiać sześć tysięcy brutto. | Я хотів би / хотіла б заробляти шість тисяч брутто. | Sześć tysięcy brutto.; Oczekuję sześciu tysięcy brutto.; Myślę o sześciu tysiącach brutto.; Chciał{bym/abym} zarabiać sześć tysięcy złotych brutto.; Sześć tysięcy złotych brutto.
+A: Rozumiem. Czy są pytania do nas? | Розумію. Чи є запитання до нас?
+B: Jaki rodzaj umowy państwo proponują? | Який вид договору ви пропонуєте? | Jaką umowę państwo proponują?; Jaki rodzaj umowy proponujecie?; Tak, jaki rodzaj umowy państwo proponują?; Jaki rodzaj umowy oferujecie?; Jaki rodzaj umowy państwo oferują?
+A: Umowę o pracę po okresie próbnym. | Трудовий договір після випробувального терміну.
+B: Kiedy mogę spodziewać się odpowiedzi? | Коли я можу очікувати на відповідь? | Kiedy mogę się spodziewać odpowiedzi?; A kiedy mogę spodziewać się odpowiedzi?; Kiedy dostanę odpowiedź?; Kiedy mogę oczekiwać odpowiedzi?
+=== t_bank | B1 | 🏦 | У банку | Ти хочеш відкрити рахунок, щоб отримувати зарплату.
+A: Dzień dobry, w czym mogę pomóc? | Добрий день, чим можу допомогти?
+B: Chciał{bym/abym} założyć konto osobiste. | Я хотів би / хотіла б відкрити особистий рахунок. | Dzień dobry, chciał{bym/abym} założyć konto osobiste.; Chciał{bym/abym} otworzyć konto osobiste.; Chcę założyć konto osobiste.; Chciał{bym/abym} założyć konto.; Dzień dobry, chciał{bym/abym} otworzyć konto.
+A: Czy na konto będzie wpływać wynagrodzenie? | Чи на рахунок надходитиме зарплата?
+B: Tak, pracodawca będzie mi przelewał pensję. | Так, роботодавець переказуватиме мені зарплату. | Tak, pracodawca będzie przelewał mi pensję.; Pracodawca będzie mi przelewał pensję.; Tak, będę {dostawał/dostawała} tu pensję.
+A: Mamy konto bez opłat przy wpływie wynagrodzenia. | У нас є рахунок без плати за обслуговування, якщо на нього надходить зарплата.
+B: Czy karta też jest bezpłatna? | А картка теж безкоштовна? | A czy karta też jest bezpłatna?; Czy karta również jest bezpłatna?; Czy karta też jest darmowa?; Czy karta także jest bezpłatna?
+A: Tak, jeśli płaci się nią pięć razy w miesiącu. | Так, якщо розраховуватися нею п’ять разів на місяць.
+B: Jak mogę przelać pieniądze do Ukrainy? | Як я можу переказати гроші в Україну? | Jak mogę przelać pieniądze na Ukrainę?; Jak przelać pieniądze do Ukrainy?; A jak mogę przelać pieniądze do Ukrainy?; Jak mogę wysłać pieniądze do Ukrainy?
+A: Najprościej przez aplikację w telefonie. | Найпростіше через застосунок у телефоні.
+B: Świetnie, gdzie mam podpisać? | Чудово, де мені підписати? | Gdzie mam podpisać?; Świetnie, gdzie podpisać?; Dobrze, gdzie mam podpisać?; Świetnie. Gdzie mam się podpisać?
+=== t_reklam | B1 | 🧾 | Рекламація товару | Новий чайник перестав працювати. Ти повертаєшся до магазину.
+A: Dzień dobry, słucham. | Добрий день, слухаю.
+B: Chciał{bym/abym} zareklamować ten czajnik. | Я хотів би / хотіла б подати рекламацію на цей чайник. | Dzień dobry, chciał{bym/abym} zareklamować ten czajnik.; Chcę zareklamować ten czajnik.; Chciał{bym/abym} złożyć reklamację na ten czajnik.; Dzień dobry, chciał{bym/abym} złożyć reklamację na ten czajnik.
+A: Co jest nie tak? | Що не так?
+B: Przestał działać po dwóch dniach. | Він перестав працювати через два дні. | Po dwóch dniach przestał działać.; Czajnik przestał działać po dwóch dniach.; Zepsuł się po dwóch dniach.
+A: Czy jest paragon? | Чи є чек?
+B: Tak, mam paragon. Proszę. | Так, чек у мене є. Прошу. | Tak, mam paragon.; Tak, proszę, mam paragon.; Tak, oto paragon.; Tak, proszę.
+A: Możemy go naprawić albo wymienić. | Ми можемо його полагодити або замінити.
+B: Wolał{bym/abym} dostać nowy. | Я волів би / воліла б отримати новий. | Wolał{bym/abym} nowy.; Wolał{bym/abym} wymienić na nowy.; Proszę o wymianę na nowy.; Poproszę o nowy.
+A: Dobrze, proszę podać numer telefonu. | Добре, назвіть, будь ласка, номер телефону.
+B: Ile będę {musiał/musiała} czekać? | Скільки мені доведеться чекати? | Jak długo będę {musiał/musiała} czekać?; Jak długo mam czekać?; Ile mam czekać?; Ile trzeba czekać?; Jak długo trzeba czekać?
+A: Najwyżej czternaście dni. | Щонайбільше чотирнадцять днів.
+B: W porządku. Będę {czekał/czekała} na telefon. | Гаразд. Я чекатиму на дзвінок. | W porządku. Czekam na telefon.; Dobrze, będę {czekał/czekała} na telefon.; Dobrze, czekam na telefon.; W porządku. Będę czekać na telefon.
+=== t_sasiad | B1 | 🏢 | Розмова із сусідом | Сусід знизу стукає у двері: йому заважає шум.
+A: Dobry wieczór. Mieszkam piętro niżej. Trochę głośno tu dzisiaj. | Добрий вечір. Я живу поверхом нижче. Тут сьогодні трохи гучно.
+B: Dobry wieczór. Bardzo przepraszam za hałas. | Добрий вечір. Дуже перепрошую за шум. | Bardzo przepraszam za hałas.; Dobry wieczór, przepraszam za hałas.; Dobry wieczór, bardzo pana przepraszam za hałas.; Przepraszam za hałas.
+A: Czy coś się stało? | Щось сталося?
+B: Syn ma dzisiaj urodziny. | У сина сьогодні день народження. | Mój syn ma dzisiaj urodziny.; Dzisiaj syn ma urodziny.; Dzisiaj mój syn ma urodziny.; Syn ma dziś urodziny.; Mój syn ma dziś urodziny.
+A: To wszystkiego najlepszego dla syna! | Тоді найкращі вітання синові!
+B: Dziękuję! Zaraz będziemy ciszej. | Дякую! Зараз буде тихіше. | Dziękuję! Zaraz będzie ciszej.; Dziękuję! Już będziemy ciszej.
+A: Nie ma sprawy, rozumiem. | Нічого страшного, розумію.
+B: Może zje pan z nami kawałek tortu? | Може, з’їсте з нами шматочок торта? | Może zje pan kawałek tortu?; A może zje pan z nami kawałek tortu?; Czy zje pan z nami kawałek tortu?; Może ma pan ochotę na kawałek tortu?
+A: Bardzo chętnie, dziękuję! | Залюбки, дякую!
+B: Proszę wejść, zapraszamy! | Заходьте, будь ласка, запрошуємо! | Zapraszamy, proszę wejść!; Proszę wejść!; Proszę bardzo, zapraszamy!; Zapraszamy, niech pan wejdzie!
+`;
+
 /* ===== РУШІЙ: польська орфографія → звуки, склади, наголос, кирилична вимова ===== */
 const VOW = "aeiouyóąę", isVow = (c) => !!c && VOW.includes(c);
 const DEVO = { b: "p", d: "t", g: "k", v: "f", z: "s", "ж": "ш", "ʑ": "ɕ", dz: "ts", "дж": "ч", "dʑ": "tɕ" };
@@ -1387,6 +1684,15 @@ BRIDGE.forEach((r) => XSETS.push({ id: r.id, icon: "🌉", title: r.title, rule:
 const STRESS_ITEMS = STRESS.map(([uk, pl]) => ({ uk, pl }));
 const ALL_P = TOPICS.flatMap((t) => t.items), ALL_W = DECKS.flatMap((d) => d.items), ALL_X = XSETS.flatMap((s) => s.items);
 
+/* Розмови: { id, lv, icon, t, n, lines: [{ me, pl, uk, alts, fem }] } */
+const TALKS = [];
+TALKS_SRC.trim().split("\n").forEach((l) => {
+  if (l.startsWith("===")) { const p = l.slice(3).split("|").map((x) => x.trim()); TALKS.push({ id: p[0], lv: p[1], icon: p[2], t: p[3], n: p[4], lines: [] }); return; }
+  const p = l.slice(2).split("|").map((x) => x.trim()), main = forms(p[0]), alts = (p[2] || "").split(";").map((x) => x.trim()).filter(Boolean).flatMap(forms);
+  TALKS[TALKS.length - 1].lines.push(l[0] === "B" ? { me: true, pl: main[0], uk: p[1], fem: main[1] || "", alts: [...new Set(main.slice(1).concat(alts))].filter((a) => a !== main[0]) } : { me: false, pl: p[0], uk: p[1], alts: [] });
+});
+const TALK_ME = TALKS.flatMap((t) => t.lines.filter((l) => l.me));
+
 /* ===== ОЦІНКА ===== */
 const norm = (s) => String(s).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
 const bare = (s) => s.replace(/[ąćęłńóśźż]/g, (c) => "acelnoszz"["ąćęłńóśźż".indexOf(c)]);
@@ -1411,10 +1717,11 @@ function align(target, got, speech) {
 }
 /* числівники → цифри: браузер часто пише «25», «8:00» */
 const NUM = {}; [["zero"], ["jeden", "jedna", "jedną", "pierwsza", "pierwszej", "pierwszy", "pierwszym"], ["dwa", "dwie", "dwóch", "dwoje", "druga", "drugiej"], ["trzy", "trzecia", "trzeciej", "trzecim", "trzecią"], ["cztery", "czwarta", "czwartej"], ["pięć", "piąta", "piątej"], ["sześć", "szósta", "szóstej"], ["siedem", "siódma", "siódmej"], ["osiem", "ósma", "ósmej"], ["dziewięć", "dziewiąta", "dziewiątej"], ["dziesięć", "dziesiąta", "dziesiątej", "dziesiątego"]].forEach((f, i) => f.forEach((w) => { NUM[w] = i; }));
-Object.assign(NUM, { czternaście: 14, dwadzieścia: 20, trzydzieści: 30, sto: 100 });
+Object.assign(NUM, { czternaście: 14, dwadzieścia: 20, trzydzieści: 30, czterdzieści: 40, pięćdziesiąt: 50, sto: 100, dwieście: 200, trzech: 3, czterech: 4, pięciu: 5, sześciu: 6 });
 function digits(s) {
   const half = (_, w) => (w in NUM || /^\d+$/.test(w) ? (w in NUM ? NUM[w] : Number(w)) - 1 + " 30" : _);
-  const T = norm(s.replace(/(\d+)[:.]00/g, "$1").replace(/(\d) (?=\d{3}\b)/g, "$1").replace(/\bzł(?![\p{L}])/gu, "złotych").replace(/\bmin\b/gi, "minut")).replace(/wpół do (\S+)/, half).split(" "), out = [];
+  const cut = (_, n, u) => n + " " + (u === "g" ? "gramów" : u === "cm" ? "centymetrów" : "deka");
+  const T = norm(s.replace(/(\d+) ?(cm|dag|dkg|g)(?![\p{L}])/giu, cut).replace(/(^|\s)ul\.?(?=\s)/gi, "$1ulica").replace(/(\d+)[:.]00/g, "$1").replace(/(\d) (?=\d{3}\b)/g, "$1").replace(/\bzł(?![\p{L}])/gu, "złotych").replace(/\bmin\b/gi, "minut")).replace(/centymetr(y|a)?(?= |$)/g, "centymetrów").replace(/wpół do (\S+)/, half).split(" "), out = [];
   T.forEach((w) => { if (/^tys/.test(w) && typeof out[out.length - 1] === "number") out[out.length - 1] *= 1000; else if (w in NUM) { const v = NUM[w], p = out[out.length - 1]; if (typeof p === "number" && p >= 20 && p % 10 === 0 && v < 10) out[out.length - 1] = p + v; else out.push(v); } else out.push(/^\d+$/.test(w) ? Number(w) : w); });
   return out.join(" ");
 }
@@ -1432,7 +1739,7 @@ function scoreSpeech(d, heard, free) {
   const V = [d.pl].concat(d.alts || []), all = free ? V.concat(V.map(moved).filter(Boolean)) : V;
   heard.forEach((h) => all.forEach((t) => {
     const r = align(t, tidy(h, t), true); r.got = h;
-    if (/\d|(^|\s)(zł|min|tys)/.test(h) && noFill(digits(h)) === noFill(digits(t))) { r.words.forEach((w) => { w.s = "ok"; }); r.score = 1; r.miss = 0; r.left = []; }
+    if (/\d|(^|\s)(zł|min|tys)\.?(?=\s|$)/.test(h) && noFill(digits(h)) === noFill(digits(t))) { r.words.forEach((w) => { w.s = "ok"; }); r.score = 1; r.miss = 0; r.left = []; }
     r.ends = r.words.filter((w) => w.h && w.s !== "ok" && (SWAP.has(w.w + " " + w.h) || (w.s === "close" && wrongEnd(w.w, w.h)))); r.not = r.left.includes("nie");
     if (!best || rank(r) > rank(best) + 1e-9) best = r;
   }));
@@ -1462,6 +1769,107 @@ function moved(t) {
   return TIME.has(W[n - 1]) && !GLUE.has(W[n - 2]) ? [W[n - 1]].concat(W.slice(0, -1)).join(" ") : null;
 }
 
+/* ===== ОЦІНКА В РОЗМОВІ: живе мовлення, тому ввічливі слова можна додати або пропустити ===== */
+const POLITE = new Set("dzień dobry proszę dziękuję bardzo tak no ja a to więc dobrze cześć panu pani pan przepraszam".split(" "));
+const plain = (s) => norm(s).replace(/dzień dobry|dobry wieczór/g, " ").split(" ").filter((w) => w && !/^(proszę|dziękuję|cześć)$/.test(w)).join(" ");
+/* саме «tak» чи «bardzo» – ще не відповідь */
+const core = (s) => { const u = plain(s); return u.split(" ").some((w) => w && !/^(tak|nie|bardzo|dobrze|no|a|ja)$/.test(w)) ? u : ""; };
+/* зайвий займенник або «masz» замість «mam» змінює зміст */
+const BADX = new Set("go ją je mnie cię ci mu jej ich masz możesz ma może nie".split(" "));
+function talkJudge(d, raw) {
+  const J = judge(d, raw); if (J.v !== "bad") return J;
+  const u = core(raw), t = u && [d.pl].concat(d.alts).find((x) => plain(x) === u); return t ? { v: "ok", t } : J;
+}
+/* у мові: кожен варіант окремо; зайвих слів, крім увічливих, може бути щонайбільше одне */
+function talkHeard(d, alts) {
+  let bad = null;
+  for (const h of alts) for (const v of [d.pl].concat(d.alts)) {
+    const r = scoreSpeech({ pl: v, alts: [] }, [h]), junk = r.left.filter((w) => !POLITE.has(w)).length;
+    if (core(h) && core(h) === core(v)) return { pass: true, t: v, got: h, r };
+    if (r.pass && !r.left.some((w) => BADX.has(w)) && junk <= (norm(v).split(" ").length > 2 ? 1 : 0)) return { pass: true, t: v, got: h, r };
+    if (!bad || rank(r) > rank(bad.r)) bad = { pass: false, t: v, got: h, r };
+  }
+  return bad;
+}
+
+/* ===== РОЗМОВИ: диктор грає співрозмовника, учень відповідає ===== */
+let TK = null;
+const plBtn = (t) => `<button type="button" data-say="${esc(t)}" aria-label="Слухати">🔊</button>`;
+function talkHome() {
+  TK = null;
+  main.innerHTML = `<div class="card"><h2>Розмови з життя</h2><p>Диктор говорить польською, а ти відповідаєш ${SR ? "в мікрофон або " : ""}з клавіатури. Програма підказує українською, що сказати.</p></div>` +
+    Object.keys(LV).map((l) => `<h3>${LV[l][0]} · ${l}</h3><div class="grid talks">${TALKS.filter((t) => t.lv === l).map((t) => { const b = M.talk[t.id]; return `<button type="button" class="tile" data-talk="${t.id}"><b>${t.icon} ${esc(t.t)}</b><div class="bar"><i style="width:${b || 0}%"></i></div><small>${b === undefined ? "ще не пробували" : "найкраще: " + b + "%"}</small></button>`; }).join("")}</div>`).join("");
+  main.querySelectorAll("[data-talk]").forEach((b) => { b.onclick = () => talkIntro(b.dataset.talk); });
+}
+function talkIntro(id) {
+  hush(); stopMic(); TK = null; document.body.classList.remove("insess");
+  const t = TALKS.find((x) => x.id === id);
+  main.innerHTML = `<div class="row"><button type="button" id="tBack">← Усі розмови</button></div><div class="card next"><h2>${t.icon} ${esc(t.t)}</h2><p>${esc(t.n)}</p><button type="button" class="pri wide big" id="tGo">💬 Почати розмову</button><button type="button" class="wide next" id="tAll">🎧 Спочатку послухати всю розмову</button></div>
+    <details id="tText"><summary>📄 Показати текст розмови</summary>${t.lines.map((l, i) => `<div class="say${l.me ? " me" : ""}" id="tl${i}"><div class="who"><div>${words(l.pl)}</div>${plBtn(l.pl)}</div><div class="muted">${esc(l.uk)}</div></div>`).join("")}</details>`;
+  const B = $("tAll"), light = (k) => t.lines.forEach((_, i) => { const e = $("tl" + i); if (e) e.classList.toggle("hl", i === k); });
+  let run = 0; const idle = () => { light(-1); B.classList.remove("on"); B.textContent = "🎧 Спочатку послухати всю розмову"; B.onclick = play; };
+  /* уся розмова поспіль; будь-яке інше прослуховування її зупиняє */
+  async function play() {
+    if (!synth) return say("");
+    hush(); stopMic(); const my = seq, me = ++run, live = () => my === seq && B.isConnected; $("tText").open = true; B.classList.add("on"); B.textContent = "⏹ Зупинити"; B.onclick = () => { hush(); idle(); };
+    if (IOS && iosBusy) { await iosBusy; await wait(250); }   // iPhone: диктор чекає, поки вимкнеться мікрофон
+    for (let i = 0; i < t.lines.length && live(); i++) { light(i); $("tl" + i).scrollIntoView({ block: "center", behavior: "smooth" }); await Promise.race([say1(t.lines[i].pl, M.set.rate), wait(6000 + t.lines[i].pl.length * 180)]); if (live()) await wait(700); }
+    if (me === run && B.isConnected && B.classList.contains("on")) idle();
+  }
+  idle(); $("tBack").onclick = () => go("talk"); $("tGo").onclick = () => { TK = { t, i: 0, n: 0, c: 0, miss: [] }; document.body.classList.add("insess"); talkTurn(); };
+  window.scrollTo(0, 0);
+}
+function talkTurn() {
+  hush(); stopMic(); const T = TK, L = T.t.lines; let line = null;
+  while (T.i < L.length && !L[T.i].me) line = L[T.i++];
+  const d = L[T.i], past = L.slice(0, T.i - (line ? 1 : 0)), total = L.filter((l) => l.me).length; T.done = T.again = false;
+  const bub = (l, tr) => `<div class="say${l.me ? " me" : ""}"><div class="who"><div>${words(l.said || l.pl)}${tr ? phonH(l.pl).replace("phon", "muted") : ""}</div>${plBtn(l.said || l.pl)}</div><details><summary>українською</summary>${esc(l.uk)}</details></div>`;
+  main.innerHTML = `<div class="row sesh"><button type="button" id="quit">← Закінчити</button><b style="flex:1">${T.t.icon} ${esc(T.t.t)}</b><span class="muted">${Math.min(T.n + 1, total)} / ${total}</span></div><div class="prog"><i style="width:${(T.n / total) * 100}%"></i></div>
+    ${past.length ? `<details class="card" id="tPast"><summary>⬆ Попередні репліки (${past.length})</summary>${past.map((l) => bub(Object.assign({}, l, { said: T.said && T.said[l.pl] }))).join("")}</details>` : ""}${line ? bub(line, true) : ""}
+    ${d ? `<div class="card turn"><div class="lab">Твоя черга. Скажи польською:</div><div class="uk">${esc(d.uk)}</div><div id="tArea">${SR ? `<div class="speak"><button type="button" class="pri mic" id="mic" aria-label="Говорити">🎤</button><div id="micSt" role="status">Натисни 🎤 або напиши нижче</div></div>` : ""}
+      <input type="text" id="inp" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Твоя відповідь польською" class="next"><div class="row keys">${LET.map((l) => `<button type="button" data-l="${l}">${l}</button>`).join("")}</div><div id="tHint" role="status"></div>
+      <div class="row mid"><button type="button" id="dunno">Не знаю</button><button type="button" class="pri" id="chk">Перевірити</button></div></div><div id="fb"></div></div>` : `<button type="button" class="pri wide big next" id="tEnd">Показати результат →</button>`}`;
+  $("quit").onclick = () => talkIntro(T.t.id); window.scrollTo(0, 0);
+  if (line && M.set.auto) { const my = seq; setTimeout(() => { if (TK === T && my === seq && !T.done && !($("mic") && $("mic").classList.contains("on"))) say(line.pl); }, 300); }
+  if (!d) { $("tEnd").onclick = () => talkEnd(); return; }
+  const I = $("inp"), hint = (h) => { $("tHint").innerHTML = `<div class="err">${h}</div>`; showAll($("tHint")); };
+  /* другий дотик по «Далі» чи «Почати» вже потрапляє в новий екран: коротку мить його не чуємо */
+  const born = Date.now(); $("tArea").addEventListener("click", (e) => { if (Date.now() - born < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
+  const marks = (r) => words(r.target, r.words.map((w) => (w.s === "ok" ? "ok" : w.s)));
+  const over = (kind, t, own) => {   // kind: g – добре, n – із зауваженням або пропущено, b – ні
+    if (T.done || TK !== T) return; T.done = true; stopMic(); const ok = kind === "g" || own === "note";
+    T.n++; const D = M.days[day(0)] || (M.days[day(0)] = { n: 0, c: 0 }); D.n++; if (ok) { T.c++; D.c++; } else T.miss.push(d);
+    mark("p:" + d.pl, ok); save(); (T.said || (T.said = {}))[d.pl] = t; $("tArea").hidden = true;
+    const both = d.fem && norm(t) !== norm(d.fem) && norm(t) === norm(d.pl) ? `<p class="muted">Жінка скаже: ${words(d.fem)}</p>` : "";
+    $("fb").innerHTML = `<div class="fb ${kind}" role="status"><b>${ok ? (own === "note" ? "✓ Зараховано, але стеж за польськими літерами:" : "✓ Чудово!") : own === "skip" ? "Ось відповідь:" : "Краще сказати так:"}</b><div class="pl">${words(t)}</div>${phonH(t)}${both}${ok && norm(t) !== norm(d.pl) && norm(t) !== norm(d.fem) ? `<p>Твій варіант правильний. Можна ще так: <span lang="pl">${esc(d.pl)}</span></p>` : ""}
+      <div class="row mid"><button type="button" id="play">🔊 Слухати</button><button type="button" id="slow">🐢 Повільно</button></div></div><button type="button" class="pri wide big next" id="next">Далі →</button>`;
+    bindAudio(t); $("next").onclick = () => { T.i++; talkTurn(); }; $("next").onkeydown = (e) => { if (e.repeat) e.preventDefault(); }; $("next").focus({ preventScroll: true }); $("next").scrollIntoView({ block: "nearest" }); if (M.set.auto) say(t);
+  };
+  main.querySelectorAll("[data-l]").forEach((b) => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { I.setRangeText(b.dataset.l, I.selectionStart, I.selectionEnd, "end"); I.focus(); }; });
+  const check = () => {
+    if (T.done) return; if (!I.value.trim()) return hint("Спочатку напиши або скажи відповідь.");
+    const J = talkJudge(d, I.value); if (J.v === "cyr") return toast("Пиши латинкою: перемкни клавіатуру на польську.");
+    if (J.v !== "bad") return over(J.v === "note" ? "n" : "g", J.t, J.v);
+    if (!T.again) { T.again = true; stopMic(); return hint(`<b>Ще не зовсім.</b> Спробуй іще раз. ${J.r.words.some((w) => w.s === "ok") ? `Уже добре: <b lang="pl">${J.r.words.filter((w) => w.s === "ok").map((w) => esc(w.d.replace(/[.,!?]/g, ""))).join(" … ")}</b>` : ""}`); }
+    over("b", J.t, "bad");
+  };
+  $("chk").onclick = check; I.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (!e.repeat) check(); } };
+  $("dunno").onclick = () => over("n", d.pl, "skip");
+  if ($("mic")) $("mic").onclick = () => micStart((alts) => {
+    if (T.done || TK !== T) return; const h = talkHeard(d, alts); if (h.pass) return over("g", h.t, "ok");
+    hint(`Браузер почув: <b lang="pl">«${esc(h.got)}»</b><br>${h.r.words.some((w) => w.s === "ok") ? "Уже добре: " + h.r.words.filter((w) => w.s === "ok").map((w) => `<b lang="pl">${esc(w.d.replace(/[.,!?]/g, ""))}</b>`).join(" … ") + ". " : ""}Натисни 🎤 і спробуй іще раз.`);
+  });
+}
+function talkEnd() {
+  hush(); stopMic(); const T = TK; TK = null; document.body.classList.remove("insess"); const pct = T.n ? Math.round((T.c / T.n) * 100) : 0;
+  M.talk[T.t.id] = Math.max(M.talk[T.t.id] || 0, pct); save();
+  const i = TALKS.indexOf(T.t), nx = TALKS[(i + 1) % TALKS.length];
+  main.innerHTML = `<div class="card" style="text-align:center"><h2>${T.t.icon} ${esc(T.t.t)}</h2><div style="font-size:2.6rem;font-weight:800">${T.c} / ${T.n}</div><p>${pct >= 80 ? "Чудово! Така розмова тобі вже під силу. 🎉" : pct >= 50 ? "Добре! Ще раз — і буде вільно." : "Послухай усю розмову і спробуй іще раз."}</p>
+    <div class="row mid"><button type="button" id="again">↻ Ще раз</button><button type="button" id="tList">Усі розмови</button><button type="button" class="pri" id="tNext">${nx.icon} ${esc(nx.t)} →</button></div></div>
+    ${T.miss.length ? `<div class="card"><h3 style="margin-top:0">Варто повторити (повернеться завтра)</h3>${T.miss.map((m) => `<div class="tip">${plBtn(m.pl)} <b>${words(m.pl)}</b><br><span class="muted">${esc(m.uk)}</span></div>`).join("")}</div>` : ""}`;
+  $("again").onclick = () => talkIntro(T.t.id); $("tList").onclick = () => go("talk"); $("tNext").onclick = () => talkIntro(nx.id); window.scrollTo(0, 0);
+}
+
 /* ===== ОСНОВА ===== */
 const $ = (id) => document.getElementById(id), main = $("main");
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -1473,13 +1881,14 @@ let toastT; function toast(t) { let e = $("toast"); if (!e) { e = document.creat
 
 /* Уся пам’ять програми – одна «шухляда» в браузері */
 const KEY = "ukpl_v1", isObj = (o) => o && typeof o === "object" && !Array.isArray(o);
-const DEF = () => ({ set: { theme: "light", rate: 0.9, phon: true, stress: true, auto: true, voice: "", mic: false, goal: 20, size: "m" }, pref: { lv: "", mode: "repeat", wmode: "card", wdir: "uk", len: 10, sec: "home", snd: "stress", topic: "" }, srs: {}, done: {}, snd: {}, days: {}, own: [] });
+const DEF = () => ({ set: { theme: "light", rate: 0.9, phon: true, stress: true, auto: true, voice: "", mic: false, goal: 20, size: "m" }, pref: { lv: "", mode: "repeat", wmode: "card", wdir: "uk", len: 10, sec: "home", snd: "stress", topic: "" }, srs: {}, done: {}, snd: {}, days: {}, talk: {}, own: [] });
 function clean(o) {
   const d = DEF(); if (!isObj(o)) return d;
   for (const k of ["set", "pref"]) if (isObj(o[k])) for (const x in d[k]) if (typeof o[k][x] === typeof d[k][x]) d[k][x] = o[k][x];
   if (isObj(o.srs)) for (const k in o.srs) { const r = o.srs[k]; if (isObj(r) && Number.isInteger(r.b) && /^\d{4}-\d\d-\d\d$/.test(r.due)) d.srs[k] = { b: Math.min(5, Math.max(0, r.b)), due: r.due }; }
   if (isObj(o.done)) for (const k in o.done) if (o.done[k] === 1) d.done[k] = 1;
   for (const f of ["snd", "days"]) if (isObj(o[f])) for (const k in o[f]) { const r = o[f][k]; if ((f === "days" || Object.hasOwn(SOUND_BY_ID, k)) && isObj(r) && r.n >= 0 && r.c >= 0) d[f][k] = { n: Number(r.n), c: Number(r.c) }; }
+  if (isObj(o.talk)) for (const t of TALKS) { const b = o.talk[t.id]; if (typeof b === "number" && b >= 0 && b <= 100) d.talk[t.id] = b; }
   if (Array.isArray(o.own)) d.own = o.own.filter((w) => Array.isArray(w) && typeof w[0] === "string" && typeof w[1] === "string" && w[1].trim()).map((w) => [w[0], w[1]]);
   if (!["", "A1", "A2", "B1"].includes(d.pref.lv)) d.pref.lv = "";
   if (![0.7, 0.9, 1].includes(d.set.rate)) d.set.rate = 0.9;
@@ -1508,7 +1917,7 @@ function mark(k, ok, always) {
 const ownWords = () => M.own.map((w) => ({ uk: w[0], pl: w[1], alts: [], word: true, own: true }));
 function resolve(k) {
   const id = k.slice(2);
-  if (k[0] === "p") { const d = ALL_P.find((x) => x.pl === id); return d && { k: "p", d, mode: M.pref.mode }; }
+  if (k[0] === "p") { const t = TALK_ME.find((x) => x.pl === id), a = ALL_P.find((x) => x.pl === id), d = a && t ? Object.assign({}, a, { alts: [...new Set((a.alts || []).concat(t.alts))], talk: true }) : a || (t && Object.assign({}, t, { talk: true })); return d && { k: "p", d, mode: M.pref.mode }; }
   if (k[0] === "w") { const d = ALL_W.concat(ownWords()).find((x) => x.pl === id); return d && { k: "w", d, mode: M.pref.wmode }; }
   if (k[0] === "x") { const d = ALL_X.find((x) => x.id === id); return d && { k: "x", d }; }
   if (k[0] === "s") { const d = STRESS_ITEMS.find((x) => x.pl === id); return d && { k: "s", d }; }
@@ -1795,7 +2204,7 @@ function drawType(d, c, dict) {
     <div class="row mid"><button type="button" id="dunno">Не знаю</button><button type="button" class="pri" id="chk">Перевірити</button></div><div id="fb"></div>`;
   const I = $("inp"); if (dict) { bindAudio(d.pl); auto(d.pl); }
   c.querySelectorAll("[data-l]").forEach((b) => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { if (S.done) return; I.setRangeText(b.dataset.l, I.selectionStart, I.selectionEnd, "end"); I.focus(); }; });
-  const go = () => { if (S.done || !I.value.trim()) return; const J = judge(d, I.value); if (J.v === "cyr") return toast("Пиши латинкою: перемкни клавіатуру на польську."); typed(d, J, dict ? d.uk : ""); I.disabled = $("chk").disabled = $("dunno").disabled = true; };
+  const go = () => { if (S.done || !I.value.trim()) return; const J = (d.talk ? talkJudge : judge)(d, I.value); if (J.v === "cyr") return toast("Пиши латинкою: перемкни клавіатуру на польську."); typed(d, J, dict ? d.uk : ""); I.disabled = $("chk").disabled = $("dunno").disabled = true; };
   $("chk").onclick = go; I.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); go(); } };
   $("dunno").onclick = () => { if (S.done) return; typed(d, { v: "skip" }, dict ? d.uk : ""); I.disabled = $("chk").disabled = $("dunno").disabled = true; };
   if (!IOS && matchMedia("(pointer:fine)").matches) I.focus();
@@ -1868,9 +2277,9 @@ function sure(btn, q, yes, f) {
   box.querySelector("[data-no]").onclick = () => { close(); btn.focus(); }; box.querySelector("[data-yes]").onclick = () => { close(); f(); }; box.querySelector("[data-no]").focus();
 }
 /* ===== ЕКРАНИ ===== */
-const SECS = { home: ["🏠", "Сьогодні", home], phr: ["🗣️", "Фрази", phrases], wrd: ["🃏", "Слова", wordsHome], sound: ["👄", "Вимова", sounds], trap: ["⚠️", "Пастки", traps], prog: ["⚙️", "Ще", progress] };
+const SECS = { home: ["🏠", "Сьогодні", home], phr: ["🗣️", "Фрази", phrases], talk: ["💬", "Розмова", talkHome], wrd: ["🃏", "Слова", wordsHome], sound: ["👄", "Вимова", sounds], trap: ["⚠️", "Пастки", traps], prog: ["⚙️", "Ще", progress] };
 function go(sec) {
-  hush(); stopMic(); S = null; document.body.classList.remove("insess"); if (!Object.hasOwn(SECS, sec)) sec = "home"; M.pref.sec = sec; save();
+  hush(); stopMic(); S = null; TK = null; document.body.classList.remove("insess"); if (!Object.hasOwn(SECS, sec)) sec = "home"; M.pref.sec = sec; save();
   $("nav").innerHTML = Object.keys(SECS).map((k) => `<button type="button" data-sec="${k}" class="${k === sec ? "on" : ""}"${k === sec ? ' aria-current="page"' : ""}><span>${SECS[k][0]}</span>${SECS[k][1]}</button>`).join("");
   $("nav").querySelectorAll("button").forEach((b) => { b.onclick = () => go(b.dataset.sec); }); SECS[sec][2](); window.scrollTo(0, 0);
 }
@@ -1978,7 +2387,7 @@ function trap(id) { const s = XSETS.find((x) => x.id === id), no = s.items.filte
 function progress() {
   const V = voices(), v = voice(), C = Object.keys(M.snd).filter((c) => SOUND_BY_ID[c] && M.snd[c].n >= 3).map((c) => ({ c, p: Math.round((M.snd[c].c / M.snd[c].n) * 100) })).sort((a, b) => a.p - b.p), tot = Object.values(M.days).reduce((a, d) => a + d.n, 0);
   const sw = (k, L) => `<div class="row">${L.map(([val, t]) => `<button type="button" data-set="${k}" data-v='${JSON.stringify(val)}' class="${M.set[k] === val ? "on" : ""}">${t}</button>`).join("")}</div>`, yn = [[true, "Так"], [false, "Ні"]];
-  main.innerHTML = `<div class="row" style="margin-bottom:12px"><button type="button" id="toset" class="wide">⚙️ Налаштування: голос, мікрофон, вигляд</button></div><div class="card"><h2>Прогрес</h2><div class="stats"><div><b>🔥 ${streak()}</b>днів поспіль</div><div><b>${tot}</b>відповідей</div><div><b>${ALL_P.filter((d) => M.done["p:" + d.pl]).length} / ${ALL_P.length}</b>речень</div><div><b>${ALL_W.filter((d) => M.srs["w:" + d.pl]).length} / ${ALL_W.length}</b>слів почато</div><div><b>${ALL_X.filter((d) => M.done["x:" + d.id]).length} / ${ALL_X.length}</b>пасток</div><div><b>${due().length}</b>на повторення</div></div></div>
+  main.innerHTML = `<div class="row" style="margin-bottom:12px"><button type="button" id="toset" class="wide">⚙️ Налаштування: голос, мікрофон, вигляд</button></div><div class="card"><h2>Прогрес</h2><div class="stats"><div><b>🔥 ${streak()}</b>днів поспіль</div><div><b>${tot}</b>відповідей</div><div><b>${ALL_P.filter((d) => M.done["p:" + d.pl]).length} / ${ALL_P.length}</b>речень</div><div><b>${ALL_W.filter((d) => M.srs["w:" + d.pl]).length} / ${ALL_W.length}</b>слів почато</div><div><b>${ALL_X.filter((d) => M.done["x:" + d.id]).length} / ${ALL_X.length}</b>пасток</div><div><b>${Object.keys(M.talk).length} / ${TALKS.length}</b>розмов</div><div><b>${due().length}</b>на повторення</div></div></div>
     <div class="card"><h2>Твої звуки</h2>${C.length ? C.map((x) => `<div class="row"><b style="min-width:150px">${esc(SOUND_BY_ID[x.c].letters)}</b><div class="bar" style="flex:1;min-width:90px"><i style="width:${x.p}%"></i></div><span>${x.p}%</span><button type="button" data-snd="${x.c}">Тренувати</button></div>`).join("") : "<p>Після кількох вправ тут буде видно, які звуки даються важче.</p>"}<p class="muted">За результатами вправ на слух і розпізнавання слів. Це не оцінка акценту.</p></div>
     <div class="card" id="sets"><h2>Налаштування</h2>
     <p><b>Голос</b> ${v ? "" : "— польського голосу не знайдено"}</p>${V.length ? `<select id="vs" style="width:100%;padding:10px;border-radius:12px;background:var(--soft);min-height:50px" aria-label="Польський голос">${V.map((x) => `<option value="${esc(x.voiceURI)}"${x === v ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>` : ""}<div class="row next"><button type="button" data-say="Dzień dobry! Miło mi cię poznać.">🔊 Перевірити голос</button></div>
