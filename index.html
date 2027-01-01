@@ -79,6 +79,18 @@ summary { cursor:pointer; font-weight:650; padding:8px 0; min-height:44px; }
 [hidden] { display:none !important; }
 @media (max-width:600px) { #app { padding:8px 10px 24px; } header h1 { font-size:1.35rem; } .sesh b { order:3; flex:1 0 100% !important; } .sesh span { margin-left:auto; } nav { grid-template-columns:repeat(auto-fit,minmax(4.7rem,1fr)); } nav button { min-height:44px; padding:3px 0; } nav button span { display:block; margin:0; line-height:1.1; } .card { padding:10px 12px; } .pl { font-size:1.4rem; } .uk { font-size:1.2rem; } .mic { width:72px; height:72px; } .syl button { font-size:1.35rem; padding:8px 14px; } }
 @media (min-width:760px) { .insess .opts:not(.two) { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); } .sets { columns:2; column-gap:28px; } .sets > div { break-inside:avoid; } }
+/* podpowiedzi przy dodawaniu własnych słówek */
+.podp-help, .podp-box, .podp-btn, .podp-src { --p-ac: var(--accent, var(--acc)); --p-soft: var(--accent-soft, var(--accsoft, var(--soft))); font-size: max(17px, 1rem); }
+.podp-help { margin: 8px 0 12px; } .podp-help ol { margin: 0 0 6px; padding-left: 1.5em; } .podp-help p { margin: 0; color: var(--muted); }
+.podp-btn { display: block; min-height: 48px; margin: 8px 0 12px; padding: 8px 16px; border: 2px solid var(--p-ac); border-radius: 12px; background: var(--card); color: var(--text); font-weight: 700; cursor: pointer; }
+.podp-btn.busy { opacity: 0.6; }
+.podp-box { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; } .podp-box[hidden] { display: none; }
+.podp-box p { width: 100%; margin: 0; } .podp-box p.bad { color: var(--bad); font-weight: 700; }
+.podp-box .podp-btn { margin: 0; }
+.podp-tip { min-height: 48px; max-width: 100%; padding: 8px 16px; border: 2px solid var(--p-ac); border-radius: 12px; background: var(--card); color: var(--text); font-weight: 700; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.podp-tip.ex { width: 100%; } .podp-tip.ex span { display: block; font-weight: 400; margin-top: 2px; }
+.podp-tip[aria-pressed="true"] { background: var(--p-soft); box-shadow: inset 0 0 0 2px var(--p-ac); } .podp-tip[aria-pressed="true"]::before { content: "✓ "; }
+.podp-src { color: var(--muted); overflow-wrap: anywhere; } .podp-src a { color: var(--p-ac); display: inline-block; text-decoration: underline; }
 
 </style>
 </head>
@@ -1870,6 +1882,295 @@ function talkEnd() {
   $("again").onclick = () => talkIntro(T.t.id); $("tList").onclick = () => go("talk"); $("tNext").onclick = () => talkIntro(nx.id); window.scrollTo(0, 0);
 }
 
+/* ===== PODPOWIEDZI przy dodawaniu własnych słówek (ten sam plik w kilku kursach) =====
+   tłumaczenia: MyMemory; zdania: Tatoeba (CC BY 2.0 FR, autorzy muszą być podani); rodzajniki i pisownia: Wikisłownik.
+   Nic nie jest wysyłane bez naciśnięcia przycisku. */
+const PODP = (() => {
+  const LANG = {
+    pl: { tato: "pol" }, uk: { tato: "ukr" },
+    es: { tato: "spa", art: /^(el|la|los|las|un|una|unos|unas)\s+(?=\S)/i },
+    de: { tato: "deu", art: /^(der|die|das|ein|eine|sich)\s+(?=\S)/i }
+  };
+  const TXT = {
+    pl: {
+      help: ["Wpisz słowo w jednym z dwóch pól: po polsku <b>albo</b> {w}.", "Naciśnij „🌐 Podpowiedz” pod wpisanym słowem.", "Chcesz przykład? Naciśnij „✨ Zaproponuj zdanie”."],
+      priv: "Wpisany tekst trafia do darmowych stron MyMemory, Tatoeba i Wikisłownik. Nie wpisuj danych osobowych.",
+      tip: "🌐 Podpowiedz", exBtn: "✨ Zaproponuj zdanie", search: "Szukam tłumaczenia…", searchEx: "Szukam zdań… To może potrwać kilkanaście sekund.",
+      more: "Szukam dalej… Jeszcze chwila.", trans: "Znalazłem zdania, jeszcze je tłumaczę…", choose: "Wybierz właściwe. Tłumacz czasem się myli:",
+      gender: "Wybierz właściwe. Rodzajnik sprawdź w słowniku, bo zależy od znaczenia albo liczby:",
+      unsure: "Tego nie udało mi się potwierdzić. Warto sprawdzić w słowniku:", none: "Tłumacz nie zna tego tekstu. Sprawdź pisownię albo wpisz tłumaczenie samodzielnie.",
+      off: "Brak internetu. Wpisz to samodzielnie.", down: "Ta strona teraz nie odpowiada. Spróbuj za chwilę albo wpisz to samodzielnie.",
+      limit: "Dzisiejszy limit darmowego tłumacza się skończył. Jutro znów zadziała, a teraz wpisz tłumaczenie samodzielnie.", long: "To zdanie jest za długie dla tłumacza. Skróć je.",
+      need: "Najpierw wpisz słowo w jednym z dwóch pól.", needEx: "Najpierw wpisz przykładowe zdanie {w}.", needWord: "Najpierw potrzebne jest słowo {w}. Wpisz je albo naciśnij „🌐 Podpowiedz” przy polskim słowie.",
+      bad: "Do tego słowa nie podaję gotowych zdań. Wpisz własne.", noneEx: "Nie mam zdania z tym słowem. Wpisz własne.",
+      chooseEx: "Wybierz zdanie i sprawdź, czy tłumaczenie pasuje. Wpiszę oba:", autoEx: "Wybierz zdanie. Polskie tłumaczenie jest automatyczne i może mieć błędy:",
+      self: "(tłumaczenie wpisz samodzielnie)", other: "🔄 Pokaż inne zdania", cred: "Zdania", lic: "licencja", auth: "Autorzy", authOne: "Autorzy zdania"
+    },
+    es: {
+      help: ["Escribe la palabra en uno de los dos campos: en español <b>o</b> en polaco.", "Presiona «🌐 Sugerir» debajo de la palabra.", "¿Quieres un ejemplo? Presiona «✨ Proponer una frase»."],
+      priv: "El texto que escribes se envía a los sitios web gratuitos MyMemory, Tatoeba y Wikcionario. No escribas datos personales.",
+      tip: "🌐 Sugerir", exBtn: "✨ Proponer una frase", search: "Buscando la traducción…", searchEx: "Buscando frases… Puede tardar unos segundos.",
+      more: "Sigo buscando… Un momento más.", trans: "He encontrado frases, ahora las traduzco…", choose: "Elige la correcta. El traductor a veces se equivoca:",
+      unsure: "No he podido confirmarlo. Conviene mirarlo en un diccionario:", none: "El traductor no conoce este texto. Revisa la ortografía o escribe la traducción tú mismo.",
+      off: "No hay internet. Escríbelo tú mismo.", down: "Este sitio no responde ahora. Inténtalo en un momento o escríbelo tú mismo.",
+      limit: "Se ha acabado el límite de hoy del traductor gratuito. Mañana volverá a funcionar; por ahora escribe la traducción tú mismo.", long: "La frase es demasiado larga para el traductor. Acórtala.",
+      need: "Primero escribe la palabra en uno de los dos campos.", needEx: "Primero escribe la frase de ejemplo en polaco.", needWord: "Primero hace falta la palabra en polaco. Escríbela o presiona «🌐 Sugerir» junto a la palabra en español.",
+      bad: "Para esta palabra no propongo frases. Escribe la tuya.", noneEx: "No tengo frases con esta palabra. Escribe la tuya.",
+      chooseEx: "Elige una frase y comprueba si la traducción encaja. Escribiré las dos:", autoEx: "Elige una frase. La traducción al español es automática y puede tener errores:",
+      self: "(escribe la traducción tú mismo)", other: "🔄 Ver otras frases", cred: "Frases", lic: "licencia", auth: "Autores", authOne: "Autores de la frase"
+    },
+    uk: {
+      help: ["Напиши слово в одному з двох полів: українською <b>або</b> польською.", "Натисни «🌐 Підказати» під словом.", "Хочеш приклад? Натисни «✨ Запропонувати речення»."],
+      priv: "Те, що ти напишеш, надсилається на безкоштовні сайти MyMemory, Tatoeba і Вікісловник. Не пиши особистих даних.",
+      tip: "🌐 Підказати", exBtn: "✨ Запропонувати речення", search: "Шукаю переклад…", searchEx: "Шукаю речення… Це може тривати кільканадцять секунд.",
+      more: "Шукаю далі… Ще хвилинку.", trans: "Речення є, ще перекладаю їх…", choose: "Вибери правильне. Перекладач іноді помиляється:",
+      unsure: "Це не вдалося підтвердити. Краще перевір у словнику:", none: "Перекладач не знає цього тексту. Перевір, чи правильно написано, або впиши переклад самостійно.",
+      off: "Немає інтернету. Впиши це самостійно.", down: "Сайт зараз не відповідає. Спробуй за хвилину або впиши це самостійно.",
+      limit: "Денний ліміт безкоштовного перекладача вичерпано. Завтра він знову працюватиме, а зараз впиши переклад самостійно.", long: "Речення задовге для перекладача. Скороти його.",
+      need: "Спочатку напиши слово в одному з двох полів.", needEx: "Спочатку напиши приклад речення польською.", needWord: "Спочатку потрібне польське слово. Напиши його або натисни «🌐 Підказати» біля українського слова.",
+      bad: "Для цього слова не пропоную готових речень. Напиши своє.", noneEx: "Немає речень із цим словом. Напиши своє.",
+      chooseEx: "Вибери речення й перевір, чи підходить переклад. Я впишу обидва:", autoEx: "Вибери речення. Переклад українською автоматичний і може містити помилки:",
+      self: "(переклад впиши самостійно)", other: "🔄 Показати інші речення", cred: "Речення", lic: "ліцензія", auth: "Автори", authOne: "Автори речення"
+    }
+  };
+  // zdania pisze społeczność: odsiewamy wulgaryzmy, przemoc i seks (początki słów)
+  const BAD = {
+    pl: /(^|[^\p{L}])(kurw|chuj|huj|pierdol|jeba|dup[aąeęy](?!\p{L})|seks|gwałc|zabi[łlćj]|mord(er|ow)|samobój|porno|nag[aąi](?!\p{L})|trup|dziwk|cip[aąeęy](?!\p{L})|gówn|nazi|hitler)/iu,
+    es: /(^|[^\p{L}])(put[ao]s?(?!\p{L})|mierda|joder|follar|coño|polla(?!\p{L})|sexo|sexual|violar|violaci|matar(?!\p{L})|mató(?!\p{L})|asesin|suicid|cadáver|desnud|culo(?!\p{L})|cabr[oó]n|porno|nazi|hitler)/iu,
+    de: /(^|[^\p{L}])(scheiß|scheiss|fick|fotze|huren?(?!\p{L})|arsch|nackt|nutte|vergewalt|ermord|mörder|töte|getötet|selbstmord|leichen?(?!\p{L})|sex(?!\p{L})|sexuell|porno|nazi|hitler)/iu,
+    uk: /(^|[^\p{L}])(хуй|хує|пизд|єба|бляд|курв|секс|зґвалт|уби[влт]|вбив|вбит|самогуб|труп(?!\p{L})|голий|гола(?!\p{L})|срак|лайн|порно|нацист|гітлер)/iu
+  };
+  const SELF = "(Polska|Niemcy|Austria|Szwajcaria|Europa|Francja|Włochy|Hiszpania|Anglia|Ukraina|Rosja|Berlin|Monachium|Warszawa|Kraków|Wiedeń|Boże Narodzenie|Wielkanoc|Polak|Polka|Niemiec|Niemka)";
+  const PROPER = new RegExp("^" + SELF + "$", "i");
+  const EL_A = /^(agua|águila|alma|hambre|arma|aula|área|ala|hada|hacha|arpa|ama|asma|ancla|habla)$/;
+
+  const E = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const K = (s) => String(s).toLowerCase().replace(/[’‘`ʼ]/g, "'").replace(/' +(?=[яюєї])/g, "'").replace(/[^\p{L}\p{N}']+/gu, " ").trim();
+  const plain = (s) => K(s).replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const bare = (s, lang) => { s = s.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim(); return LANG[lang].art ? s.replace(LANG[lang].art, "") : s; };
+  const uniq = (list) => { const seen = new Set(); return list.filter((s) => { const k = K(s); if (!k || seen.has(k)) return false; seen.add(k); return true; }); };
+  const text = (raw) => (new DOMParser().parseFromString(String(raw || ""), "text/html").body.textContent || "").replace(/\s+/g, " ").replace(/([а-яіїєґ])[’ʼ‘`'] ?(?=[яюєї])/gi, "$1’").trim();
+
+  async function getJson(url, ms) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+      return { status: r.status, ok: r.ok, d: await r.json().catch(() => null) };
+    } finally { clearTimeout(timer); }
+  }
+  async function translate(q, from, to) {
+    if (from === "uk") q = q.replace(/['‘`ʼ]/g, "’");   // z tym apostrofem baza ma lepsze tłumaczenia
+    const { status, ok, d } = await getJson("https://api.mymemory.translated.net/get?" + new URLSearchParams({ q, langpair: from + "|" + to }), 9000);
+    if (status === 429 || (d && (+d.responseStatus === 429 || d.quotaFinished === true))) throw { limit: true };
+    if (!ok || !d || +d.responseStatus !== 200) throw { failed: true };
+    return (Array.isArray(d.matches) ? d.matches : []).filter((m) => m && K(text(m.segment)) === K(q)).map((m) => m.translation);
+  }
+  function cleanWord(raw, src, from, to) {
+    const tabbed = String(raw || "").split("\t")[0];
+    if (/-\s*$/.test(tabbed)) return "";   // urwany początek złożenia, np. „Schrauben-”
+    let s = text(tabbed).replace(/\([^)]*\)?|\[[^\]]*\]?|["„”“«»]/g, " ").split(/[,;/|]/)[0].replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "").replace(/\s+/g, " ");
+    if (to === "uk") s = s.replace(/\s*[’ʼ‘`']\s*/g, "’");
+    if (!s || /[\d?!:<>@]/.test(s) || s.length > 60 || s.split(" ").length > src.split(/\s+/).length + 2) return "";
+    if (to === "uk" ? !/^[а-щьюяіїєґ’ -]+$/i.test(s) : !/^[a-zà-ÿąćęłńóśźżß' -]+$/i.test(s)) return "";
+    if (s.length > 3 && s === s.toUpperCase()) s = s.charAt(0) + s.slice(1).toLowerCase();
+    const keep = to === "de" || (from === "de" ? PROPER.test(s) : /^\p{Lu}/u.test(src));
+    return keep ? s : s.charAt(0).toLowerCase() + s.slice(1);
+  }
+  function cleanSentence(raw, src, to) {
+    const s = text(raw); if (!K(s) || K(s) === K(src) || BAD[to].test(s)) return "";
+    const end = (src.match(/[.?!…]+$/) || [""])[0], out = s.replace(/[\s.?!…]+$/, "") + end;   // ten sam znak na końcu
+    return out.slice(0, 300);
+  }
+
+  // Wikisłownik: czy słowo istnieje (forma podstawowa) i jaki ma rodzajnik. Zwraca null, gdy nie wiadomo.
+  async function dictionary(list, lang) {
+    const flip = (w) => w.charAt(0) === w.charAt(0).toUpperCase() ? w.charAt(0).toLowerCase() + w.slice(1) : w.charAt(0).toUpperCase() + w.slice(1);
+    const one = list.filter((w) => !w.includes(" ")), titles = [...new Set(one.flatMap((w) => lang === "de" ? [w, flip(w)] : [w]))];
+    if (!titles.length) return () => null;
+    const { d } = await getJson("https://" + lang + ".wiktionary.org/w/api.php?" + new URLSearchParams({ action: "query", prop: "revisions", rvprop: "content", rvslots: "main", titles: titles.join("|"), format: "json", formatversion: "2", origin: "*" }), 9000);
+    const page = {};
+    (d && d.query && Array.isArray(d.query.pages) ? d.query.pages : []).forEach((p) => { try { page[p.title] = String(p.revisions[0].slots.main.content); } catch (e) { /* brak strony */ } });
+    if (!Object.keys(page).length && !(d && d.query)) return () => null;
+    const part = (t, re) => { const a = t.search(re); if (a < 0) return ""; const rest = t.slice(a + 3), b = rest.search(/^==\s*[^=\s]/m); return b < 0 ? rest : rest.slice(0, b); };
+    if (lang === "pl") return (w) => w.includes(" ") ? null : { ok: /\{\{język polski\}\}/.test(page[w] || ""), word: w };
+    const articles = (list, w) => { const a = [...new Set(list.filter(Boolean))]; return { ok: true, word: a.length ? a.map((x) => x + w) : w, ask: a.length > 1 }; };
+    if (lang === "es") return (w) => {
+      if (w.includes(" ")) return null;
+      const heads = [...part(page[w] || "", /^==\s*\{\{lengua\|es/m).matchAll(/^=+\s*\{\{(sustantivo|adjetivo|verbo|adverbio|interjección|preposición|pronombre|conjunción|numeral|locución)([^}|]*)\|es/gm)];
+      if (!heads.length) return { ok: false, word: w };
+      const nouns = heads.filter((m) => m[1] === "sustantivo" && !/propio/.test(m[2])).map((m) => m[2]).join(" ");
+      if (heads[0][1] !== "sustantivo" || !nouns) return { ok: true, word: w };
+      // „tijeras”, „gafas”: liczby mnogiej nie widać w nagłówku, więc rodzajnika nie zgadujemy
+      if (/[aeiouáéíóú].*[aeo]s$/.test(w)) return { ok: true, word: w, ask: true };
+      return articles([/masculino/.test(nouns) && "el ", /femenino/.test(nouns) && (EL_A.test(w) ? "el " : "la ")], w);
+    };
+    return (w) => {   // niemiecki: wielka litera i der/die/das
+      if (w.includes(" ")) return null;
+      const up = w.charAt(0).toUpperCase() + w.slice(1), low = w.charAt(0).toLowerCase() + w.slice(1);
+      const get = (x) => part(page[x] || "", /^==\s*[^=\n]*\{\{Sprache\|Deutsch\}\}/m);
+      const nouns = (get(up).match(/^=+.*\{\{Wortart\|Substantiv\|Deutsch\}\}.*$/gm) || []).filter((h) => !/Nachname|Vorname|Toponym|Eigenname/.test(h)), small = /\{\{Wortart\|(?!Deklinierte|Konjugierte|Komparativ|Superlativ|Partizip|Erweiterter)[^|}]+\|Deutsch\}\}/.test(get(low));
+      if (small && (!nouns.length || w === low)) return { ok: true, word: low };
+      if (!nouns.length) return { ok: false, word: w };
+      const g = nouns.flatMap((h) => [...h.matchAll(/\{\{([mfn]+)\}\}/g)].flatMap((m) => [...m[1]]));
+      return articles(g.map((x) => ({ m: "der ", f: "die ", n: "das " }[x])), up);
+    };
+  }
+
+  async function sentences(word, learn, native) {
+    const q = { lang: LANG[learn].tato, q: /[^\p{L}\p{N}]/u.test(word) ? '"' + word.replace(/"/g, "") + '"' : "=" + word, sort: "words", limit: 40 };
+    if (native) q["trans:lang"] = LANG[native].tato;
+    const { ok, d } = await getJson("https://api.tatoeba.org/unstable/sentences?" + new URLSearchParams(q), 20000);
+    if (!ok || !d) throw { failed: true };
+    return (Array.isArray(d.data) ? d.data : []).filter((s) => s && typeof s.text === "string").map((s) => {
+      const tr = (Array.isArray(s.translations) ? s.translations : []).flat().filter((x) => x && native && x.lang === LANG[native].tato && typeof x.text === "string");
+      const best = tr.find((x) => x.is_direct) || tr[0];
+      return { id: Number.isSafeInteger(s.id) ? s.id : 0, a: s.text.trim(), b: best ? best.text.trim() : "", direct: !!(best && best.is_direct),
+        by: [...new Set([s.owner, best && best.owner].filter((x) => typeof x === "string" && x))].map((x) => x.slice(0, 40)).join(", ") };
+    }).filter((s) => !native || s.b);
+  }
+  // Gdy są zdania w znaczeniu wpisanym przez ucznia, zostają tylko one. Krótkie i zwykłe idą pierwsze.
+  function rank(list, meaning, learn, native) {
+    const stems = plain(meaning.replace(/\([^)]*\)/g, "")).split(" ").filter((w) => w.length > 2 && !/^(sie|los|las|una|uno|del|der|die|das)$/.test(w)).map((w) => w.slice(0, Math.max(3, w.length - 3)));
+    const fits = (s) => { const ws = plain(s.b).split(" "); return stems.some((x) => ws.some((w) => w.startsWith(x) || x.length > 3 && w.includes(x))); };
+    const score = (s) => (s.direct ? 2 : 0) - Math.abs(s.a.split(/\s+/).length - 6) * 0.5 - (/\b(Tom|Toma|Tomek|Maria|Mary|Ziri|Sami)\b/.test(s.a) ? 2 : 0) - (/^["“„«]/.test(s.a) ? 3 : 0);
+    const seen = new Set(), good = list.filter((s) => {
+      const k = K(s.a), n = s.a.split(/\s+/).length;
+      if (n < 2 || n > 16 || s.a.length > 130 || s.b.length > 170 || BAD[learn].test(s.a) || BAD[native].test(s.b) || seen.has(k)) return false;
+      seen.add(k); return true;
+    }), same = good.filter(fits);
+    return (same.length ? same : good).map((s) => [score(s), s]).sort((x, y) => y[0] - x[0]).map(([, s]) => s);
+  }
+
+  const link = (href, t) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  const credit = (ui) => `${TXT[ui].cred}: ${link("https://tatoeba.org/", "Tatoeba.org")}, ${TXT[ui].lic} ${link("https://creativecommons.org/licenses/by/2.0/fr/", "CC BY 2.0 FR")}`;
+  const author = (src) => { const n = E(src && src.by || "Tatoeba"), id = +(src && src.id); return id > 0 && Number.isSafeInteger(id) ? link("https://tatoeba.org/sentences/show/" + id, n) : n; };
+  const safeSrc = (s) => s && typeof s === "object" && !Array.isArray(s) ? { id: Number.isSafeInteger(s.id) && s.id > 0 ? s.id : 0, by: typeof s.by === "string" ? s.by.slice(0, 90) : "" } : null;
+
+  /* cfg: ui, learn, native (kody języków), ids { learn, native, ex, exNat }, how („po hiszpańsku”), help (id pustego elementu), course() -> [[uczone, ojczyste]] */
+  function bind(cfg) {
+    const T = TXT[cfg.ui], t = (k) => T[k].replace("{w}", cfg.how || ""), el = {}, box = {}, btn = {}, run = {};
+    const from = { learn: "native", native: "learn", ex: "learn", exNat: "ex" }, lang = { learn: cfg.learn, native: cfg.native, ex: cfg.learn, exNat: cfg.native };
+    let picked = null;
+    const help = document.getElementById(cfg.help);
+    help.className = "podp-help"; help.innerHTML = `<ol>${T.help.map((x) => `<li>${x.replace("{w}", cfg.how || "")}</li>`).join("")}</ol><p>${T.priv}</p>`;
+    Object.keys(from).forEach((f) => {
+      el[f] = document.getElementById(cfg.ids[f]); run[f] = 0;
+      const b = btn[f] = document.createElement("button"), x = box[f] = document.createElement("div");
+      b.type = "button"; b.className = "podp-btn"; b.textContent = f === "ex" ? T.exBtn : T.tip;
+      x.className = "podp-box"; x.hidden = true; x.setAttribute("aria-live", "polite");
+      el[f].insertAdjacentElement("afterend", b); b.insertAdjacentElement("afterend", x);
+      b.onclick = () => f === "ex" ? example() : suggest(f);
+    });
+    const clear = (f) => { run[f]++; box[f].hidden = true; box[f].innerHTML = ""; btn[f].classList.remove("busy"); };
+    const note = (f, msg, bad) => { const p = document.createElement("p"); p.textContent = msg; if (bad) p.className = "bad"; box[f].innerHTML = ""; box[f].appendChild(p); box[f].hidden = false; };
+    // zmiana tekstu unieważnia podpowiedzi, które z niego powstały
+    Object.keys(from).forEach((f) => el[from[f]].addEventListener("input", () => clear(f)));
+    el.learn.addEventListener("input", () => {   // nowe słowo: niepoprawione zdanie z propozycji znika
+      if (picked && el.ex.value === picked.a) { if (el.exNat.value !== picked.b) return; el.ex.value = ""; el.exNat.value = ""; clear("exNat"); }
+      picked = null;
+    });
+    const fail = (f, e) => note(f, e && e.limit ? T.limit : navigator.onLine === false ? T.off : T.down, true);
+
+    function fromCourse(src, f) {
+      const i = f === "learn" ? 0 : 1, lg = lang[from[f]], k = K(bare(src, lg));
+      return (cfg.course ? cfg.course() : []).filter((p) => { const s = String(p[1 - i]); return K(s) === K(src) || s.replace(/\([^)]*\)/g, "").split(/[,/]/).some((x) => K(bare(x, lg)) === k); }).map((p) => p[i]);
+    }
+    async function suggest(f) {
+      const sent = f === "exNat", src = el[from[f]].value.replace(/\s+/g, " ").trim();
+      if (btn[f].classList.contains("busy")) return;
+      if (!K(src) && !sent && K(el[f].value)) { clear(f); suggest(from[f]); return; }   // przycisk obok wpisanego słowa
+      clear(f);
+      if (!K(src)) { note(f, sent ? t("needEx") : T.need, true); return; }
+      const A = lang[from[f]], B = lang[f], q = sent ? src : bare(src, A);
+      if (new TextEncoder().encode(q).length > 450) { note(f, T.long, true); return; }
+      const me = run[f], course = sent ? [] : uniq(fromCourse(src, f)).slice(0, 4);
+      if (course.length) show(f, course, false); else note(f, T.search);
+      if (f === "learn" && course.length) return;   // słowo z kursu jest pewniejsze niż internet
+      btn[f].classList.add("busy");
+      let web = [], err = null, unsure = false, ask = false;
+      try {
+        const raw = await translate(q, A, B);
+        web = uniq(raw.map((s) => sent ? cleanSentence(s, src, B) : bare(cleanWord(s, q, A, B), B))).filter((s) => sent || K(s) !== K(q) || raw.length > 1).slice(0, sent ? 2 : 5);
+        if (f === "native" && B !== "uk" && web.length > 1) {   // odpadają słowa, których nie ma w słowniku tego języka
+          const dict = await dictionary(web, B).catch(() => () => null), ok = web.map((s) => { const d = dict(s); return d ? d.ok : null; });
+          if (ok.includes(true)) web = web.filter((s, i) => ok[i] !== false); else unsure = ok.includes(false);
+        }
+        if (f === "learn" && web.length) {
+          const [dict, back] = await Promise.all([dictionary(web, B).catch(() => () => null),
+            Promise.all(web.map((s) => translate(s, B, A).then((l) => l.filter((x) => K(cleanWord(x, s, B, A)) === K(q)).length, () => 0)))]);
+          let rows = web.map((s, i) => { const d = dict(s); return { s: d && d.ok ? d.word : s, ok: d ? d.ok : null, ask: !!(d && d.ask), n: back[i] }; });
+          if (rows.some((r) => r.ok)) rows = rows.filter((r) => r.ok !== false);   // odpadają formy odmienione i śmieci
+          const best = Math.max(...rows.map((r) => r.n));
+          if (best) rows = rows.filter((r) => r.n);
+          unsure = !best;
+          web = uniq(rows.sort((x, y) => Math.min(y.n, 2) - Math.min(x.n, 2)).flatMap((r) => r.s)); ask = rows.some((r) => r.ask);
+        }
+      } catch (e) { err = e || {}; }
+      if (me !== run[f]) return;
+      btn[f].classList.remove("busy");
+      const all = uniq(course.concat(web)).slice(0, 4);
+      if (all.length) show(f, all, unsure, ask); else if (err) fail(f, err); else note(f, T.none, true);
+    }
+    function show(f, list, unsure, ask) {
+      note(f, unsure ? T.unsure : ask && T.gender || T.choose);
+      list.forEach((s) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "podp-tip"; b.textContent = s; b.lang = lang[f]; b.translate = false; b.setAttribute("aria-pressed", String(el[f].value === s));
+        b.onclick = () => { el[f].value = s; el[f].dispatchEvent(new Event("input", { bubbles: true })); mark(f, b); };
+        box[f].appendChild(b);
+      });
+    }
+    const mark = (f, b) => box[f].querySelectorAll(".podp-tip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+
+    async function example() {
+      if (btn.ex.classList.contains("busy")) return;
+      clear("ex");
+      const word = bare(el.learn.value, cfg.learn).replace(/[^\p{L}\p{N}'’]+/gu, " ").trim(), me = run.ex;
+      if (!word) { note("ex", t("needWord"), true); return; }
+      if (BAD[cfg.learn].test(word)) { note("ex", T.bad, true); return; }
+      btn.ex.classList.add("busy"); note("ex", T.searchEx);
+      let list = [], auto = false, err = null;
+      // Tatoeba rozróżnia w niemieckim „Nagel” i „nagel”: gdy brak zdań, próbujemy drugiej pisowni
+      const first = word.charAt(0), flip = (first === first.toLowerCase() ? first.toUpperCase() : first.toLowerCase()) + word.slice(1);
+      const find = async (native) => { const l = await sentences(word, cfg.learn, native); return l.length || cfg.learn !== "de" || word.includes(" ") ? l : sentences(flip, cfg.learn, native); };
+      try {
+        list = rank(await find(cfg.native), el.native.value, cfg.learn, cfg.native);
+        if (!list.length && me === run.ex) {
+          note("ex", T.more);
+          list = rank(await find(null), "", cfg.learn, cfg.native).slice(0, 3); auto = true;
+          if (list.length && me === run.ex) {
+            note("ex", T.trans);
+            await Promise.all(list.map(async (s) => { s.b = await translate(s.a, cfg.learn, cfg.native).then((l) => l.map((x) => cleanSentence(x, s.a, cfg.native)).find(Boolean) || "", () => ""); }));
+          }
+        }
+      } catch (e) { err = e || {}; }
+      if (me !== run.ex) return;
+      btn.ex.classList.remove("busy");
+      if (list.length) showEx(list, 0, auto); else if (err) fail("ex", err); else note("ex", T.noneEx, true);
+    }
+    function showEx(list, at, auto) {
+      const part = list.slice(at, at + 3);
+      note("ex", auto ? T.autoEx : T.chooseEx);
+      part.forEach((s) => {
+        const b = document.createElement("button"), sp = document.createElement("span");
+        b.type = "button"; b.className = "podp-tip ex"; b.translate = false; b.lang = cfg.learn; b.textContent = s.a;
+        sp.lang = cfg.native; sp.textContent = s.b || T.self; b.appendChild(sp); b.setAttribute("aria-pressed", String(el.ex.value === s.a));
+        b.onclick = () => { el.ex.value = s.a; el.exNat.value = s.b; picked = s; clear("exNat"); mark("ex", b); };
+        box.ex.appendChild(b);
+      });
+      if (list.length > 3) {
+        const m = document.createElement("button"); m.type = "button"; m.className = "podp-btn"; m.textContent = T.other;
+        m.onclick = () => { showEx(list, at + 3 < list.length ? at + 3 : 0, auto); const x = box.ex.querySelector(".podp-tip"); if (x) x.focus({ preventScroll: true }); };
+        box.ex.appendChild(m);
+      }
+      const p = document.createElement("p"); p.className = "podp-src"; p.innerHTML = `${credit(cfg.ui)}. ${T.auth}: ${part.map(author).join("; ")}`;
+      box.ex.appendChild(p);
+    }
+    return { source: () => picked && el.ex.value.trim() === picked.a ? { id: picked.id, by: picked.by } : null };
+  }
+  return { bind, safeSrc, line: (ui, src) => `${TXT[ui].authOne}: ${author(src)}`, credit };
+})();
+
 /* ===== ОСНОВА ===== */
 const $ = (id) => document.getElementById(id), main = $("main");
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -1889,7 +2190,7 @@ function clean(o) {
   if (isObj(o.done)) for (const k in o.done) if (o.done[k] === 1) d.done[k] = 1;
   for (const f of ["snd", "days"]) if (isObj(o[f])) for (const k in o[f]) { const r = o[f][k]; if ((f === "days" || Object.hasOwn(SOUND_BY_ID, k)) && isObj(r) && r.n >= 0 && r.c >= 0) d[f][k] = { n: Number(r.n), c: Number(r.c) }; }
   if (isObj(o.talk)) for (const t of TALKS) { const b = o.talk[t.id]; if (typeof b === "number" && b >= 0 && b <= 100) d.talk[t.id] = b; }
-  if (Array.isArray(o.own)) d.own = o.own.filter((w) => Array.isArray(w) && typeof w[0] === "string" && typeof w[1] === "string" && w[1].trim()).map((w) => [w[0], w[1]]);
+  if (Array.isArray(o.own)) d.own = o.own.filter((w) => Array.isArray(w) && typeof w[0] === "string" && typeof w[1] === "string" && w[1].trim()).map((w) => { const s = (x) => typeof x === "string" ? x.slice(0, 300) : "", src = PODP.safeSrc(w[4]); return s(w[2]) ? [w[0], w[1], s(w[2]), s(w[3])].concat(src ? [src] : []) : [w[0], w[1]]; });
   if (!["", "A1", "A2", "B1"].includes(d.pref.lv)) d.pref.lv = "";
   if (![0.7, 0.9, 1].includes(d.set.rate)) d.set.rate = 0.9;
   if (!["repeat", "say", "tiles", "type", "dict"].includes(d.pref.mode)) d.pref.mode = "repeat";
@@ -1914,7 +2215,7 @@ function mark(k, ok, always) {
   else if (r) { if (r.due <= day(0)) { if (r.b >= 5) { if (!always) delete M.srs[k]; else r.due = day(32); } else { r.b++; r.due = day(GAPS[r.b]); } } }
   else if (always) M.srs[k] = { b: 0, due: day(1) };
 }
-const ownWords = () => M.own.map((w) => ({ uk: w[0], pl: w[1], alts: [], word: true, own: true }));
+const ownWords = () => M.own.map((w) => ({ uk: w[0], pl: w[1], ex: w[2] || "", exUk: w[3] || "", alts: [], word: true, own: true }));
 function resolve(k) {
   const id = k.slice(2);
   if (k[0] === "p") { const t = TALK_ME.find((x) => x.pl === id), a = ALL_P.find((x) => x.pl === id), d = a && t ? Object.assign({}, a, { alts: [...new Set((a.alts || []).concat(t.alts))], talk: true }) : a || (t && Object.assign({}, t, { talk: true })); return d && { k: "p", d, mode: M.pref.mode }; }
@@ -2348,14 +2649,15 @@ function wordsHome() {
   const lv = curLv(), D = DECKS.filter((d) => d.lv === lv), own = ownWords();
   main.innerHTML = `${lvTabs(lv)}<div class="card"><b>Як вправляємося?</b><div class="row next">${Object.keys(WM).map((m) => `<button type="button" data-m="${m}" class="${m === M.pref.wmode ? "on" : ""}">${WM[m][0]}</button>`).join("")}</div><p class="muted">${WM[M.pref.wmode][1]}</p>${M.pref.wmode === "card" ? `<div class="row"><button type="button" data-d="uk" class="${M.pref.wdir === "uk" ? "on" : ""}">Українська → польська</button><button type="button" data-d="pl" class="${M.pref.wdir === "pl" ? "on" : ""}">Польська → українська</button></div>` : ""}</div>
     <div class="grid">${D.map((d) => `<button type="button" class="tile" data-w="${d.id}"><b>${esc(d.t)}</b><div class="pat">${esc(d.items.slice(0, 3).map((w) => w.pl).join(" · "))}…</div><div class="bar"><i style="width:${deckPct(d)}%"></i></div><small>${plural(d.items.length, "слово", "слова", "слів")} · засвоєно ${deckPct(d)}%</small></button>`).join("")}</div>
-    <div class="card next"><h2>⭐ Мої слова</h2><p>Додай слова зі своєї роботи чи життя. Вимова й наголос з’являться самі.</p><label class="fld" for="ou">Українською</label><input type="text" id="ou" placeholder="візок"><label class="fld" for="op">Польською</label><input type="text" id="op" lang="pl" placeholder="wózek" autocapitalize="off" spellcheck="false"><div class="phon" id="oph"></div><button type="button" class="pri wide next" id="oa">Додати</button>
-    ${own.map((w, i) => `<div class="tip"><button type="button" data-say="${esc(w.pl)}" aria-label="Слухати">🔊</button> <b>${words(w.pl)}</b> — ${esc(w.uk)} <button type="button" data-del="${i}">Видалити</button></div>`).join("")}${own.length ? `<button type="button" class="wide next" data-w="own">▶ Вправляти мої слова (${own.length})</button>` : ""}</div>`;
+    <div class="card next"><h2>⭐ Мої слова</h2><p>Додай слова зі своєї роботи чи життя. Вимова й наголос з’являться самі.</p><div id="ohelp"></div><label class="fld" for="ou">Українською</label><input type="text" id="ou" placeholder="візок"><label class="fld" for="op">Польською</label><input type="text" id="op" lang="pl" placeholder="wózek" autocapitalize="off" spellcheck="false"><div class="phon" id="oph"></div><label class="fld" for="oex">Приклад польською (необов’язково)</label><input type="text" id="oex" lang="pl" maxlength="160" spellcheck="false"><label class="fld" for="oexu">Переклад прикладу (необов’язково)</label><input type="text" id="oexu" maxlength="200"><button type="button" class="pri wide next" id="oa">Додати</button>
+    ${own.map((w, i) => `<div class="tip"><button type="button" data-say="${esc(w.pl)}" aria-label="Слухати">🔊</button> <b>${words(w.pl)}</b> — ${esc(w.uk)} <button type="button" data-del="${i}">Видалити</button>${w.ex ? `<br>${words(w.ex)}<br><span class="muted">${esc(w.exUk)}</span>${M.own[i][4] ? `<br><span class="podp-src">${PODP.line("uk", M.own[i][4])}</span>` : ""}` : ""}</div>`).join("")}${M.own.some((w) => w[4]) ? `<p class="podp-src">${PODP.credit("uk")}.</p>` : ""}${own.length ? `<button type="button" class="wide next" data-w="own">▶ Вправляти мої слова (${own.length})</button>` : ""}</div>`;
   bindLv(wordsHome);
   main.querySelectorAll("[data-m]").forEach((b) => { b.onclick = () => { M.pref.wmode = b.dataset.m; save(); wordsHome(); }; }); main.querySelectorAll("[data-d]").forEach((b) => { b.onclick = () => { M.pref.wdir = b.dataset.d; save(); wordsHome(); }; });
   main.querySelectorAll("[data-w]").forEach((b) => { b.onclick = () => deck(b.dataset.w); });
   main.querySelectorAll("[data-del]").forEach((b) => { b.onclick = () => sure(b, "Видалити це слово?", "Так, видалити", () => { const w = M.own.splice(Number(b.dataset.del), 1)[0]; if (!ALL_W.some((x) => x.pl === w[1])) delete M.srs["w:" + w[1]]; save(); wordsHome(); }); });
   $("op").oninput = () => { const v = $("op").value.trim(); $("oph").innerHTML = v && !/[а-яіїєґ]/i.test(v) ? "[" + acc(phon(v)) + "]" : ""; };
-  $("oa").onclick = () => { const a = $("ou").value.trim(), b = $("op").value.trim(); if (!a || !b) return toast("Заповни обидва поля."); if (/[а-яіїєґ]/i.test(b)) return toast("Польське слово напиши латинкою."); if (M.own.some((w) => w[1] === b)) return toast("Це слово вже є у твоєму списку."); M.own.push([a, b]); save(); wordsHome(); toast("Додано: " + b); };
+  const pod = PODP.bind({ ui: "uk", learn: "pl", native: "uk", help: "ohelp", ids: { learn: "op", native: "ou", ex: "oex", exNat: "oexu" }, course: () => ALL_W.map((w) => [w.pl, w.uk]) });
+  $("oa").onclick = () => { const a = $("ou").value.trim(), b = $("op").value.trim(); if (!a || !b) return toast("Заповни обидва поля."); if (/[а-яіїєґ]/i.test(b)) return toast("Польське слово напиши латинкою."); if (M.own.some((w) => w[1] === b)) return toast("Це слово вже є у твоєму списку."); const ex = $("oex").value.trim(), src = pod.source(); if (/[а-яіїєґ]/i.test(ex)) return toast("Приклад польською напиши латинкою."); M.own.push(ex ? [a, b, ex, $("oexu").value.trim()].concat(src ? [src] : []) : [a, b]); save(); wordsHome(); toast("Додано: " + b); };
 }
 function deck(id) { const own = id === "own", d = own ? { t: "Мої слова", items: ownWords() } : DECKS.find((x) => x.id === id); start(d.t, shuffle(d.items).map((w) => ({ k: "w", d: w, mode: M.pref.wmode })), { back: "wrd", again: () => deck(id) }); }
 function sounds() {
